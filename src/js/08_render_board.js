@@ -1,0 +1,628 @@
+// =========================================================================
+// 08. TV BOARD DISPLAY (?role=board) — STRICT 100vh NO-SCROLL SHOW SCREEN
+// =========================================================================
+
+function renderBoardApp() {
+  const ranked = getRankedTeams();
+  const rankMap = {};
+  ranked.forEach((t, i) => { rankMap[t.key] = i + 1; });
+  const mult = state.gameConfig.rules.roundMultiplier || 1;
+  const modeKey = state.activeTab === 'topic' ? 'topic' : 'random';
+
+  let stageHtml = '';
+  if (state.tvAwardsActive) {
+    stageHtml = renderBoardAwardsStage(ranked);
+  } else if (state.activeTab === 'lobby') {
+    stageHtml = renderBoardLobbyStage();
+  } else if (state.activeTab === 'topic') {
+    stageHtml = renderBoardTopicStage();
+  } else {
+    stageHtml = renderBoardRandomStage();
+  }
+
+  return `
+    <div class="tv-shell">
+      <!-- COMPACT HIGH-CONTRAST TOP SCOREBOARD (~68px) -->
+      <div class="tv-topbar">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg" style="background:var(--accent-soft); border:2px solid var(--accent-border); color:var(--accent);">✦</div>
+          <div>
+            <div class="font-serif-kr font-black text-lg leading-none tracking-tight">QUIZ ATELIER</div>
+            <div class="font-mono-kr text-xs font-bold mt-0.5" style="color:var(--text-muted);">
+              ROOM #${esc(state.roomCode)} · ${state.activeTab === 'topic' ? '주제 퀴즈' : state.activeTab === 'lobby' ? '대기실' : `ROUND #${state.roundSeq}`}
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 High-Contrast Team Score Pills (Coral / Sky / Violet) -->
+        <div class="grid grid-cols-3 gap-3 max-w-3xl mx-auto w-full">
+          ${['A', 'B', 'C'].map(tk => {
+            const t = state.teams[tk];
+            const tc = TEAM_COLORS[tk];
+            const r = rankMap[tk];
+            const isDbl = (modeKey === 'topic' ? state.topicActiveDoubleTeams : state.activeDoubleTeams).includes(tk);
+            const isSh = (modeKey === 'topic' ? state.topicActiveShieldTeams : state.activeShieldTeams).includes(tk);
+            const snipeT = (modeKey === 'topic' ? state.topicSnipePairs : state.snipePairs)[tk];
+            const isBounty = modeKey === 'random' && state.bountyTargetTeam === tk;
+            const aceP = modeKey === 'random' && state.acePicks[tk] ? getPlayerById(state.acePicks[tk]) : null;
+            return `
+              <div class="surface-card rounded-2xl px-4 py-2 flex items-center justify-between gap-2" style="border: 2px solid ${tc.hex}; background: linear-gradient(135deg, ${tc.soft}, var(--bg-surface));">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-mono-kr text-[11px] font-black px-1.5 py-0.5 rounded" style="background:${tc.hex}; color:#0D0C0B;">${r}위</span>
+                    <span class="font-black text-base xl:text-lg truncate">${esc(t.name)}</span>
+                  </div>
+                  <div class="flex items-center gap-1 mt-0.5 flex-wrap">
+                    ${isBounty ? `<span class="text-[10px] font-black px-1.5 rounded" style="background:var(--crimson); color:#fff;">💰현상금</span>` : ''}
+                    ${isDbl ? `<span class="text-[10px] font-black px-1.5 rounded" style="background:var(--amber); color:#111;">⚡×${state.gameConfig.skillParams.doubleMultiplier}</span>` : ''}
+                    ${isSh ? `<span class="text-[10px] font-black px-1.5 rounded" style="background:var(--correct); color:#081c15;">🛡️쉴드</span>` : ''}
+                    ${snipeT ? `<span class="text-[10px] font-black px-1.5 rounded" style="background:var(--crimson); color:#fff;">🎯${esc(state.teams[snipeT].name)}</span>` : ''}
+                    ${aceP ? `<span class="text-[10px] font-black px-1.5 rounded" style="background:var(--accent); color:#fff;">🌟${esc(aceP.name)}</span>` : ''}
+                  </div>
+                </div>
+                <div class="font-mono-kr font-black text-2xl xl:text-3xl shrink-0" style="color:${tc.hex};">${t.score}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Status Badges Right -->
+        <div class="flex items-center gap-2">
+          ${mult > 1 ? `<div class="px-3 py-1.5 rounded-xl font-mono-kr font-black text-sm animate-pulse" style="background:var(--crimson); color:#fff;">🔥 ×${mult} 파이널</div>` : ''}
+          <div class="px-3 py-1.5 rounded-xl surface-inset font-mono-kr text-xs font-bold" style="color:var(--text-secondary);">
+            ${state.fbUrl && fbConnected ? '🟢 LIVE' : '🟡 LOCAL'}
+          </div>
+        </div>
+      </div>
+
+      <!-- FLEXIBLE 100vh NO-SCROLL STAGE -->
+      <div class="tv-stage">
+        ${stageHtml}
+      </div>
+    </div>
+  `;
+}
+
+// ---- TV BOARD: LOBBY (LARGE QR + LIVE AVATARS + SNAKE DRAFT + TEAM NAMING) ----
+function renderBoardLobbyStage() {
+  const stage = state.lobbyStage || 'checkin';
+  if (stage === 'draft') {
+    const curTk = getCurrentDraftTeam();
+    const unassigned = state.players.filter(p => !p.team);
+    return `
+      <div class="h-full flex flex-col gap-4 overflow-hidden">
+        <div class="surface-card rounded-3xl px-6 py-4 flex items-center justify-between" style="border: 3px solid ${TEAM_COLORS[curTk].hex};">
+          <div class="font-black text-2xl xl:text-3xl" style="color:${TEAM_COLORS[curTk].hex};">🎯 스네이크 드래프트 · 현재 지명: ${esc(state.teams[curTk].name)}!</div>
+          <div class="font-mono-kr text-lg font-bold" style="color:var(--text-secondary);">남은 선수 ${unassigned.length}명</div>
+        </div>
+        <div class="grid grid-cols-3 gap-4 flex-1 min-h-0">
+          ${['A', 'B', 'C'].map(tk => {
+            const members = getTeamMembers(tk);
+            const tc = TEAM_COLORS[tk];
+            return `
+              <div class="surface-card rounded-3xl p-5 flex flex-col gap-3 overflow-hidden" style="border-top: 6px solid ${tc.hex};">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-2xl" style="color:${tc.hex};">${esc(state.teams[tk].name)}</span>
+                  <span class="font-mono-kr text-base font-bold">${members.length}/4</span>
+                </div>
+                <div class="grid grid-cols-1 gap-2 flex-1 content-start">
+                  ${members.map(m => `
+                    <div class="surface-inset rounded-2xl px-4 py-3 flex items-center gap-3 text-xl font-bold animate-badge-pop">
+                      <span class="text-2xl">${esc(m.emoji)}</span>
+                      <span>${esc(m.name)}</span>
+                      ${state.teams[tk].leaderId === m.id ? `<span class="ml-auto text-base" style="color:var(--amber);">👑 팀장</span>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="surface-card rounded-2xl px-5 py-3 flex items-center gap-3 overflow-hidden">
+          <span class="font-bold text-sm shrink-0" style="color:var(--text-muted);">대기 선수:</span>
+          <div class="flex flex-wrap gap-2">
+            ${unassigned.map(p => `<span class="surface-inset px-3 py-1.5 rounded-xl font-bold text-base">${esc(p.emoji)} ${esc(p.name)}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (stage === 'naming') {
+    return `
+      <div class="h-full flex flex-col items-center justify-center gap-6">
+        <h1 class="font-serif-kr font-black text-4xl xl:text-5xl">✨ 각 팀의 이름을 정해주세요!</h1>
+        <div class="grid grid-cols-3 gap-6 w-full max-w-5xl">
+          ${['A', 'B', 'C'].map(tk => {
+            const tc = TEAM_COLORS[tk];
+            const members = getTeamMembers(tk);
+            return `
+              <div class="surface-card rounded-3xl p-6 text-center space-y-4" style="border: 3px solid ${tc.hex};">
+                <div class="font-mono-kr text-sm font-bold" style="color:${tc.hex};">${tc.short} ${state.teamNameConfirmed[tk] ? '✅ 확정' : '⏳ 입력 중...'}</div>
+                <div class="font-black text-3xl xl:text-4xl">${esc(state.teams[tk].name)}</div>
+                <div class="flex flex-wrap justify-center gap-2 pt-2">
+                  ${members.map(m => `<span class="surface-inset px-3 py-1 rounded-full text-sm font-bold">${esc(m.emoji)} ${esc(m.name)}</span>`).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // Default: Check-in with LARGE TV QR + Live Avatar Wall!
+  return `
+    <div class="h-full grid grid-cols-[360px_1fr] xl:grid-cols-[420px_1fr] gap-6 items-stretch overflow-hidden">
+      <div class="surface-card rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-4" style="border: 2px solid var(--accent-border);">
+        <span class="stamp-badge text-sm" style="color:var(--accent);">SCAN TO JOIN · #${esc(state.roomCode)}</span>
+        <h2 class="font-black text-2xl xl:text-3xl leading-tight">스마트폰으로 스캔해서<br/>지금 입장하세요!</h2>
+        <div id="board-lobby-qr" class="bg-white p-4 rounded-2xl shadow-xl inline-flex items-center justify-center"></div>
+        <div class="text-xs font-mono-kr break-all opacity-70 max-w-xs">${esc(getInviteUrl())}</div>
+      </div>
+      <div class="surface-card rounded-3xl p-6 flex flex-col gap-4 overflow-hidden">
+        <div class="flex items-center justify-between">
+          <h2 class="font-black text-2xl xl:text-3xl">👋 입장 완료 참가자 <span class="font-mono-kr" style="color:var(--accent);">${state.players.length} / 12</span></h2>
+          <span class="tag-pill text-sm font-bold">다른 팀끼리 교차 착석! 🤫</span>
+        </div>
+        <div class="grid grid-cols-3 xl:grid-cols-4 gap-3 flex-1 content-start overflow-hidden">
+          ${state.players.length === 0 ? `
+            <div class="col-span-full flex items-center justify-center h-64 text-xl font-bold" style="color:var(--text-muted);">왼쪽 QR 코드를 스캔하면 참가자가 실시간으로 등장합니다!</div>
+          ` : state.players.map(p => {
+            const tc = p.team ? TEAM_COLORS[p.team] : null;
+            return `
+              <div class="surface-inset rounded-2xl p-4 flex items-center gap-3 animate-badge-pop" style="${tc ? `border: 2px solid ${tc.hex};` : ''}">
+                <span class="text-3xl">${esc(p.emoji)}</span>
+                <div class="min-w-0">
+                  <div class="font-black text-lg truncate">${esc(p.name)}</div>
+                  <div class="text-xs font-bold" style="color:${tc ? tc.hex : 'var(--text-muted)'};">${tc ? esc(state.teams[p.team].name) : '배정 대기'}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ---- TV BOARD: RANDOM QUIZ (Draft / Ace Prep / Question+Reading / Selector Badges / Answer+SVG) ----
+function renderBoardRandomStage() {
+  const phase = state.phase || 'draft';
+
+  if (phase === 'draft') {
+    const cands = (state._remoteSafeCandidates && state._remoteSafeCandidates.length)
+      ? state._remoteSafeCandidates
+      : (state.draftCandidates || []).map(id => getQuestionById(id)).filter(Boolean);
+    const counts = getVoteCounts();
+    const totalV = Object.values(counts).reduce((a, b) => a + b, 0);
+    const maxV = Math.max(1, ...Object.values(counts));
+    const cols = cands.length <= 3 ? 'grid-cols-3' : cands.length === 4 ? 'grid-cols-4' : 'grid-cols-5';
+
+    return `
+      <div class="h-full flex flex-col justify-between gap-4 overflow-hidden">
+        <div class="text-center">
+          <span class="stamp-badge text-sm" style="color:var(--accent);">NEXT QUESTION VOTE · ${totalV}표 참여</span>
+          <h1 class="font-black text-3xl xl:text-4xl mt-1">다음에 풀고 싶은 카드를 폰에서 투표하세요!</h1>
+        </div>
+        <div class="grid ${cols} gap-4 flex-1 min-h-0 items-stretch">
+          ${cands.map(c => {
+            const v = counts[c.id] || 0;
+            const pct = totalV > 0 ? Math.round((v / totalV) * 100) : 0;
+            const leading = totalV > 0 && v === maxV;
+            return `
+              <div data-draft-card="${c.id}" class="mystery-card rounded-3xl p-5 flex flex-col justify-between ${leading ? 'is-leading' : ''}">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="tag-pill text-sm font-bold">${esc(c.domain)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-sm font-black" style="${diffBadgeStyle(c.diff)}">${esc(c.diff)}</span>
+                  </div>
+                  <div class="font-black text-2xl xl:text-3xl leading-snug break-keep pt-2">${esc(c.teaser || c.domain)}</div>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${(c.tags || []).slice(0, 3).map(tg => `<span class="tag-pill text-xs">#${esc(tg)}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="space-y-2 pt-3 border-t" style="border-color:var(--border);">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-mono-kr font-black text-3xl" style="color:var(--accent);">${v}표</span>
+                    <span class="font-mono-kr text-base font-bold" style="color:var(--text-secondary);">${pct}%</span>
+                  </div>
+                  <div class="h-3 rounded-full overflow-hidden" style="background:var(--bg-surface-2);">
+                    <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:var(--accent);"></div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  if (phase === 'ace_prep') {
+    const pc = state._remotePendingCandidate || getQuestionById(state.pendingQId);
+    const bTarget = state.bountyTargetTeam;
+    return `
+      <div class="h-full flex flex-col items-center justify-center gap-6 overflow-hidden">
+        <div class="text-center space-y-2">
+          <span class="stamp-badge text-base" style="color:var(--amber);">🌟 공개 에이스 지목 타임</span>
+          <h1 class="font-black text-4xl xl:text-5xl">${pc ? esc(pc.teaser || pc.domain) : '곧 문제가 공개됩니다!'}</h1>
+          ${pc ? `<div class="flex items-center justify-center gap-2 pt-1"><span class="tag-pill text-base font-bold">${esc(pc.domain)}</span><span class="px-3 py-1 rounded-full text-base font-black" style="${diffBadgeStyle(pc.diff)}">난이도 ${esc(pc.diff)}</span></div>` : ''}
+          ${bTarget ? `<div class="inline-block mt-2 px-5 py-2 rounded-2xl text-lg font-black animate-pulse" style="background:var(--crimson); color:#fff;">💰 현상금 라운드! ${esc(state.teams[bTarget].name)}을 이기면 ${state.gameConfig.rules.bountyStealPts}점 직접 강탈!</div>` : ''}
+        </div>
+        <div class="grid grid-cols-3 gap-6 w-full max-w-5xl">
+          ${['A', 'B', 'C'].map(tk => {
+            const tc = TEAM_COLORS[tk];
+            const aceP = state.acePicks[tk] ? getPlayerById(state.acePicks[tk]) : null;
+            return `
+              <div class="surface-card rounded-3xl p-6 text-center space-y-3" style="border: 3px solid ${tc.hex};">
+                <div class="font-black text-xl" style="color:${tc.hex};">${esc(state.teams[tk].name)} 에이스</div>
+                ${aceP ? `
+                  <div class="text-6xl animate-badge-pop">${esc(aceP.emoji)}</div>
+                  <div class="font-black text-3xl">🌟 ${esc(aceP.name)}</div>
+                  <div class="text-sm font-bold" style="color:var(--amber);">정답 시 개인 점수 ×${state.gameConfig.rules.aceMultiplier}배!</div>
+                ` : `
+                  <div class="text-5xl opacity-30 py-3">❓</div>
+                  <div class="text-base font-bold" style="color:var(--text-muted);">폰에서 에이스 지목 대기...</div>
+                `}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  const q = state._remoteCurrentQ || getQuestionById(state.currentQId);
+  if (!q) return `<div class="h-full flex items-center justify-center text-2xl font-bold" style="color:var(--text-muted);">다음 라운드를 준비 중입니다...</div>`;
+
+  // Reading Time Screen (Passage ONLY -> auto-opens options!)
+  if (phase === 'question' && !state.optionsOpened) {
+    const rem = state.optionsOpenAt ? Math.max(0, Math.ceil((state.optionsOpenAt - Date.now()) / 1000)) : 0;
+    return `
+      <div class="h-full flex flex-col justify-between surface-card rounded-3xl p-8 xl:p-12 overflow-hidden" style="border: 2px solid var(--accent-border);">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="tag-pill text-base font-black">${esc(q.domain)}</span>
+            <span class="px-3 py-1 rounded-full text-base font-black" style="${diffBadgeStyle(q.diff)}">${esc(q.diff)}</span>
+          </div>
+          <span class="stamp-badge text-base" style="color:var(--amber);">📖 READING TIME</span>
+        </div>
+        <div class="flex-1 flex items-center justify-center px-4">
+          <div class="tv-q-text text-center" style="font-size: clamp(1.85rem, 3.1vw, 3.1rem);">${esc(q.q)}</div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-lg font-black" style="color:var(--amber);">
+            <span>먼저 문제를 끝까지 읽어보세요!</span>
+            <span id="board-reading-sec" class="font-mono-kr text-2xl">${rem}초 후 선지 오픈</span>
+          </div>
+          <div class="h-3 rounded-full overflow-hidden" style="background:var(--bg-surface-2);">
+            <div id="board-reading-bar" class="h-full rounded-full transition-all duration-200" style="width:100%; background:var(--amber);"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Options Open / Selector Reveal / Answer Reveal — Strictly Fits 100vh!
+  const subs = state.playerSubmissions || {};
+  const byOpt = [[], [], [], []];
+  Object.entries(subs).forEach(([pid, s]) => {
+    const p = getPlayerById(pid);
+    if (p && s && s.optIdx != null && byOpt[s.optIdx]) byOpt[s.optIdx].push(p);
+  });
+  const totalAssigned = state.players.filter(p => p.team).length;
+  const submittedCnt = Object.keys(subs).length;
+  const timeRem = state.timerEndsAt ? Math.max(0, Math.ceil((state.timerEndsAt - Date.now()) / 1000)) : null;
+  const expSrc = phase === 'answer_reveal' ? resolveExpImgSrc(q) : '';
+  const qFontSize = q.q.length > 105 ? 'clamp(1.25rem, 1.9vw, 1.85rem)' : 'clamp(1.45rem, 2.3vw, 2.2rem)';
+
+  return `
+    <div class="h-full flex flex-col gap-3 overflow-hidden">
+      <!-- Question Header + Timer -->
+      <div class="surface-card rounded-3xl px-6 py-4 flex flex-col gap-2.5 shrink-0">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="tag-pill text-sm font-black">${esc(q.domain)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-sm font-black" style="${diffBadgeStyle(q.diff)}">${esc(q.diff)}</span>
+            ${phase === 'selector_reveal' ? `<span class="px-3 py-0.5 rounded-full text-sm font-black animate-pulse" style="background:var(--accent); color:#fff;">👀 선택자 전격 공개!</span>` : ''}
+            ${phase === 'answer_reveal' ? `<span class="px-3 py-0.5 rounded-full text-sm font-black" style="background:var(--correct); color:#081c15;">✨ 정답 공개</span>` : ''}
+          </div>
+          <div class="flex items-center gap-3">
+            ${phase === 'question' ? `
+              <div class="flex items-center gap-2 text-sm font-mono-kr font-bold">
+                ${['A', 'B', 'C'].map(tk => {
+                  const m = getTeamMembers(tk);
+                  const d = m.filter(x => subs[x.id]).length;
+                  return `<span class="px-2 py-0.5 rounded-lg" style="background:${TEAM_COLORS[tk].badgeBg}; color:${TEAM_COLORS[tk].hex};">${esc(state.teams[tk].name)} ${d}/${m.length}</span>`;
+                }).join('')}
+                <span style="color:var(--text-muted);">(${submittedCnt}/${totalAssigned})</span>
+              </div>
+              ${timeRem !== null ? `<span id="timer-sec-text" class="font-mono-kr font-black text-2xl px-3 py-0.5 rounded-xl" style="background:${timeRem <= 10 ? 'var(--crimson-soft)' : 'var(--bg-surface-2)'}; color:${timeRem <= 10 ? 'var(--crimson)' : 'var(--amber)'};">⏱ ${timeRem}s</span>` : ''}
+            ` : ''}
+          </div>
+        </div>
+        ${phase === 'question' && state.timerEndsAt ? `
+          <div class="h-2 rounded-full overflow-hidden" style="background:var(--bg-surface-2);">
+            <div id="timer-progress-bar" class="h-full rounded-full transition-all" style="width:100%; background:var(--accent);"></div>
+          </div>
+        ` : ''}
+        <div class="tv-q-text" style="font-size:${qFontSize};">${esc(q.q)}</div>
+        ${state.hintOpened && q.hint && phase !== 'answer_reveal' ? `
+          <div class="rounded-xl px-4 py-2 text-base xl:text-lg font-bold flex items-center gap-2 animate-enter" style="background:var(--amber-soft); border:1.5px solid var(--amber-border); color:var(--amber);">
+            <span>💡 HINT:</span><span style="color:var(--text-primary);">${esc(q.hint)}</span>
+          </div>
+        ` : ''}
+      </div>
+
+      <!-- 2x2 OPTIONS GRID (With Selector Name Badges on Reveal!) -->
+      <div class="grid grid-cols-2 gap-3 ${phase === 'answer_reveal' ? 'flex-[0.9]' : 'flex-1'} min-h-0">
+        ${q.opts.map((opt, idx) => {
+          const isElim = state.eliminatedOpts.includes(idx);
+          const isAns = phase === 'answer_reveal' && idx === q.ansIdx;
+          const isDim = phase === 'answer_reveal' && idx !== q.ansIdx;
+          const pickers = (phase === 'selector_reveal' || phase === 'answer_reveal') ? byOpt[idx] : [];
+          return `
+            <div class="surface-card tv-opt-card px-5 py-3.5 ${isElim ? 'tv-opt-eliminated' : ''} ${isAns ? 'tv-opt-correct' : ''}"
+              style="${isDim ? 'opacity:0.42;' : ''} border-color:${isAns ? 'var(--correct)' : 'var(--border-strong)'};">
+              <div class="flex items-center gap-3">
+                <span class="font-mono-kr font-black text-2xl xl:text-3xl shrink-0" style="color:${isAns ? 'var(--correct)' : 'var(--accent)'};">${CIRCLES[idx]}</span>
+                <span class="font-bold leading-snug break-keep flex-1" style="font-size: clamp(1.1rem, 1.65vw, 1.55rem);">${esc(opt)}</span>
+                ${isAns ? `<span class="px-3 py-1 rounded-xl font-black text-base shrink-0" style="background:var(--correct); color:#081c15;">정답 ✓</span>` : ''}
+              </div>
+              ${pickers.length ? `
+                <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t" style="border-color:var(--border);">
+                  ${pickers.map(p => `
+                    <span class="px-2.5 py-0.5 rounded-full text-sm xl:text-base font-black animate-badge-pop"
+                      style="background:${TEAM_COLORS[p.team].hex}; color:#0D0C0B;">
+                      ${esc(p.emoji)} ${esc(p.name)}
+                    </span>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <!-- ANSWER REVEAL BOTTOM PANEL: EXPLANATION + SVG EXPLANATION IMAGE + SCORE DELTAS -->
+      ${phase === 'answer_reveal' ? `
+        <div class="surface-card rounded-3xl px-6 py-4 flex-[1.05] min-h-0 grid ${expSrc ? 'grid-cols-[1.25fr_0.95fr]' : 'grid-cols-1'} gap-5 items-center overflow-hidden" style="border: 2px solid var(--correct-border);">
+          <div class="flex flex-col justify-between h-full min-h-0 gap-2 overflow-hidden">
+            <div class="space-y-1.5 overflow-hidden">
+              <div class="text-sm font-black" style="color:var(--correct);">📖 해설</div>
+              <p class="font-semibold leading-relaxed break-keep" style="font-size: clamp(1rem, 1.35vw, 1.28rem); color:var(--text-primary);">${esc(q.exp)}</p>
+            </div>
+            ${state.lastRoundSummary ? `
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t shrink-0" style="border-color:var(--border);">
+                ${['A', 'B', 'C'].map(tk => {
+                  const tr = state.lastRoundSummary.teams[tk];
+                  const tc = TEAM_COLORS[tk];
+                  return `
+                    <div class="surface-inset rounded-xl px-3 py-1.5 flex items-center justify-between">
+                      <span class="font-bold text-sm truncate" style="color:${tc.hex};">${esc(state.teams[tk].name)}</span>
+                      <span class="font-mono-kr font-black text-lg animate-score-bump" style="color:${tr.total > 0 ? 'var(--correct)' : tr.total < 0 ? 'var(--crimson)' : 'var(--text-muted)'};">${tr.total >= 0 ? '+' : ''}${tr.total}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+          ${expSrc ? `
+            <div class="h-full min-h-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl p-2" style="background:#191816; border:1px solid var(--border);">
+              <img src="${esc(expSrc)}" alt="해설 도해" class="max-h-full max-w-full object-contain rounded-xl" />
+            </div>
+          ` : ''}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+// ---- TV BOARD: TOPIC QUIZ (20-Card Grid / Setup / Play / Summary) ----
+function renderBoardTopicStage() {
+  const tp = state.topicPhase || 'grid';
+  if (tp === 'grid') {
+    const topics = state._remoteTopicCatalog || getAllTopicsList();
+    const done = new Set((state.topicCompletedIds || []).map(String));
+    return `
+      <div class="h-full flex flex-col gap-3 overflow-hidden">
+        <div class="text-center">
+          <span class="stamp-badge text-sm" style="color:var(--accent);">🔥 고인물 주제 퀴즈 · 20개 분야</span>
+          <h1 class="font-black text-3xl xl:text-4xl mt-0.5">도전할 주제를 선택하세요!</h1>
+        </div>
+        <div class="grid grid-cols-5 grid-rows-4 gap-3 flex-1 min-h-0">
+          ${topics.slice(0, 20).map(t => {
+            const isDone = done.has(String(t.id));
+            return `
+              <div class="surface-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 ${isDone ? 'opacity-45' : ''}" style="border-color:${isDone ? 'var(--correct-border)' : 'var(--border-strong)'};">
+                <span class="text-3xl xl:text-4xl">${t.icon}</span>
+                <div class="font-black text-base xl:text-lg leading-tight">${esc(t.name)}</div>
+                <div class="text-[11px] font-bold" style="color:${isDone ? 'var(--correct)' : 'var(--text-muted)'};">${isDone ? '✓ 완료' : esc(t.cat)}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  const info = getTopicInfo(state.topicActiveId);
+  const curQ = getCurrentTopicQuestion();
+
+  if (tp === 'setup') {
+    const bets = Object.values(state.topicBets || {});
+    return `
+      <div class="h-full flex flex-col items-center justify-center gap-6 overflow-hidden">
+        <div class="text-center space-y-2">
+          <div class="text-6xl">${info.icon}</div>
+          <h1 class="font-black text-4xl xl:text-5xl">${esc(info.name)} · ${state.topicCursor + 1}/${state.topicQueue.length}번 문항</h1>
+          <div class="flex items-center justify-center gap-2">
+            <span class="px-3 py-1 rounded-full text-base font-black" style="${diffBadgeStyle(curQ ? curQ.tier : 'main')}">${curQ && curQ.tier === 'warm' ? '몸풀이' : '메인'}</span>
+            <span class="tag-pill text-base font-bold">비출전 팀원 = 🔍 합법 검색 서포터 · 🎰 승부예측 토토 (${bets.length}명 참여)</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-6 w-full max-w-5xl">
+          ${['A', 'B', 'C'].map(tk => {
+            const tc = TEAM_COLORS[tk];
+            const e = state.topicEntries[tk] || { role: 'compete' };
+            const rep = e.playerId ? getPlayerById(e.playerId) : null;
+            return `
+              <div class="surface-card rounded-3xl p-6 text-center space-y-3" style="border: 3px solid ${tc.hex};">
+                <div class="font-black text-xl" style="color:${tc.hex};">${esc(state.teams[tk].name)}</div>
+                ${e.role === 'compete' && rep ? `
+                  <div class="text-6xl">${esc(rep.emoji)}</div>
+                  <div class="font-black text-3xl">${esc(rep.name)} 출전!</div>
+                  <div class="text-sm font-bold" style="color:var(--text-secondary);">팀원들은 검색 서포터 가능 🔍</div>
+                ` : `
+                  <div class="text-5xl py-2">🎰</div>
+                  <div class="font-black text-2xl" style="color:var(--amber);">관전 승부예측 토토!</div>
+                `}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  if (tp === 'summary') {
+    return `
+      <div class="h-full flex flex-col items-center justify-center gap-4 text-center">
+        <div class="text-7xl">${info.icon}</div>
+        <h1 class="font-serif-kr font-black text-5xl">${esc(info.name)} 주제 완주!</h1>
+        <p class="text-xl font-bold" style="color:var(--text-secondary);">고인물들의 명승부가 종료되었습니다 👏</p>
+      </div>
+    `;
+  }
+
+  if (!curQ) return '';
+  if (tp === 'question' && !state.topicOptionsOpened) {
+    const rem = state.topicOptionsOpenAt ? Math.max(0, Math.ceil((state.topicOptionsOpenAt - Date.now()) / 1000)) : 0;
+    return `
+      <div class="h-full flex flex-col justify-between surface-card rounded-3xl p-10 overflow-hidden" style="border:2px solid var(--accent-border);">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2"><span class="text-2xl">${info.icon}</span><span class="font-black text-xl">${esc(info.name)}</span><span class="px-3 py-1 rounded-full text-base font-black" style="${diffBadgeStyle(curQ.tier)}">${curQ.tier === 'warm' ? '몸풀이' : '메인'}</span></div>
+          <span class="stamp-badge text-base" style="color:var(--amber);">📖 READING ${rem}s</span>
+        </div>
+        <div class="flex-1 flex items-center justify-center"><div class="tv-q-text text-center" style="font-size: clamp(1.9rem, 3vw, 3rem);">${esc(curQ.q)}</div></div>
+        <div class="text-center font-mono-kr text-xl font-black" style="color:var(--amber);">곧 선지가 열립니다...</div>
+      </div>
+    `;
+  }
+
+  const byOpt = [[], [], [], []];
+  if (tp === 'selector_reveal' || tp === 'answer_reveal') {
+    ['A', 'B', 'C'].forEach(tk => {
+      const e = state.topicEntries[tk];
+      if (e && e.role === 'compete' && e.optIdx != null) {
+        const rep = getPlayerById(e.playerId);
+        byOpt[e.optIdx].push({ team: tk, name: rep ? rep.name : state.teams[tk].name, emoji: rep ? rep.emoji : TEAM_COLORS[tk].emoji });
+      }
+    });
+  }
+  const timeRem = state.topicTimerEndsAt ? Math.max(0, Math.ceil((state.topicTimerEndsAt - Date.now()) / 1000)) : null;
+
+  return `
+    <div class="h-full flex flex-col gap-3 overflow-hidden">
+      <div class="surface-card rounded-3xl px-6 py-4 space-y-2 shrink-0">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">${info.icon}</span>
+            <span class="font-black text-lg">${esc(info.name)} (${state.topicCursor + 1}/${state.topicQueue.length})</span>
+            <span class="px-2.5 py-0.5 rounded-full text-sm font-black" style="${diffBadgeStyle(curQ.tier)}">${curQ.tier === 'warm' ? '몸풀이' : '메인'}</span>
+            <span class="tag-pill text-sm font-bold">${esc(curQ.sub)}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            ${['A', 'B', 'C'].map(tk => {
+              const e = state.topicEntries[tk];
+              if (!e || e.role !== 'compete') return `<span class="tag-pill text-xs">🎰 ${esc(state.teams[tk].name)}</span>`;
+              const rep = getPlayerById(e.playerId);
+              return `<span class="px-2.5 py-0.5 rounded-lg text-xs font-black" style="background:${TEAM_COLORS[tk].badgeBg}; color:${TEAM_COLORS[tk].hex};">${rep ? esc(rep.name) : tk} ${e.submitted || e.optIdx != null ? '✅' : '⏳'}</span>`;
+            }).join('')}
+            ${tp === 'question' && timeRem !== null ? `<span id="timer-sec-text" class="font-mono-kr font-black text-2xl px-3 py-0.5 rounded-xl surface-inset" style="color:${timeRem <= 10 ? 'var(--crimson)' : 'var(--amber)'};">⏱ ${timeRem}s</span>` : ''}
+          </div>
+        </div>
+        <div class="tv-q-text" style="font-size: clamp(1.45rem, 2.3vw, 2.2rem);">${esc(curQ.q)}</div>
+        ${state.topicHintOpened && curQ.hint && tp !== 'answer_reveal' ? `
+          <div class="rounded-xl px-4 py-2 text-base font-bold" style="background:var(--amber-soft); border:1.5px solid var(--amber-border); color:var(--amber);">💡 ${esc(curQ.hint)}</div>
+        ` : ''}
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 flex-1 min-h-0">
+        ${curQ.opts.map((opt, idx) => {
+          const isElim = state.topicEliminatedOpts.includes(idx);
+          const isAns = tp === 'answer_reveal' && idx === curQ.ansIdx;
+          const isDim = tp === 'answer_reveal' && idx !== curQ.ansIdx;
+          return `
+            <div class="surface-card tv-opt-card px-5 py-3.5 ${isElim ? 'tv-opt-eliminated' : ''} ${isAns ? 'tv-opt-correct' : ''}" style="${isDim ? 'opacity:0.42;' : ''} border-color:${isAns ? 'var(--correct)' : 'var(--border-strong)'};">
+              <div class="flex items-center gap-3">
+                <span class="font-mono-kr font-black text-3xl" style="color:${isAns ? 'var(--correct)' : 'var(--accent)'};">${CIRCLES[idx]}</span>
+                <span class="font-bold flex-1" style="font-size: clamp(1.15rem, 1.7vw, 1.6rem);">${esc(opt)}</span>
+                ${isAns ? `<span class="px-3 py-1 rounded-xl font-black text-base" style="background:var(--correct); color:#081c15;">정답 ✓</span>` : ''}
+              </div>
+              ${byOpt[idx].length ? `
+                <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t" style="border-color:var(--border);">
+                  ${byOpt[idx].map(p => `<span class="px-3 py-0.5 rounded-full text-base font-black animate-badge-pop" style="background:${TEAM_COLORS[p.team].hex}; color:#0D0C0B;">${esc(p.emoji)} ${esc(p.name)}</span>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      ${tp === 'answer_reveal' ? `
+        <div class="surface-card rounded-3xl px-6 py-4 space-y-2 shrink-0" style="border:2px solid var(--correct-border);">
+          <div class="text-sm font-black" style="color:var(--correct);">📖 해설</div>
+          <p class="font-semibold text-lg leading-relaxed">${esc(curQ.exp)}</p>
+          ${state.topicLastSummary && state.topicLastSummary.betHits && state.topicLastSummary.betHits.length ? `
+            <div class="text-sm font-bold pt-1" style="color:var(--amber);">🎰 토토 적중: ${state.topicLastSummary.betHits.map(h => `${esc(h.name)}(+${h.pts})`).join(', ')}</div>
+          ` : ''}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+// ---- TV BOARD: FULL-SCREEN FINAL AWARDS CEREMONY ----
+function renderBoardAwardsStage(ranked) {
+  const prizes = ['🥇 1위 · 우승 상품!', '🥈 2위 · 안전 생존!', '🧹 3위 · 청소 당첨!'];
+  const activePlayers = state.players.filter(p => (p.totalSubmissions || 0) > 0 || p.correctCount > 0);
+  const mostCorrect = [...activePlayers].sort((a, b) => b.correctCount - a.correctCount || b.score - a.score)[0];
+  const leastCorrect = [...activePlayers].sort((a, b) => a.correctCount - b.correctCount || a.score - b.score)[0];
+  const timed = state.players.filter(p => (p.totalSubmissions || 0) > 0).map(p => ({ ...p, avgSec: Number(((p.totalResponseMs || 0) / p.totalSubmissions / 1000).toFixed(1)) }));
+  const fastest = [...timed].sort((a, b) => a.avgSec - b.avgSec)[0];
+  const slowest = [...timed].sort((a, b) => b.avgSec - a.avgSec)[0];
+
+  return `
+    <div class="h-full flex flex-col justify-between gap-4 overflow-hidden">
+      <div class="text-center">
+        <span class="stamp-badge text-base" style="color:var(--amber);">🏆 FINAL AWARDS CEREMONY</span>
+        <h1 class="font-serif-kr font-black text-4xl xl:text-5xl mt-1">QUIZ ATELIER 최종 시상식</h1>
+      </div>
+      <div class="grid grid-cols-3 gap-5 items-end flex-1 min-h-0">
+        ${[1, 0, 2].map(idx => {
+          const t = ranked[idx];
+          if (!t) return '';
+          const hClass = idx === 0 ? 'h-full' : idx === 1 ? 'h-[86%]' : 'h-[74%]';
+          return `
+            <div class="surface-card rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-3 ${hClass}" style="border: 3px solid ${t.meta.hex}; background: linear-gradient(180deg, ${t.meta.soft}, var(--bg-surface));">
+              <div class="text-lg font-black" style="color:${t.meta.hex};">${prizes[idx]}</div>
+              <div class="font-black text-3xl xl:text-4xl">${esc(t.name)}</div>
+              <div class="font-mono-kr font-black text-5xl xl:text-6xl" style="color:${t.meta.hex};">${t.score}</div>
+              <div class="flex flex-wrap justify-center gap-1.5 pt-2">
+                ${getTeamMembers(t.key).map(m => `<span class="surface-inset px-2.5 py-1 rounded-full text-xs font-bold">${esc(m.emoji)} ${esc(m.name)} (${m.score}pt)</span>`).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <div class="grid grid-cols-4 gap-3 shrink-0">
+        <div class="surface-card rounded-2xl p-3.5 text-center"><div class="text-xs font-bold" style="color:var(--correct);">👑 최다 정답왕</div><div class="font-black text-xl mt-1">${mostCorrect ? `${esc(mostCorrect.emoji)} ${esc(mostCorrect.name)}` : '-'}</div><div class="text-xs font-mono-kr" style="color:var(--text-muted);">${mostCorrect ? `${mostCorrect.correctCount}정답 · ${mostCorrect.score}점` : ''}</div></div>
+        <div class="surface-card rounded-2xl p-3.5 text-center"><div class="text-xs font-bold" style="color:var(--crimson);">🌱 분발상</div><div class="font-black text-xl mt-1">${leastCorrect ? `${esc(leastCorrect.emoji)} ${esc(leastCorrect.name)}` : '-'}</div><div class="text-xs font-mono-kr" style="color:var(--text-muted);">${leastCorrect ? `${leastCorrect.correctCount}정답` : ''}</div></div>
+        <div class="surface-card rounded-2xl p-3.5 text-center"><div class="text-xs font-bold" style="color:var(--accent);">⚡ 평균 최속</div><div class="font-black text-xl mt-1">${fastest ? `${esc(fastest.emoji)} ${esc(fastest.name)}` : '-'}</div><div class="text-xs font-mono-kr" style="color:var(--text-muted);">${fastest ? `평균 ${fastest.avgSec}초` : ''}</div></div>
+        <div class="surface-card rounded-2xl p-3.5 text-center"><div class="text-xs font-bold" style="color:var(--amber);">🐢 최장 고민</div><div class="font-black text-xl mt-1">${slowest ? `${esc(slowest.emoji)} ${esc(slowest.name)}` : '-'}</div><div class="text-xs font-mono-kr" style="color:var(--text-muted);">${slowest ? `평균 ${slowest.avgSec}초` : ''}</div></div>
+      </div>
+    </div>
+  `;
+}
