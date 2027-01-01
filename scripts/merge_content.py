@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""QUIZ ATELIER 콘텐츠 통합 & 아침 검토용 주제 후보 리포트 생성기.
+
+1) data/remaster/out_1..3.json + data/remaster/short_killers.json + data/exp_images.json
+   -> data/random_questions.json
+2) data/topic_candidates/*.json (selected=true 6문항 × 20주제 = 120문항)
+   -> data/topic_questions.json
+3) 20개 주제 전체 240후보 마크다운 리포트 생성
+   -> docs/TOPIC_CANDIDATES_REPORT.md
+"""
+import glob
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, 'data')
+
+
+def merge_random():
+    parts = []
+    for i in (1, 2, 3):
+        p = os.path.join(DATA, 'remaster', f'out_{i}.json')
+        if os.path.exists(p):
+            parts.extend(json.load(open(p, encoding='utf-8')))
+    sk = os.path.join(DATA, 'remaster', 'short_killers.json')
+    if os.path.exists(sk):
+        parts.extend(json.load(open(sk, encoding='utf-8')))
+    exp_meta_path = os.path.join(DATA, 'exp_images.json')
+    exp_meta = json.load(open(exp_meta_path, encoding='utf-8')) if os.path.exists(exp_meta_path) else {}
+
+    linked = 0
+    for q in parts:
+        txt = str(q.get('q', '')).strip()
+        q['qLen'] = len(txt)
+        q['lenCat'] = '단문' if len(txt) <= 50 else ('중문' if len(txt) <= 85 else '장문')
+        meta = exp_meta.get(q.get('id'))
+        if meta and meta.get('src') and os.path.exists(os.path.join(ROOT, meta['src'])):
+            # Do not attach old concept SVG if question was replaced with a different subject
+            if not q.get('replaced'):
+                q['expImg'] = meta['src']
+                linked += 1
+            else:
+                q['expImg'] = ''
+        else:
+            q['expImg'] = q.get('expImg') or ''
+
+    out_path = os.path.join(DATA, 'random_questions.json')
+    json.dump(parts, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f'[MERGE RANDOM] {len(parts)} questions saved ({linked} expImg linked)')
+
+
+def merge_topics():
+    files = sorted(glob.glob(os.path.join(DATA, 'topic_candidates', '*.json')))
+    selected_all = []
+    report_lines = [
+        '# QUIZ ATELIER v27 — 20개 주제 퀴즈 전체 후보 리포트 (240문항 → 임시 탑재 120문항)',
+        '',
+        '> 아침에 각 주제별 **12개 후보(몸풀이 4 + 메인 8)**를 보시고, 현재 앱에 임시 탑재된 `⭐ 추천(6문항)`을 그대로 쓰거나 후보 번호를 바꿔 채택할 수 있습니다.',
+        '> 모든 문항은 순수 4지선다(ㄱ·ㄴ·ㄷ·표 금지), 다중 지식 교차, 고인물 난이도, 웹 2출처 이상 교차 검증을 거쳤습니다.',
+        '',
+        '## 요약 목차',
+        '',
+        '| No | 주제 | 후보 수 | 임시 탑재 6문항 (몸풀이 2 + 메인 4) | 세부 영역 분산 |',
+        '| :-: | :--- | :-: | :--- | :--- |',
+    ]
+
+    topic_sections = []
+    for f in files:
+        cands = json.load(open(f, encoding='utf-8'))
+        if not cands:
+            continue
+        tid = cands[0].get('topicId')
+        tname = cands[0].get('topic')
+        sel = [q for q in cands if q.get('selected')]
+        selected_all.extend(sel)
+        sel_ids = ', '.join(f"`{q['id']}`" for q in sel)
+        subs = ' · '.join(q.get('sub', '') for q in sel)
+        report_lines.append(f'| {tid} | **{tname}** | {len(cands)} | {sel_ids} | {subs} |')
+
+        sec = [f'---', f'## {tid}. {tname} (`{os.path.basename(f)}`)', '']
+        for q in cands:
+            mark = '⭐ **[임시 탑재]**' if q.get('selected') else '▫️ 후보'
+            tier_kr = '몸풀이' if q.get('tier') == 'warm' else '메인'
+            circles = ['①', '②', '③', '④']
+            opts_str = ' / '.join(f"{'**' if i == q['ansIdx'] else ''}{circles[i]} {o}{'**' if i == q['ansIdx'] else ''}" for i, o in enumerate(q['opts']))
+            srcs = ', '.join(q.get('sources') or [])
+            sec.append(f"### `{q['id']}` {mark} · `{tier_kr}` · `{q.get('sub', '')}`")
+            sec.append(f"- **문제**: {q['q']}")
+            sec.append(f"- **선지**: {opts_str}")
+            sec.append(f"- **힌트**: {q['hint']}")
+            sec.append(f"- **해설**: {q['exp']}")
+            if q.get('note'):
+                sec.append(f"- **검증 메모**: {q['note']}")
+            if srcs:
+                sec.append(f"- **출처**: {srcs}")
+            sec.append('')
+        topic_sections.append('\n'.join(sec))
+
+    out_topic = os.path.join(DATA, 'topic_questions.json')
+    json.dump(selected_all, open(out_topic, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+    report_path = os.path.join(ROOT, 'docs', 'TOPIC_CANDIDATES_REPORT.md')
+    with open(report_path, 'w', encoding='utf-8') as rf:
+        rf.write('\n'.join(report_lines) + '\n\n' + '\n'.join(topic_sections))
+
+    print(f'[MERGE TOPICS] {len(files)} topics | {len(selected_all)} active questions -> data/topic_questions.json | report -> docs/TOPIC_CANDIDATES_REPORT.md')
+
+
+if __name__ == '__main__':
+    merge_random()
+    merge_topics()

@@ -437,9 +437,17 @@ function renderHostRandomConsole() {
                 ${[3, 4, 5].map(n => `<option value="${n}" ${rules.draftCount == n ? 'selected' : ''}>${n}장</option>`).join('')}
               </select>
             </label>
-            <button id="quick-toggle-reading" class="px-2 py-0.5 rounded-lg border font-semibold" style="border-color:${rules.readingTimeEnabled ? 'var(--correct-border)' : 'var(--border)'}; color:${rules.readingTimeEnabled ? 'var(--correct)' : 'var(--text-muted)'};">
-              📖 리딩타임 ${rules.readingTimeEnabled ? (rules.readingTimeOverrideSec > 0 ? rules.readingTimeOverrideSec + '초' : '자동') : 'OFF'}
-            </button>
+            <div class="inline-flex items-center gap-1">
+              <button id="quick-toggle-reading" class="px-2 py-0.5 rounded-lg border font-semibold" style="border-color:${rules.readingTimeEnabled ? 'var(--correct-border)' : 'var(--border)'}; color:${rules.readingTimeEnabled ? 'var(--correct)' : 'var(--text-muted)'};">
+                📖 리딩 ${rules.readingTimeEnabled ? 'ON' : 'OFF'}
+              </button>
+              ${rules.readingTimeEnabled ? `
+                <select id="quick-reading-sec" class="bg-transparent border rounded px-1 py-0.5 font-mono-kr font-bold" style="border-color:var(--border);" title="리딩 타임 초 설정 (자동 = 지문길이·난이도 기준)">
+                  <option value="0" ${!rules.readingTimeOverrideSec ? 'selected' : ''}>자동</option>
+                  ${[3, 4, 5, 6, 8, 10, 12, 15].map(s => `<option value="${s}" ${Number(rules.readingTimeOverrideSec) === s ? 'selected' : ''}>${s}초</option>`).join('')}
+                </select>
+              ` : ''}
+            </div>
             <label class="inline-flex items-center gap-1">
               <span>오클릭유예</span>
               <select id="quick-undo-sec" class="bg-transparent border rounded px-1.5 py-0.5 font-mono-kr font-bold" style="border-color:var(--border);">

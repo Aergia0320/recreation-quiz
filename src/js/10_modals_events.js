@@ -4,16 +4,17 @@
 
 // ---- Smart Render: Preserves Active Input Focus & Caret (Fixes Input Wipe Bug!) ----
 let renderScheduled = false;
+let deferredRenderPending = false;
 function renderSmart(force = false) {
   if (!force) {
     const ae = document.activeElement;
     if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT') && ae.closest('#app-root')) {
-      // Never blow away an input the user is actively typing inside!
-      // Just sync overlays and defer full re-render until blur or explicit action.
+      deferredRenderPending = true;
       syncOverlaysOnly();
       return;
     }
   }
+  deferredRenderPending = false;
   if (renderScheduled) return;
   renderScheduled = true;
   requestAnimationFrame(() => {
@@ -21,6 +22,16 @@ function renderSmart(force = false) {
     renderAll();
   });
 }
+document.addEventListener('focusout', () => {
+  if (deferredRenderPending) {
+    setTimeout(() => {
+      const ae = document.activeElement;
+      if (!ae || !['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName)) {
+        if (deferredRenderPending) renderSmart(true);
+      }
+    }, 80);
+  }
+});
 
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', state.theme || 'dark');
@@ -900,6 +911,13 @@ function bindStaticShellEvents() {
   };
 
   // Edit / Add Question Form (Supports BOTH Random & Topic + Cloud Overrides!)
+  const eqQEl = document.getElementById('eq-q');
+  const syncEqLen = () => {
+    const txt = (eqQEl.value || '').trim();
+    const lp = document.getElementById('eq-len-preview');
+    if (lp) lp.textContent = `${txt.length}자 · ${calcLenCat(txt)}`;
+  };
+  if (eqQEl) eqQEl.oninput = syncEqLen;
   document.getElementById('btn-pick-eq-img').onclick = () => document.getElementById('eq-img-file').click();
   document.getElementById('eq-img-file').onchange = (e) => {
     const f = e.target.files[0];

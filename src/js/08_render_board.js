@@ -356,24 +356,24 @@ function renderBoardRandomStage() {
       </div>
 
       <!-- 2x2 OPTIONS GRID (With Selector Name Badges on Reveal!) -->
-      <div class="grid grid-cols-2 gap-3 ${phase === 'answer_reveal' ? 'flex-[0.9]' : 'flex-1'} min-h-0">
+      <div class="grid grid-cols-2 gap-2.5 ${phase === 'answer_reveal' ? 'flex-[0.82]' : 'flex-1'} min-h-0">
         ${q.opts.map((opt, idx) => {
           const isElim = state.eliminatedOpts.includes(idx);
           const isAns = phase === 'answer_reveal' && idx === q.ansIdx;
           const isDim = phase === 'answer_reveal' && idx !== q.ansIdx;
           const pickers = (phase === 'selector_reveal' || phase === 'answer_reveal') ? byOpt[idx] : [];
           return `
-            <div class="surface-card tv-opt-card px-5 py-3.5 ${isElim ? 'tv-opt-eliminated' : ''} ${isAns ? 'tv-opt-correct' : ''}"
-              style="${isDim ? 'opacity:0.42;' : ''} border-color:${isAns ? 'var(--correct)' : 'var(--border-strong)'};">
-              <div class="flex items-center gap-3">
-                <span class="font-mono-kr font-black text-2xl xl:text-3xl shrink-0" style="color:${isAns ? 'var(--correct)' : 'var(--accent)'};">${CIRCLES[idx]}</span>
-                <span class="font-bold leading-snug break-keep flex-1" style="font-size: clamp(1.1rem, 1.65vw, 1.55rem);">${esc(opt)}</span>
-                ${isAns ? `<span class="px-3 py-1 rounded-xl font-black text-base shrink-0" style="background:var(--correct); color:#081c15;">정답 ✓</span>` : ''}
+            <div class="surface-card tv-opt-card ${phase === 'answer_reveal' ? 'px-4 py-2' : 'px-5 py-3.5'} ${isElim ? 'tv-opt-eliminated' : ''} ${isAns ? 'tv-opt-correct' : ''} overflow-hidden"
+              style="${isDim ? 'opacity:0.4;' : ''} border-color:${isAns ? 'var(--correct)' : 'var(--border-strong)'};">
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono-kr font-black ${phase === 'answer_reveal' ? 'text-xl xl:text-2xl' : 'text-2xl xl:text-3xl'} shrink-0" style="color:${isAns ? 'var(--correct)' : 'var(--accent)'};">${CIRCLES[idx]}</span>
+                <span class="font-bold leading-snug break-keep flex-1" style="font-size: ${phase === 'answer_reveal' ? 'clamp(0.95rem, 1.3vw, 1.25rem)' : 'clamp(1.1rem, 1.65vw, 1.55rem)'};">${esc(opt)}</span>
+                ${isAns ? `<span class="px-2.5 py-0.5 rounded-xl font-black text-sm shrink-0" style="background:var(--correct); color:#081c15;">정답 ✓</span>` : ''}
               </div>
               ${pickers.length ? `
-                <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t" style="border-color:var(--border);">
+                <div class="flex flex-wrap gap-1 mt-1.5 pt-1.5 border-t" style="border-color:var(--border);">
                   ${pickers.map(p => `
-                    <span class="px-2.5 py-0.5 rounded-full text-sm xl:text-base font-black animate-badge-pop"
+                    <span class="px-2 py-0.5 rounded-full ${phase === 'answer_reveal' ? 'text-xs' : 'text-sm xl:text-base'} font-black animate-badge-pop"
                       style="background:${TEAM_COLORS[p.team].hex}; color:#0D0C0B;">
                       ${esc(p.emoji)} ${esc(p.name)}
                     </span>
@@ -387,11 +387,11 @@ function renderBoardRandomStage() {
 
       <!-- ANSWER REVEAL BOTTOM PANEL: EXPLANATION + SVG EXPLANATION IMAGE + SCORE DELTAS -->
       ${phase === 'answer_reveal' ? `
-        <div class="surface-card rounded-3xl px-6 py-4 flex-[1.05] min-h-0 grid ${expSrc ? 'grid-cols-[1.25fr_0.95fr]' : 'grid-cols-1'} gap-5 items-center overflow-hidden" style="border: 2px solid var(--correct-border);">
+        <div class="surface-card rounded-3xl px-5 py-3.5 flex-[1.12] min-h-0 grid ${expSrc ? 'grid-cols-[1.2fr_1fr]' : 'grid-cols-1'} gap-4 items-stretch overflow-hidden" style="border: 2px solid var(--correct-border);">
           <div class="flex flex-col justify-between h-full min-h-0 gap-2 overflow-hidden">
-            <div class="space-y-1.5 overflow-hidden">
-              <div class="text-sm font-black" style="color:var(--correct);">📖 해설</div>
-              <p class="font-semibold leading-relaxed break-keep" style="font-size: clamp(1rem, 1.35vw, 1.28rem); color:var(--text-primary);">${esc(q.exp)}</p>
+            <div class="space-y-1 overflow-hidden">
+              <div class="text-xs font-black" style="color:var(--correct);">📖 해설</div>
+              <p class="font-semibold leading-snug break-keep" style="font-size: clamp(0.92rem, 1.2vw, 1.18rem); color:var(--text-primary);">${esc(q.exp)}</p>
             </div>
             ${state.lastRoundSummary ? `
               <div class="grid grid-cols-3 gap-2 pt-2 border-t shrink-0" style="border-color:var(--border);">
@@ -400,8 +400,8 @@ function renderBoardRandomStage() {
                   const tc = TEAM_COLORS[tk];
                   return `
                     <div class="surface-inset rounded-xl px-3 py-1.5 flex items-center justify-between">
-                      <span class="font-bold text-sm truncate" style="color:${tc.hex};">${esc(state.teams[tk].name)}</span>
-                      <span class="font-mono-kr font-black text-lg animate-score-bump" style="color:${tr.total > 0 ? 'var(--correct)' : tr.total < 0 ? 'var(--crimson)' : 'var(--text-muted)'};">${tr.total >= 0 ? '+' : ''}${tr.total}</span>
+                      <span class="font-bold text-xs xl:text-sm truncate" style="color:${tc.hex};">${esc(state.teams[tk].name)}</span>
+                      <span class="font-mono-kr font-black text-base xl:text-lg animate-score-bump" style="color:${tr.total > 0 ? 'var(--correct)' : tr.total < 0 ? 'var(--crimson)' : 'var(--text-muted)'};">${tr.total >= 0 ? '+' : ''}${tr.total}</span>
                     </div>
                   `;
                 }).join('')}
@@ -409,7 +409,7 @@ function renderBoardRandomStage() {
             ` : ''}
           </div>
           ${expSrc ? `
-            <div class="h-full min-h-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl p-2" style="background:#191816; border:1px solid var(--border);">
+            <div class="h-full min-h-0 flex items-center justify-center overflow-hidden rounded-2xl p-1.5" style="background:#191816; border:1px solid var(--border);">
               <img src="${esc(expSrc)}" alt="해설 도해" class="max-h-full max-w-full object-contain rounded-xl" />
             </div>
           ` : ''}
