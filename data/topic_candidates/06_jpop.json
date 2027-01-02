@@ -1,73 +1,5 @@
 [
   {
-    "id": "T06-W1",
-    "topicId": 6,
-    "topic": "J-POP",
-    "tier": "warm",
-    "sub": "빌보드 연간 1위 계보",
-    "selected": true,
-    "q": "Billboard JAPAN 연간 종합 싱글(JAPAN Hot 100)의 2024년 → 2025년 → 2026년 1위 곡을 순서대로 나열한 것은?",
-    "opts": [
-      "Bling-Bang → 〈괴수〉 → 〈Brand New〉",
-      "〈아이돌〉 → 〈달링〉 → 〈IRIS OUT〉",
-      "Bling-Bang → 〈라일락〉 → 〈IRIS OUT〉",
-      "〈만찬가〉 → 〈라일락〉 → 〈JANE DOE〉"
-    ],
-    "ansIdx": 2,
-    "hint": "",
-    "exp": "빌보드 재팬 연간 Hot 100 1위는 2024년 Creepy Nuts 〈Bling-Bang-Bang-Born〉, 2025년 Mrs. GREEN APPLE 〈라일락〉, 2026년 요네즈 켄시 〈IRIS OUT〉이다.",
-    "sources": [
-      "https://www.billboard-japan.com/",
-      "https://namu.wiki/w/%EC%9A%94%EB%84%A4%EC%A6%88%20%EC%BC%84%EC%8B%9C"
-    ],
-    "note": "검수 통과 J2 계승."
-  },
-  {
-    "id": "T06-W2",
-    "topicId": 6,
-    "topic": "J-POP",
-    "tier": "warm",
-    "selected": false,
-    "sub": "King Gnu 타이업 교차",
-    "q": "록 밴드 King Gnu의 대표곡과 애니메이션·드라마 타이업 연결 중 올바르지 않은 것은?",
-    "opts": [
-      "〈一途(이치즈)〉·〈逆夢(사카유메)〉 — 극장판 주술회전 0 주제가",
-      "〈SPECIALZ〉 — 주술회전 2기 시부야 사변 오프닝",
-      "〈白日(백일)〉 — 드라마 이노센스 원죄변호사 주제가",
-      "〈BOY〉 — 체인소 맨 TV 애니메이션 엔딩 주제가"
-    ],
-    "ansIdx": 3,
-    "hint": "",
-    "exp": "King Gnu의 〈BOY〉는 체인소 맨이 아니라 애니메이션 〈임금님 랭킹(왕님 랭킹)〉 1쿨 오프닝 주제가다. 〈一途〉·〈逆夢〉·〈SPECIALZ〉·〈白日〉의 타이업은 모두 정확하다.",
-    "sources": [
-      "https://namu.wiki/w/King%20Gnu",
-      "https://en.wikipedia.org/wiki/King_Gnu"
-    ]
-  },
-  {
-    "id": "T06-W3",
-    "topicId": 6,
-    "topic": "J-POP",
-    "tier": "warm",
-    "sub": "일본 레코드 대상 4연패",
-    "selected": false,
-    "q": "2023~2026년 일본 레코드 대상에서 사상 첫 4연패를 달성한 Mrs. GREEN APPLE의 연도별 수상곡 중 틀린 것은?",
-    "opts": [
-      "2023년: 〈케세라세라〉",
-      "2026년: 〈쿠스시키〉",
-      "2025년: 〈달링〉",
-      "2024년: 〈라일락〉"
-    ],
-    "ansIdx": 1,
-    "hint": "",
-    "exp": "2026년 제68회 일본 레코드 대상 수상곡은 〈Brand New〉다(〈쿠스시키〉는 2025년 연간 차트 상위권 곡).",
-    "sources": [
-      "https://www.tbs.co.jp/recordaward/",
-      "https://namu.wiki/w/Mrs.%20GREEN%20APPLE"
-    ],
-    "note": "검수 통과 J3 계승."
-  },
-  {
     "id": "T06-W4",
     "topicId": 6,
     "topic": "J-POP",
@@ -77,39 +9,88 @@
     "q": "일본을 대표하는 인기 밴드들과 해당 팀의 메인 보컬 이름 연결이 올바르지 않은 것은?",
     "opts": [
       "Official髭男dism — 후지하라 사토시",
-      "RADWIMPS — 이구치 사토루",
       "Mrs. GREEN APPLE — 오오모리 모토키",
+      "RADWIMPS — 이구치 사토루",
       "back number — 시미즈 이요리"
     ],
-    "ansIdx": 1,
+    "ansIdx": 2,
     "hint": "",
     "exp": "이구치 사토루는 RADWIMPS가 아니라 King Gnu의 보컬이다. RADWIMPS의 보컬 겸 프런트맨은 노다 요지로이며, 후지하라 사토시·오오모리 모토키·시미즈 이요리는 모두 정확한 연결이다.",
     "sources": [
       "https://namu.wiki/w/RADWIMPS",
       "https://namu.wiki/w/King%20Gnu"
-    ]
+    ],
+    "diff": "쉬움"
   },
   {
-    "id": "T06-M1",
+    "id": "T06-M3",
+    "topicId": 6,
+    "topic": "J-POP",
+    "tier": "warm",
+    "selected": true,
+    "sub": "YOASOBI 애니 타이업",
+    "q": "유닛 YOASOBI가 담당한 애니메이션 주제가와 작품 연결 중 올바르지 않은 것은?",
+    "opts": [
+      "〈용사〉 — 던전밥 1기",
+      "〈괴물〉 — 비스타즈(BEASTARS) 2기",
+      "〈축복〉 — 기동전사 건담 수성의 마녀",
+      "〈UNDEAD〉 — 모노가타리 시리즈 오프&몬스터 시즌"
+    ],
+    "ansIdx": 0,
+    "hint": "",
+    "exp": "YOASOBI의 〈용사〉는 던전밥이 아니라 〈장송의 프리렌〉 1기 1쿨 오프닝 주제가다. 〈축복〉·〈괴물〉·〈UNDEAD〉의 타이업 연결은 모두 정확하다.",
+    "sources": [
+      "https://namu.wiki/w/YOASOBI",
+      "https://en.wikipedia.org/wiki/Yoasobi"
+    ],
+    "diff": "쉬움"
+  },
+  {
+    "id": "T06-W1",
+    "topicId": 6,
+    "topic": "J-POP",
+    "tier": "main",
+    "sub": "빌보드 연간 1위 계보",
+    "selected": true,
+    "q": "Billboard JAPAN 연간 종합 싱글(JAPAN Hot 100)의 2024년 → 2025년 → 2026년 1위 곡을 순서대로 나열한 것은?",
+    "opts": [
+      "Bling-Bang → 〈괴수〉 → 〈Brand New〉",
+      "〈아이돌〉 → 〈달링〉 → 〈IRIS OUT〉",
+      "〈만찬가〉 → 〈라일락〉 → 〈JANE DOE〉",
+      "Bling-Bang → 〈라일락〉 → 〈IRIS OUT〉"
+    ],
+    "ansIdx": 3,
+    "hint": "",
+    "exp": "빌보드 재팬 연간 Hot 100 1위는 2024년 Creepy Nuts 〈Bling-Bang-Bang-Born〉, 2025년 Mrs. GREEN APPLE 〈라일락〉, 2026년 요네즈 켄시 〈IRIS OUT〉이다.",
+    "sources": [
+      "https://www.billboard-japan.com/",
+      "https://namu.wiki/w/%EC%9A%94%EB%84%A4%EC%A6%88%20%EC%BC%84%EC%8B%9C"
+    ],
+    "note": "검수 통과 J2 계승.",
+    "diff": "보통"
+  },
+  {
+    "id": "T06-W2",
     "topicId": 6,
     "topic": "J-POP",
     "tier": "main",
     "selected": true,
-    "sub": "요루시카 콘셉트 앨범",
-    "q": "작사·작곡가 n-buna와 보컬 suis로 구성된 밴드 요루시카의 서사형 앨범·체제 설명 중 옳은 것은?",
+    "sub": "King Gnu 타이업 교차",
+    "q": "록 밴드 King Gnu의 대표곡과 애니메이션·드라마 타이업 연결 중 올바르지 않은 것은?",
     "opts": [
-      "데뷔 미니는 〈도작〉이며 보컬은 이쿠타 리라(ikura) 객원이다",
-      "1집 에이미의 편지에 2집 〈엘마〉의 시점으로 화답하는 서사다",
-      "〈엘마〉는 n-buna가 혼자 보컬을 맡아 부른 솔로 미니 앨범이다",
-      "보컬·작사작곡·기타의 3인조 체제로 데뷔부터 얼굴을 공개한다"
+      "〈一途(이치즈)〉·〈逆夢(사카유메)〉 — 극장판 주술회전 0 주제가",
+      "〈BOY〉 — 체인소 맨 TV 애니메이션 엔딩 주제가",
+      "〈白日(백일)〉 — 드라마 이노센스 원죄변호사 주제가",
+      "〈SPECIALZ〉 — 주술회전 2기 시부야 사변 오프닝"
     ],
     "ansIdx": 1,
     "hint": "",
-    "exp": "요루시카는 정규 1집 〈그렇기에 나는 음악을 그만두었다〉(에이미 시점)와 정규 2집 〈엘마〉(엘마 시점)가 이어지는 콘셉트 서사가 핵심이다. 데뷔 미니는 〈여름풀이 방해를 해〉이고, n-buna·suis 2인조 얼굴 비공개 체제다.",
+    "exp": "King Gnu의 〈BOY〉는 체인소 맨이 아니라 애니메이션 〈임금님 랭킹(왕님 랭킹)〉 1쿨 오프닝 주제가다. 〈一途〉·〈逆夢〉·〈SPECIALZ〉·〈白日〉의 타이업은 모두 정확하다.",
     "sources": [
-      "https://namu.wiki/w/%EC%9A%94%EB%A3%A8%EC%8B%9C%EC%B9%B4",
-      "https://en.wikipedia.org/wiki/Yorushika"
-    ]
+      "https://namu.wiki/w/King%20Gnu",
+      "https://en.wikipedia.org/wiki/King_Gnu"
+    ],
+    "diff": "보통"
   },
   {
     "id": "T06-M2",
@@ -131,29 +112,54 @@
     "sources": [
       "https://namu.wiki/w/%EC%9A%94%EB%84%A4%EC%A6%88%20%EC%BC%84%EC%8B%9C",
       "https://en.wikipedia.org/wiki/Kenshi_Yonezu"
-    ]
+    ],
+    "diff": "보통"
   },
   {
-    "id": "T06-M3",
+    "id": "T06-M6",
     "topicId": 6,
     "topic": "J-POP",
     "tier": "main",
     "selected": true,
-    "sub": "YOASOBI 애니 타이업",
-    "q": "유닛 YOASOBI가 담당한 애니메이션 주제가와 작품 연결 중 올바르지 않은 것은?",
+    "sub": "애니 주제가 아티스트 교차",
+    "q": "〈SPY×FAMILY〉와 〈체인소 맨〉 TV 애니메이션 주제가(OP·ED)와 담당 아티스트 연결 중 틀린 것은?",
     "opts": [
-      "〈축복〉 — 기동전사 건담 수성의 마녀",
-      "〈괴물〉 — 비스타즈(BEASTARS) 2기",
-      "〈용사〉 — 던전밥 1기",
-      "〈UNDEAD〉 — 모노가타리 시리즈 오프&몬스터 시즌"
+      "〈CHAINSAW BLOOD〉 — Vaundy (체인소 맨 ED)",
+      "〈희극〉 — 호시노 겐 (SPY×FAMILY ED)",
+      "〈잔기〉 — 요루시카 (체인소 맨 ED)",
+      "〈믹스 너츠〉 — Official髭男dism (SPY×FAMILY OP)"
     ],
     "ansIdx": 2,
     "hint": "",
-    "exp": "YOASOBI의 〈용사〉는 던전밥이 아니라 〈장송의 프리렌〉 1기 1쿨 오프닝 주제가다. 〈축복〉·〈괴물〉·〈UNDEAD〉의 타이업 연결은 모두 정확하다.",
+    "exp": "〈체인소 맨〉 2화 엔딩곡 〈잔기〉는 요루시카가 아니라 '계속 한밤중이면 좋을 텐데.(즛토마요)'가 부른 곡이다. 호시노 겐·Vaundy·Official髭男dism 연결은 모두 옳다.",
     "sources": [
-      "https://namu.wiki/w/YOASOBI",
-      "https://en.wikipedia.org/wiki/Yoasobi"
-    ]
+      "https://namu.wiki/w/%EC%9E%94%EA%B8%B0(%EB%85%B8%EB%9E%98)",
+      "https://namu.wiki/w/SPY%C3%97FAMILY/%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98"
+    ],
+    "diff": "보통"
+  },
+  {
+    "id": "T06-M1",
+    "topicId": 6,
+    "topic": "J-POP",
+    "tier": "main",
+    "selected": true,
+    "sub": "요루시카 콘셉트 앨범",
+    "q": "작사·작곡가 n-buna와 보컬 suis로 구성된 밴드 요루시카의 서사형 앨범·체제 설명 중 옳은 것은?",
+    "opts": [
+      "데뷔 미니는 〈도작〉이며 보컬은 이쿠타 리라(ikura) 객원이다",
+      "1집 에이미의 편지에 2집 〈엘마〉의 시점으로 화답하는 서사다",
+      "〈엘마〉는 n-buna가 혼자 보컬을 맡아 부른 솔로 미니 앨범이다",
+      "보컬·작사작곡·기타의 3인조 체제로 데뷔부터 얼굴을 공개한다"
+    ],
+    "ansIdx": 1,
+    "hint": "",
+    "exp": "요루시카는 정규 1집 〈그렇기에 나는 음악을 그만두었다〉(에이미 시점)와 정규 2집 〈엘마〉(엘마 시점)가 이어지는 콘셉트 서사가 핵심이다. 데뷔 미니는 〈여름풀이 방해를 해〉이고, n-buna·suis 2인조 얼굴 비공개 체제다.",
+    "sources": [
+      "https://namu.wiki/w/%EC%9A%94%EB%A3%A8%EC%8B%9C%EC%B9%B4",
+      "https://en.wikipedia.org/wiki/Yorushika"
+    ],
+    "diff": "어려움"
   },
   {
     "id": "T06-M4",
@@ -176,52 +182,32 @@
       "https://namu.wiki/w/Ado",
       "https://en.wikipedia.org/wiki/Show_(Ado_song)"
     ],
-    "note": "검수 통과 J4 계승."
+    "note": "검수 통과 J4 계승.",
+    "diff": "어려움"
   },
   {
-    "id": "T06-M5",
+    "id": "T06-W3",
     "topicId": 6,
     "topic": "J-POP",
-    "tier": "main",
-    "sub": "글로벌 스트리밍 차트",
+    "tier": "warm",
+    "sub": "일본 레코드 대상 4연패",
     "selected": false,
-    "q": "빌보드 재팬 해외 차트(Japan Songs)와 글로벌 스트리밍 기록 설명 중 옳은 것은?",
+    "q": "2023~2026년 일본 레코드 대상에서 사상 첫 4연패를 달성한 Mrs. GREEN APPLE의 연도별 수상곡 중 틀린 것은?",
     "opts": [
-      "2025년 연간 해외 랭킹에서 〈Bling-Bang〉이 〈오토노케〉를 제쳤다",
-      "imase 〈NIGHT DANCER〉는 해외 일본곡 차트 1위 기록이 없다",
-      "tuki. 〈만찬가〉는 2024년 빌보드 재팬 연간 Hot 100 1위였다",
-      "Creepy Nuts 〈오토노케〉가 2025년 글로벌 차트 5개국 1위를 했다"
+      "2023년: 〈케세라세라〉",
+      "2026년: 〈쿠스시키〉",
+      "2025년: 〈달링〉",
+      "2024년: 〈라일락〉"
     ],
-    "ansIdx": 3,
+    "ansIdx": 1,
     "hint": "",
-    "exp": "2025년 연간 해외 Japan Songs에서 〈오토노케〉(단다단 OP)가 5개국 1위, 〈Bling-Bang-Bang-Born〉이 2위였다. 〈만찬가〉는 2024년 Hot 100 2위다.",
+    "exp": "2026년 제68회 일본 레코드 대상 수상곡은 〈Brand New〉다(〈쿠스시키〉는 2025년 연간 차트 상위권 곡).",
     "sources": [
-      "https://www.billboard-japan.com/",
-      "https://namu.wiki/w/Creepy%20Nuts"
+      "https://www.tbs.co.jp/recordaward/",
+      "https://namu.wiki/w/Mrs.%20GREEN%20APPLE"
     ],
-    "note": "검수 통과 J8 계승."
-  },
-  {
-    "id": "T06-M6",
-    "topicId": 6,
-    "topic": "J-POP",
-    "tier": "main",
-    "selected": false,
-    "sub": "애니 주제가 아티스트 교차",
-    "q": "〈SPY×FAMILY〉와 〈체인소 맨〉 TV 애니메이션 주제가(OP·ED)와 담당 아티스트 연결 중 틀린 것은?",
-    "opts": [
-      "〈잔기〉 — 요루시카 (체인소 맨 ED)",
-      "〈희극〉 — 호시노 겐 (SPY×FAMILY ED)",
-      "〈CHAINSAW BLOOD〉 — Vaundy (체인소 맨 ED)",
-      "〈믹스 너츠〉 — Official髭男dism (SPY×FAMILY OP)"
-    ],
-    "ansIdx": 0,
-    "hint": "",
-    "exp": "〈체인소 맨〉 2화 엔딩곡 〈잔기〉는 요루시카가 아니라 '계속 한밤중이면 좋을 텐데.(즛토마요)'가 부른 곡이다. 호시노 겐·Vaundy·Official髭男dism 연결은 모두 옳다.",
-    "sources": [
-      "https://namu.wiki/w/%EC%9E%94%EA%B8%B0(%EB%85%B8%EB%9E%98)",
-      "https://namu.wiki/w/SPY%C3%97FAMILY/%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98"
-    ]
+    "note": "검수 통과 J3 계승.",
+    "diff": "쉬움"
   },
   {
     "id": "T06-M7",
@@ -243,7 +229,8 @@
     "sources": [
       "https://namu.wiki/w/%EC%9A%94%EB%84%A4%EC%A6%88%20%EC%BC%84%EC%8B%9C",
       "https://en.wikipedia.org/wiki/Stray_Sheep"
-    ]
+    ],
+    "diff": "보통"
   },
   {
     "id": "T06-M8",
@@ -266,6 +253,31 @@
       "https://namu.wiki/w/%E9%A3%9B%E8%A1%8C%E8%89%87",
       "https://namu.wiki/w/%E4%B8%80%E9%80%94"
     ],
-    "note": "피드백 반영: King Gnu 대표곡 심화 문항!"
+    "note": "피드백 반영: King Gnu 대표곡 심화 문항!",
+    "diff": "보통"
+  },
+  {
+    "id": "T06-M5",
+    "topicId": 6,
+    "topic": "J-POP",
+    "tier": "main",
+    "sub": "글로벌 스트리밍 차트",
+    "selected": false,
+    "q": "빌보드 재팬 해외 차트(Japan Songs)와 글로벌 스트리밍 기록 설명 중 옳은 것은?",
+    "opts": [
+      "2025년 연간 해외 랭킹에서 〈Bling-Bang〉이 〈오토노케〉를 제쳤다",
+      "imase 〈NIGHT DANCER〉는 해외 일본곡 차트 1위 기록이 없다",
+      "tuki. 〈만찬가〉는 2024년 빌보드 재팬 연간 Hot 100 1위였다",
+      "Creepy Nuts 〈오토노케〉가 2025년 글로벌 차트 5개국 1위를 했다"
+    ],
+    "ansIdx": 3,
+    "hint": "",
+    "exp": "2025년 연간 해외 Japan Songs에서 〈오토노케〉(단다단 OP)가 5개국 1위, 〈Bling-Bang-Bang-Born〉이 2위였다. 〈만찬가〉는 2024년 Hot 100 2위다.",
+    "sources": [
+      "https://www.billboard-japan.com/",
+      "https://namu.wiki/w/Creepy%20Nuts"
+    ],
+    "note": "검수 통과 J8 계승.",
+    "diff": "어려움"
   }
 ]

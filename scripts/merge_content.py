@@ -54,16 +54,16 @@ def merge_topics():
     selected_all = []
     n_topics = len(files)
     n_cands_total = sum(len(json.load(open(f, encoding='utf-8'))) for f in files)
-    n_active_total = n_topics * 6
+    n_active_total = sum(sum(1 for q in json.load(open(f, encoding='utf-8')) if q.get('selected')) for f in files)
     report_lines = [
-        f'# QUIZ ATELIER v27 — {n_topics}개 주제 퀴즈 전체 후보 리포트 ({n_cands_total}문항 → 임시 탑재 {n_active_total}문항)',
+        f'# QUIZ ATELIER v27 — {n_topics}개 주제 퀴즈 전체 후보 리포트 ({n_cands_total}문항 → 탑재 {n_active_total}문항)',
         '',
-        '> 아침에 각 주제별 **12개 후보(몸풀이 4 + 메인 8)**를 보시고, 현재 앱에 임시 탑재된 `⭐ 추천(6문항)`을 그대로 쓰거나 후보 번호를 바꿔 채택할 수 있습니다.',
-        '> 모든 문항은 순수 4지선다(ㄱ·ㄴ·ㄷ·표 금지), 다중 지식 교차, 고인물 난이도, 웹 2출처 이상 교차 검증을 거쳤습니다. (주제 퀴즈 전 문항 힌트 없음)',
+        '> 각 주제별 **탑재 8문항(쉬움 2 · 보통 4 · 어려움 2)**에서 **라운드당 2장 중 1장을 출전 대표 3인이 투표**해 총 **4라운드**를 진행합니다. (나머지 4문항은 예비 후보)',
+        '> 모든 문항은 순수 4지선다(ㄱ·ㄴ·ㄷ·표 금지), 웹 2출처 이상 교차 검증을 거쳤습니다. (주제 퀴즈 전 문항 힌트 없음)',
         '',
         '## 요약 목차',
         '',
-        '| No | 주제 | 후보 수 | 임시 탑재 6문항 (몸풀이 2 + 메인 4) | 세부 영역 분산 |',
+        '| No | 주제 | 후보 수 | 탑재 8문항 (쉬움 2 · 보통 4 · 어려움 2) | 세부 영역 분산 |',
         '| :-: | :--- | :-: | :--- | :--- |',
     ]
 
@@ -76,18 +76,18 @@ def merge_topics():
         tname = cands[0].get('topic')
         sel = [q for q in cands if q.get('selected')]
         selected_all.extend(sel)
-        sel_ids = ', '.join(f"`{q['id']}`" for q in sel)
+        sel_ids = ', '.join(f"`{q['id']}`({q.get('diff', '')[0]})" for q in sel)
         subs = ' · '.join(q.get('sub', '') for q in sel)
         report_lines.append(f'| {tid} | **{tname}** | {len(cands)} | {sel_ids} | {subs} |')
 
         sec = [f'---', f'## {tid}. {tname} (`{os.path.basename(f)}`)', '']
         for q in cands:
-            mark = '⭐ **[임시 탑재]**' if q.get('selected') else '▫️ 후보'
-            tier_kr = '몸풀이' if q.get('tier') == 'warm' else '메인'
+            mark = '⭐ **[탑재]**' if q.get('selected') else '▫️ 예비'
+            diff_kr = q.get('diff') or ('쉬움' if q.get('tier') == 'warm' else '보통')
             circles = ['①', '②', '③', '④']
             opts_str = ' / '.join(f"{'**' if i == q['ansIdx'] else ''}{circles[i]} {o}{'**' if i == q['ansIdx'] else ''}" for i, o in enumerate(q['opts']))
             srcs = ', '.join(q.get('sources') or [])
-            sec.append(f"### `{q['id']}` {mark} · `{tier_kr}` · `{q.get('sub', '')}`")
+            sec.append(f"### `{q['id']}` {mark} · `{diff_kr}` · `{q.get('sub', '')}`")
             sec.append(f"- **문제**: {q['q']}")
             sec.append(f"- **선지**: {opts_str}")
             if str(q.get('hint', '')).strip():

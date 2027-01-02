@@ -178,6 +178,7 @@ function buildPublicMeta() {
     topicId: curTopicQ.topicId,
     topic: curTopicQ.topic,
     tier: curTopicQ.tier,
+    diff: getTopicDiff(curTopicQ),
     sub: curTopicQ.sub,
     q: curTopicQ.q,
     opts: curTopicQ.opts,
@@ -255,10 +256,17 @@ function buildPublicMeta() {
 
     // Topic Quiz state (Full 3-screen sync!)
     topicCompletedIds: state.topicCompletedIds,
+    topicPickTurnTeam: state.topicPickTurnTeam || 'A',
     topicCourse: state.topicCourse,
     topicActiveId: state.topicActiveId,
     topicQueue: state.topicQueue,
     topicCursor: state.topicCursor,
+    topicPlayedCount: state.topicPlayedCount || 0,
+    topicMaxRounds: state.topicMaxRounds || 4,
+    topicCurrentQId: state.topicCurrentQId || null,
+    topicVotePair: state.topicVotePair || [],
+    topicVotePairObjs: getTopicVotePairObjs(),
+    topicRepVotes: state.topicRepVotes || {},
     topicRoundSeq: state.topicRoundSeq,
     topicPhase: state.topicPhase,
     currentTopicQObj: safeTopicQ,
@@ -269,6 +277,7 @@ function buildPublicMeta() {
     topicEliminatedOpts: state.topicEliminatedOpts,
     topicActiveDoubleTeams: state.topicActiveDoubleTeams,
     topicActiveShieldTeams: state.topicActiveShieldTeams,
+    topicActiveSearchTeams: state.topicActiveSearchTeams || [],
     topicSnipePairs: state.topicSnipePairs,
     topicSkillProposals: state.topicSkillProposals,
     topicActiveTimerSec: state.topicActiveTimerSec,
@@ -406,10 +415,17 @@ function applyRemoteMeta(meta) {
 
   // Topic Quiz fields
   state.topicCompletedIds = meta.topicCompletedIds || [];
+  state.topicPickTurnTeam = meta.topicPickTurnTeam || 'A';
   state.topicCourse = meta.topicCourse || 'full';
   state.topicActiveId = meta.topicActiveId || null;
   state.topicQueue = meta.topicQueue || [];
   state.topicCursor = meta.topicCursor || 0;
+  state.topicPlayedCount = meta.topicPlayedCount || 0;
+  state.topicMaxRounds = meta.topicMaxRounds || 4;
+  state.topicCurrentQId = meta.topicCurrentQId || null;
+  state.topicVotePair = meta.topicVotePair || [];
+  state._remoteTopicVotePairObjs = meta.topicVotePairObjs || [];
+  state.topicRepVotes = meta.topicRepVotes || {};
   state.topicRoundSeq = meta.topicRoundSeq || 1;
   state.topicPhase = meta.topicPhase || 'grid';
   state._remoteCurrentTopicQ = meta.currentTopicQObj || null;
@@ -420,6 +436,7 @@ function applyRemoteMeta(meta) {
   state.topicEliminatedOpts = meta.topicEliminatedOpts || [];
   state.topicActiveDoubleTeams = meta.topicActiveDoubleTeams || [];
   state.topicActiveShieldTeams = meta.topicActiveShieldTeams || [];
+  state.topicActiveSearchTeams = meta.topicActiveSearchTeams || [];
   state.topicSnipePairs = meta.topicSnipePairs || {};
   state.topicSkillProposals = meta.topicSkillProposals || {};
   state.topicActiveTimerSec = meta.topicActiveTimerSec || 60;
@@ -493,6 +510,8 @@ function sendPlayerAction(action, payload) {
     fbWritePath(`teamNames/${payload.teamKey}`, payload);
   } else if (action === 'MISSION_INPUT') {
     fbWritePath(`missionInputs/${payload.missionId}/${payload.entryKey}`, payload);
+  } else if (action === 'TOPIC_REP_VOTE') {
+    fbWritePath(`topicRepVotes/t${state.topicRoundSeq}/${payload.teamKey}`, payload);
   } else if (action === 'TOPIC_ANSWER') {
     fbWritePath(`topicAnswers/t${state.topicRoundSeq}/${payload.teamKey}`, payload);
   } else if (action === 'TOPIC_SUPPORTER') {
@@ -570,13 +589,22 @@ function handleIncomingPlayerAction(action, p) {
       state.activeMission.inputs[p.entryKey] = p;
       dirty = true;
     }
+  } else if (action === 'TOPIC_REP_VOTE') {
+    if (state.topicPhase === 'vote' && ['A', 'B', 'C'].includes(p.teamKey) && (state.topicVotePair || []).includes(p.qId)) {
+      const e = state.topicEntries[p.teamKey];
+      if (e && e.role === 'compete' && e.playerId === p.playerId) {
+        state.topicRepVotes[p.teamKey] = p.qId;
+        playSfx('vote');
+        dirty = true;
+      }
+    }
   } else if (action === 'TOPIC_ANSWER') {
     if (state.topicPhase === 'question' && state.topicOptionsOpened && !state.topicScored) {
       applyTopicRepAnswer(p.teamKey, p.playerId, p.optIdx, p.cancelled, p.ts, p.graceUntil);
       dirty = true;
     }
   } else if (action === 'TOPIC_SUPPORTER') {
-    if (state.topicPhase === 'question' && ['A', 'B', 'C'].includes(p.teamKey)) {
+    if (state.topicPhase === 'question' && ['A', 'B', 'C'].includes(p.teamKey) && (state.topicActiveSearchTeams || []).includes(p.teamKey)) {
       if (!state.topicSupporters[p.teamKey]) state.topicSupporters[p.teamKey] = {};
       state.topicSupporters[p.teamKey][p.playerId] = {
         name: p.name,
@@ -587,12 +615,12 @@ function handleIncomingPlayerAction(action, p) {
       dirty = true;
     }
   } else if (action === 'TOPIC_BET') {
-    if ((state.topicPhase === 'setup' || state.topicPhase === 'question') && !state.topicScored) {
+    if ((state.topicPhase === 'setup' || state.topicPhase === 'vote' || state.topicPhase === 'question') && !state.topicScored) {
       state.topicBets[p.playerId] = {
         name: p.name,
         team: p.team,
         targetTeam: p.targetTeam,
-        pick: p.pick, // 'correct' | 'wrong'
+        pick: p.pick, // 'correct' | 'none'
         ts: p.ts || Date.now()
       };
       dirty = true;
@@ -811,10 +839,28 @@ async function connectFirebaseRealtime() {
         }
       }));
 
+      fbUnsubs.push(sdk.onValue(roomRef('topicRepVotes'), (snap) => {
+        const all = snap.val() || {};
+        const rVotes = all[`t${state.topicRoundSeq}`] || {};
+        if (state.topicPhase !== 'vote') return;
+        let changed = false;
+        ['A', 'B', 'C'].forEach(tk => {
+          const v = rVotes[tk];
+          const e = state.topicEntries[tk];
+          if (v && e && e.role === 'compete' && e.playerId === v.playerId && (state.topicVotePair || []).includes(v.qId)) {
+            if (state.topicRepVotes[tk] !== v.qId) {
+              state.topicRepVotes[tk] = v.qId;
+              changed = true;
+            }
+          }
+        });
+        if (changed) { saveState(true); renderSmart(); }
+      }));
+
       fbUnsubs.push(sdk.onValue(roomRef('topicBets'), (snap) => {
         const all = snap.val() || {};
         const rBets = all[`t${state.topicRoundSeq}`] || {};
-        if (state.topicPhase !== 'setup' && state.topicPhase !== 'question') return;
+        if (state.topicPhase !== 'setup' && state.topicPhase !== 'vote' && state.topicPhase !== 'question') return;
         if (JSON.stringify(rBets) !== JSON.stringify(state.topicBets)) {
           state.topicBets = rBets;
           saveState(true);

@@ -9,46 +9,25 @@
     "q": "방어팀 밴딧·카이드가 강화 벽에 전류를 흘릴 때, 이를 직접 무력화하거나 우회하는 공격팀 수단이 아닌 것은?",
     "opts": [
       "대처(Thatcher)의 EMP 수류탄",
-      "글라즈(Glaz)의 열화상 조준경",
       "칼리(Kali)의 LV 폭발형 창",
+      "글라즈(Glaz)의 열화상 조준경",
       "매버릭(Maverick)의 수리 토치"
     ],
-    "ansIdx": 1,
+    "ansIdx": 2,
     "hint": "",
     "exp": "대처(EMP 비활성화)·칼리(창 폭발 파괴)·매버릭(토치로 강화 벽 상하단 절단)은 모두 전류 벽 파훼 수단이지만, 글라즈의 열화상 조준경은 연막 투시 저격용이라 전류 장치를 제거할 수 없다.",
     "sources": [
       "https://rainbowsix.fandom.com/wiki/Bandit",
       "https://rainbowsix.fandom.com/wiki/Kaid"
-    ]
-  },
-  {
-    "id": "T18-W2",
-    "topicId": 18,
-    "topic": "레인보우 식스 시즈",
-    "tier": "warm",
-    "selected": true,
-    "sub": "오리지널 CTU·국적 매칭",
-    "q": "시즈 출시 초기 오리지널 5개 부대(SAS·FBI SWAT·GIGN·Spetsnaz·GSG-9)와 소속 오퍼레이터 연결이 틀린 것은?",
-    "opts": [
-      "미국 FBI SWAT — 애쉬 · 써마이트 · 펄스 · 발키리",
-      "영국 SAS — 슬레지 · 대처 · 스모크 · 뮤트",
-      "프랑스 GIGN — 트위치 · 몽타뉴 · 닥 · 룩",
-      "독일 GSG-9 — 아이큐 · 블리츠 · 예거 · 밴딧"
     ],
-    "ansIdx": 0,
-    "hint": "",
-    "exp": "발키리는 오리지널 FBI SWAT이 아니라 Year 1 시즌 2에 블랙비어드와 함께 추가된 미국 해군 '네이비 씰(Navy SEALs)' 소속이다. FBI SWAT의 네 번째 오리지널 오퍼레이터는 '캐슬(Castle)'이다.",
-    "sources": [
-      "https://rainbowsix.fandom.com/wiki/FBI_SWAT",
-      "https://rainbowsix.fandom.com/wiki/Valkyrie"
-    ]
+    "diff": "쉬움"
   },
   {
     "id": "T18-W3",
     "topicId": 18,
     "topic": "레인보우 식스 시즈",
     "tier": "warm",
-    "selected": false,
+    "selected": true,
     "sub": "한국 707특임단·전용 총기",
     "q": "대한민국 제707특수임무단 소속 도깨비(Dokkaebi)와 비질(Vigil)이 함께 공유하는 슬러그 탄환 산탄총은?",
     "opts": [
@@ -63,7 +42,146 @@
     "sources": [
       "https://rainbowsix.fandom.com/wiki/707th_SMB",
       "https://rainbowsix.fandom.com/wiki/BOSG.12.2"
-    ]
+    ],
+    "diff": "쉬움"
+  },
+  {
+    "id": "T18-W2",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "selected": true,
+    "sub": "오리지널 CTU·국적 매칭",
+    "q": "시즈 출시 초기 오리지널 5개 부대(SAS·FBI SWAT·GIGN·Spetsnaz·GSG-9)와 소속 오퍼레이터 연결이 틀린 것은?",
+    "opts": [
+      "독일 GSG-9 — 아이큐 · 블리츠 · 예거 · 밴딧",
+      "영국 SAS — 슬레지 · 대처 · 스모크 · 뮤트",
+      "프랑스 GIGN — 트위치 · 몽타뉴 · 닥 · 룩",
+      "미국 FBI SWAT — 애쉬 · 써마이트 · 펄스 · 발키리"
+    ],
+    "ansIdx": 3,
+    "hint": "",
+    "exp": "발키리는 오리지널 FBI SWAT이 아니라 Year 1 시즌 2에 블랙비어드와 함께 추가된 미국 해군 '네이비 씰(Navy SEALs)' 소속이다. FBI SWAT의 네 번째 오리지널 오퍼레이터는 '캐슬(Castle)'이다.",
+    "sources": [
+      "https://rainbowsix.fandom.com/wiki/FBI_SWAT",
+      "https://rainbowsix.fandom.com/wiki/Valkyrie"
+    ],
+    "diff": "보통"
+  },
+  {
+    "id": "T18-M1",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "selected": true,
+    "sub": "맵 수직 구조·지하층 유무",
+    "q": "시즈의 대표 랭크 맵들 가운데 '지하층(Basement)이 없고 지상 1~2층으로만 구성된' 맵이 아닌 것은?",
+    "opts": [
+      "국경 (Border)",
+      "별장 (Chalet)",
+      "해안선 (Coastline)",
+      "마천루 (Skyscraper)"
+    ],
+    "ansIdx": 1,
+    "hint": "",
+    "exp": "별장(Chalet)은 지하 와인 창고·차고(B1)와 1층·2층의 3개 층 구조다. 반면 국경·해안선·마천루(및 테마파크)는 지하층 없이 1층과 2층만으로 이루어진 2층 구조 맵이다.",
+    "sources": [
+      "https://rainbowsix.fandom.com/wiki/Chalet",
+      "https://rainbowsix.fandom.com/wiki/Coastline"
+    ],
+    "diff": "보통"
+  },
+  {
+    "id": "T18-M2",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "selected": true,
+    "sub": "전장 맵 배경 국가 매칭",
+    "q": "레인보우 식스 시즈의 클래식 전장 맵과 해당 맵의 공식 배경 국가 연결이 올바르지 않은 것은?",
+    "opts": [
+      "카페 도스토옙스키 (Kafe) — 폴란드 바르샤바",
+      "클럽하우스 (Clubhouse) — 독일 하노버",
+      "영사관 (Consulate) — 코트디부아르 아비장",
+      "해안선 (Coastline) — 스페인 이비자"
+    ],
+    "ansIdx": 0,
+    "hint": "",
+    "exp": "카페 도스토옙스키는 폴란드가 아니라 '러시아 모스크바'를 배경으로 한 맵이다. 클럽하우스(독일)·영사관(코트디부아르)·해안선(스페인 이비자)은 모두 정확한 공식 배경 국가다.",
+    "sources": [
+      "https://rainbowsix.fandom.com/wiki/Kafe_Dostoyevsky",
+      "https://rainbowsix.fandom.com/wiki/Consulate"
+    ],
+    "diff": "보통"
+  },
+  {
+    "id": "T18-M5",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "selected": true,
+    "sub": "시그니처 총기·오퍼 매칭",
+    "q": "시즈 유저들에게 상징적으로 각인된 대표 총기와 해당 총기를 사용하는 오퍼레이터 연결이 틀린 것은?",
+    "opts": [
+      "R4-C — 애쉬(Ash) · 람(Ram)",
+      "MP5 — 닥(Doc) · 룩(Rook) · 멜루시(Melusi)",
+      "AK-12 — 써마이트(Thermite) · 슬레지(Sledge)",
+      "SMG-11 — 스모크 · 뮤트 · 아마루"
+    ],
+    "ansIdx": 2,
+    "hint": "",
+    "exp": "강력한 화력의 AK-12는 러시아 퓨즈(Fuze)와 노르웨이 에이스(Ace)의 주무기다. 써마이트는 556xi, 슬레지는 L85A2를 사용한다.",
+    "sources": [
+      "https://rainbowsix.fandom.com/wiki/AK-12",
+      "https://rainbowsix.fandom.com/wiki/R4-C"
+    ],
+    "diff": "보통"
+  },
+  {
+    "id": "T18-M3",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "selected": true,
+    "sub": "뮤트 재머 심화 판정",
+    "q": "방어팀 뮤트(Mute)의 신호 방해기 범위 안에서 발생하는 공격팀 가젯·능력 상호작용 판정 중 틀린 것은?",
+    "opts": [
+      "방해기 범위 안 방어팀원은 라이온의 EE-ONE-D 스캔에 안 걸린다",
+      "매버릭의 수리 토치도 전자 가젯이라 방해기 안에서 불꽃이 꺼진다",
+      "공격팀 블리츠가 방해기 범위 안에 들어가면 섬광 방패가 막힌다",
+      "방해기 범위 안에서 도깨비 전화가 울리면 즉시 끊기고 차단된다"
+    ],
+    "ansIdx": 1,
+    "hint": "",
+    "exp": "매버릭의 수리 토치는 기계식 가스 토치라 뮤트 신호 방해기나 밴딧 전류에 일절 방해받지 않는다. 반면 라이온 스캔 회피, 도깨비 전화 차단, 블리츠 섬광 무력화는 모두 뮤트 재머의 실제 판정이다.",
+    "sources": [
+      "https://rainbowsix.fandom.com/wiki/Mute",
+      "https://rainbowsix.fandom.com/wiki/Maverick"
+    ],
+    "diff": "어려움"
+  },
+  {
+    "id": "T18-M4",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "selected": true,
+    "sub": "예거 vs 와마이 투사체 판정",
+    "q": "투사체 방어 오퍼레이터 예거(ADS)와 와마이(마그넷)의 가젯 판정 차이에 대한 설명 중 틀린 것은?",
+    "opts": [
+      "예거 ADS는 투사체를 공중 파괴, 와마이 마그넷은 끌어당겨 터뜨린다",
+      "와마이 마그넷은 카피탕의 질식·연막 화살까지 끌어당겨 궤도를 꺾는다",
+      "와마이 마그넷은 포획한 투사체를 폭발시키며 본인도 1회용으로 파괴",
+      "예거 ADS는 아군의 C4·충격 수류탄도 적 투사체처럼 요격 파괴한다"
+    ],
+    "ansIdx": 3,
+    "hint": "",
+    "exp": "예거의 ADS는 공격팀 투사체만 요격하며 방어팀 아군의 C4·충격 수류탄은 건드리지 않는다. 와마이 마그넷은 예거가 못 막는 카피탕 화살·그리드락 트랙스까지 끌어당긴 뒤 자폭하는 차이가 있다.",
+    "sources": [
+      "https://rainbowsix.fandom.com/wiki/Wamai",
+      "https://rainbowsix.fandom.com/wiki/J%C3%A4ger"
+    ],
+    "diff": "어려움"
   },
   {
     "id": "T18-W4",
@@ -85,139 +203,8 @@
     "sources": [
       "https://rainbowsix.fandom.com/wiki/Operators",
       "https://namu.wiki/w/%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%20%EC%8B%9D%EC%8A%A4%20%EC%8B%9C%EC%A6%88"
-    ]
-  },
-  {
-    "id": "T18-M1",
-    "topicId": 18,
-    "topic": "레인보우 식스 시즈",
-    "tier": "main",
-    "selected": true,
-    "sub": "맵 수직 구조·지하층 유무",
-    "q": "시즈의 대표 랭크 맵들 가운데 '지하층(Basement)이 없고 지상 1~2층으로만 구성된' 맵이 아닌 것은?",
-    "opts": [
-      "국경 (Border)",
-      "해안선 (Coastline)",
-      "별장 (Chalet)",
-      "마천루 (Skyscraper)"
     ],
-    "ansIdx": 2,
-    "hint": "",
-    "exp": "별장(Chalet)은 지하 와인 창고·차고(B1)와 1층·2층의 3개 층 구조다. 반면 국경·해안선·마천루(및 테마파크)는 지하층 없이 1층과 2층만으로 이루어진 2층 구조 맵이다.",
-    "sources": [
-      "https://rainbowsix.fandom.com/wiki/Chalet",
-      "https://rainbowsix.fandom.com/wiki/Coastline"
-    ]
-  },
-  {
-    "id": "T18-M2",
-    "topicId": 18,
-    "topic": "레인보우 식스 시즈",
-    "tier": "main",
-    "selected": true,
-    "sub": "전장 맵 배경 국가 매칭",
-    "q": "레인보우 식스 시즈의 클래식 전장 맵과 해당 맵의 공식 배경 국가 연결이 올바르지 않은 것은?",
-    "opts": [
-      "클럽하우스 (Clubhouse) — 독일 하노버",
-      "카페 도스토옙스키 (Kafe) — 폴란드 바르샤바",
-      "영사관 (Consulate) — 코트디부아르 아비장",
-      "해안선 (Coastline) — 스페인 이비자"
-    ],
-    "ansIdx": 1,
-    "hint": "",
-    "exp": "카페 도스토옙스키는 폴란드가 아니라 '러시아 모스크바'를 배경으로 한 맵이다. 클럽하우스(독일)·영사관(코트디부아르)·해안선(스페인 이비자)은 모두 정확한 공식 배경 국가다.",
-    "sources": [
-      "https://rainbowsix.fandom.com/wiki/Kafe_Dostoyevsky",
-      "https://rainbowsix.fandom.com/wiki/Consulate"
-    ]
-  },
-  {
-    "id": "T18-M3",
-    "topicId": 18,
-    "topic": "레인보우 식스 시즈",
-    "tier": "main",
-    "selected": true,
-    "sub": "뮤트 재머 심화 판정",
-    "q": "방어팀 뮤트(Mute)의 신호 방해기 범위 안에서 발생하는 공격팀 가젯·능력 상호작용 판정 중 틀린 것은?",
-    "opts": [
-      "방해기 범위 안 방어팀원은 라이온의 EE-ONE-D 스캔에 안 걸린다",
-      "방해기 범위 안에서 도깨비 전화가 울리면 즉시 끊기고 차단된다",
-      "공격팀 블리츠가 방해기 범위 안에 들어가면 섬광 방패가 막힌다",
-      "매버릭의 수리 토치도 전자 가젯이라 방해기 안에서 불꽃이 꺼진다"
-    ],
-    "ansIdx": 3,
-    "hint": "",
-    "exp": "매버릭의 수리 토치는 기계식 가스 토치라 뮤트 신호 방해기나 밴딧 전류에 일절 방해받지 않는다. 반면 라이온 스캔 회피, 도깨비 전화 차단, 블리츠 섬광 무력화는 모두 뮤트 재머의 실제 판정이다.",
-    "sources": [
-      "https://rainbowsix.fandom.com/wiki/Mute",
-      "https://rainbowsix.fandom.com/wiki/Maverick"
-    ]
-  },
-  {
-    "id": "T18-M4",
-    "topicId": 18,
-    "topic": "레인보우 식스 시즈",
-    "tier": "main",
-    "selected": true,
-    "sub": "예거 vs 와마이 투사체 판정",
-    "q": "투사체 방어 오퍼레이터 예거(ADS)와 와마이(마그넷)의 가젯 판정 차이에 대한 설명 중 틀린 것은?",
-    "opts": [
-      "예거 ADS는 투사체를 공중 파괴, 와마이 마그넷은 끌어당겨 터뜨린다",
-      "와마이 마그넷은 카피탕의 질식·연막 화살까지 끌어당겨 궤도를 꺾는다",
-      "예거 ADS는 아군의 C4·충격 수류탄도 적 투사체처럼 요격 파괴한다",
-      "와마이 마그넷은 포획한 투사체를 폭발시키며 본인도 1회용으로 파괴"
-    ],
-    "ansIdx": 2,
-    "hint": "",
-    "exp": "예거의 ADS는 공격팀 투사체만 요격하며 방어팀 아군의 C4·충격 수류탄은 건드리지 않는다. 와마이 마그넷은 예거가 못 막는 카피탕 화살·그리드락 트랙스까지 끌어당긴 뒤 자폭하는 차이가 있다.",
-    "sources": [
-      "https://rainbowsix.fandom.com/wiki/Wamai",
-      "https://rainbowsix.fandom.com/wiki/J%C3%A4ger"
-    ]
-  },
-  {
-    "id": "T18-M5",
-    "topicId": 18,
-    "topic": "레인보우 식스 시즈",
-    "tier": "main",
-    "selected": false,
-    "sub": "시그니처 총기·오퍼 매칭",
-    "q": "시즈 유저들에게 상징적으로 각인된 대표 총기와 해당 총기를 사용하는 오퍼레이터 연결이 틀린 것은?",
-    "opts": [
-      "R4-C — 애쉬(Ash) · 람(Ram)",
-      "MP5 — 닥(Doc) · 룩(Rook) · 멜루시(Melusi)",
-      "SMG-11 — 스모크(Smoke) · 뮤트(Mute) · 아마루(Amaru)",
-      "AK-12 — 써마이트(Thermite) · 슬레지(Sledge)"
-    ],
-    "ansIdx": 3,
-    "hint": "",
-    "exp": "강력한 화력의 AK-12는 러시아 퓨즈(Fuze)와 노르웨이 에이스(Ace)의 주무기다. 써마이트는 556xi, 슬레지는 L85A2를 사용한다.",
-    "sources": [
-      "https://rainbowsix.fandom.com/wiki/AK-12",
-      "https://rainbowsix.fandom.com/wiki/R4-C"
-    ]
-  },
-  {
-    "id": "T18-M6",
-    "topicId": 18,
-    "topic": "레인보우 식스 시즈",
-    "tier": "main",
-    "selected": false,
-    "sub": "투바랑 냉동 가젯 상성",
-    "q": "방어팀 오퍼레이터 투바랑(Tubarão)의 '조토 캐니스터(냉동 수류탄)'가 발동할 때 일어나는 판정 중 틀린 것은?",
-    "opts": [
-      "점화 중인 써마이트·히바나·에이스의 하드 브리칭 장치를 일시 정지시킨다",
-      "얼어붙은 바닥 위를 걷는 적은 아래층 천장에서 발자국 흔적이 투시된다",
-      "얼어붙은 강화 벽 위에서도 매버릭의 토치는 지연 없이 불꽃을 붙여 뚫는다",
-      "냉동 구역 안에 있는 방어팀 밴딧 배터리나 카이드 전기집게도 함께 멈춘다"
-    ],
-    "ansIdx": 2,
-    "hint": "",
-    "exp": "투바랑의 냉동 효과는 전자 가젯뿐 아니라 매버릭의 수리 토치까지 냉각시켜 벽을 뚫지 못하게 막아 준다(단 냉동 범위 안의 아군 밴딧·카이드 장치도 함께 동결된다).",
-    "sources": [
-      "https://rainbowsix.fandom.com/wiki/Tubar%C3%A3o",
-      "https://namu.wiki/w/%ED%88%AC%EB%B0%94%EB%9E%91"
-    ]
+    "diff": "쉬움"
   },
   {
     "id": "T18-M7",
@@ -239,7 +226,8 @@
     "sources": [
       "https://rainbowsix.fandom.com/wiki/Ballistic_Shield",
       "https://namu.wiki/w/%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%20%EC%8B%9D%EC%8A%A4%20%EC%8B%9C%EC%A6%88"
-    ]
+    ],
+    "diff": "보통"
   },
   {
     "id": "T18-M8",
@@ -261,6 +249,30 @@
     "sources": [
       "https://www.ubisoft.com/en-us/game/rainbow-six/siege",
       "https://namu.wiki/w/%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%20%EC%8B%9D%EC%8A%A4%20%EC%8B%9C%EC%A6%88"
-    ]
+    ],
+    "diff": "보통"
+  },
+  {
+    "id": "T18-M6",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "selected": false,
+    "sub": "투바랑 냉동 가젯 상성",
+    "q": "방어팀 오퍼레이터 투바랑(Tubarão)의 '조토 캐니스터(냉동 수류탄)'가 발동할 때 일어나는 판정 중 틀린 것은?",
+    "opts": [
+      "점화 중인 써마이트·히바나·에이스의 하드 브리칭 장치를 일시 정지시킨다",
+      "얼어붙은 바닥 위를 걷는 적은 아래층 천장에서 발자국 흔적이 투시된다",
+      "얼어붙은 강화 벽 위에서도 매버릭의 토치는 지연 없이 불꽃을 붙여 뚫는다",
+      "냉동 구역 안에 있는 방어팀 밴딧 배터리나 카이드 전기집게도 함께 멈춘다"
+    ],
+    "ansIdx": 2,
+    "hint": "",
+    "exp": "투바랑의 냉동 효과는 전자 가젯뿐 아니라 매버릭의 수리 토치까지 냉각시켜 벽을 뚫지 못하게 막아 준다(단 냉동 범위 안의 아군 밴딧·카이드 장치도 함께 동결된다).",
+    "sources": [
+      "https://rainbowsix.fandom.com/wiki/Tubar%C3%A3o",
+      "https://namu.wiki/w/%ED%88%AC%EB%B0%94%EB%9E%91"
+    ],
+    "diff": "어려움"
   }
 ]

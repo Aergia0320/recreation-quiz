@@ -272,7 +272,7 @@ function openSkillSheetModal(playerId, modeKey = 'random') {
       <button id="btn-close-skill-sheet" class="btn-ghost p-1.5 rounded-lg text-xs">닫기 ✕</button>
     </div>
     <div class="space-y-2">
-      ${ALL_SKILL_KEYS.map(sk => {
+      ${getModeSkillKeys(modeKey).map(sk => {
         const m = SKILL_META[sk];
         const cnt = bag[sk] || 0;
         return `
@@ -425,20 +425,20 @@ function openTuningModal() {
           <div class="flex gap-1"><input id="t-dbl" type="number" step="0.5" class="input-analog w-16 text-center py-1" value="${cfg.skillParams.doubleMultiplier}" /><input id="t-shield" type="number" class="input-analog w-16 text-center py-1" value="${cfg.skillParams.shieldRefundPct}" /></div>
         </div>
         <div class="flex justify-between items-center"><span>저격 성공 보너스</span><input id="t-snipe" type="number" class="input-analog w-20 text-center py-1" value="${cfg.skillParams.snipeBonusPts}" /></div>
-        <div class="flex justify-between items-center"><span>주제 퀴즈 (몸풀이 / 메인)</span>
-          <div class="flex gap-1"><input id="t-twarm" type="number" class="input-analog w-16 text-center py-1" value="${cfg.scoring.topicWarmBase}" /><input id="t-tmain" type="number" class="input-analog w-16 text-center py-1" value="${cfg.scoring.topicMainBase}" /></div>
+        <div class="flex justify-between items-center"><span>주제 퀴즈 (쉬움 / 보통 / 어려움)</span>
+          <div class="flex gap-1"><input id="t-teasy" type="number" class="input-analog w-14 text-center py-1" value="${cfg.scoring.topicEasyBase ?? cfg.scoring.topicWarmBase ?? 100}" /><input id="t-tmid" type="number" class="input-analog w-14 text-center py-1" value="${cfg.scoring.topicMidBase ?? cfg.scoring.topicMainBase ?? 150}" /><input id="t-thard" type="number" class="input-analog w-14 text-center py-1" value="${cfg.scoring.topicHardBase ?? 200}" /></div>
         </div>
       </div>
     </div>
 
     <!-- Team Skill Inventory Direct +/- Control -->
     <div class="surface-inset rounded-2xl p-4 space-y-2.5 text-xs">
-      <div class="font-bold text-sm">🃏 팀별 스킬 개수 직접 조절 (상식 퀴즈 기준)</div>
+      <div class="font-bold text-sm">🃏 팀별 스킬 개수 직접 조절 (상식 / 주제 검색찬스)</div>
       <div class="space-y-2">
         ${['A', 'B', 'C'].map(tk => `
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-bold w-20 truncate" style="color:${TEAM_COLORS[tk].hex};">${esc(state.teams[tk].name)}</span>
-            ${ALL_SKILL_KEYS.map(sk => `
+            ${getModeSkillKeys('random').map(sk => `
               <div class="inline-flex items-center gap-1 surface-card rounded-lg px-2 py-1">
                 <span>${SKILL_META[sk].icon}</span>
                 <button data-tune-ch="${tk}:random:${sk}:-1" class="px-1 font-bold">-</button>
@@ -446,6 +446,12 @@ function openTuningModal() {
                 <button data-tune-ch="${tk}:random:${sk}:1" class="px-1 font-bold">+</button>
               </div>
             `).join('')}
+            <div class="inline-flex items-center gap-1 surface-card rounded-lg px-2 py-1" title="주제 퀴즈 전용 검색 찬스">
+              <span>🔍</span>
+              <button data-tune-ch="${tk}:topic:search:-1" class="px-1 font-bold">-</button>
+              <span class="font-mono-kr font-bold">${state.teams[tk].chances.topic.search || 0}</span>
+              <button data-tune-ch="${tk}:topic:search:1" class="px-1 font-bold">+</button>
+            </div>
           </div>
         `).join('')}
       </div>
@@ -493,8 +499,11 @@ function openTuningModal() {
     cfg.skillParams.doubleMultiplier = Number(document.getElementById('t-dbl').value) || 2;
     cfg.skillParams.shieldRefundPct = Number(document.getElementById('t-shield').value) || 50;
     cfg.skillParams.snipeBonusPts = Number(document.getElementById('t-snipe').value) || 60;
-    cfg.scoring.topicWarmBase = Number(document.getElementById('t-twarm').value) || 100;
-    cfg.scoring.topicMainBase = Number(document.getElementById('t-tmain').value) || 180;
+    cfg.scoring.topicEasyBase = Number(document.getElementById('t-teasy').value) || 100;
+    cfg.scoring.topicMidBase = Number(document.getElementById('t-tmid').value) || 150;
+    cfg.scoring.topicHardBase = Number(document.getElementById('t-thard').value) || 200;
+    cfg.scoring.topicWarmBase = cfg.scoring.topicEasyBase;
+    cfg.scoring.topicMainBase = cfg.scoring.topicMidBase;
     cfg.updatedAt = Date.now();
     if (state.fbUrl && fbConnected) fbWriteGlobal('gameConfig', cfg);
     saveState(true);
@@ -518,7 +527,7 @@ function openEditModal(kind = 'random', qId = null) {
 
   if (isTopic) {
     document.getElementById('eq-topic-name').value = q ? q.topic : '';
-    document.getElementById('eq-topic-tier').value = q ? (q.tier || 'main') : 'main';
+    document.getElementById('eq-topic-tier').value = q ? getTopicDiff(q) : '보통';
     document.getElementById('eq-topic-sub').value = q ? (q.sub || '') : '';
     document.getElementById('eq-topic-ans').value = q ? String(q.ansIdx) : '0';
   } else {
@@ -701,12 +710,15 @@ function bindDynamicEvents() {
     });
 
     // Topic Quiz Director Actions
-    root.querySelectorAll('[data-topic-course]').forEach(b => b.onclick = () => { state.topicCourse = b.dataset.topicCourse; saveState(true); renderAll(); });
+    root.querySelectorAll('[data-topic-pick-turn]').forEach(b => b.onclick = () => setTopicPickTurn(b.dataset.topicPickTurn));
     root.querySelectorAll('[data-select-topic]').forEach(b => b.onclick = () => selectTopicToPlay(b.dataset.selectTopic));
     bindClick('btn-add-topic-q', () => openEditModal('topic', null));
     bindClick('btn-reset-topic-done', () => resetTopicCompleted(null));
     bindClick('btn-topic-back-grid', backToTopicGrid);
     bindClick('btn-topic-back-grid-top', backToTopicGrid);
+    bindClick('btn-topic-start-vote', startTopicVotePair);
+    bindClick('btn-topic-finalize-vote', () => finalizeTopicVote(null));
+    root.querySelectorAll('[data-topic-force-q]').forEach(b => b.onclick = () => finalizeTopicVote(b.dataset.topicForceQ));
     bindClick('btn-topic-launch-q', launchTopicQuestionAtCursor);
     bindClick('btn-topic-open-opts', openTopicOptionsNow);
     bindClick('btn-topic-hint', openTopicHint);
@@ -721,6 +733,11 @@ function bindDynamicEvents() {
       saveState(true); renderAll();
     });
     root.querySelectorAll('[data-edit-topic-q]').forEach(b => b.onclick = () => openEditModal('topic', b.dataset.editTopicQ));
+    root.querySelectorAll('[data-set-topic-diff]').forEach(b => b.onclick = () => {
+      const [qid, lv] = b.dataset.setTopicDiff.split(':');
+      setTopicQuestionDifficulty(qid, lv);
+    });
+    root.querySelectorAll('[data-toggle-topic-disabled]').forEach(b => b.onclick = () => toggleTopicQuestionDisabled(b.dataset.toggleTopicDisabled));
 
     // Bank Filters
     root.querySelectorAll('[data-bank-tab]').forEach(b => b.onclick = () => { state.bankTab = b.dataset.bankTab; renderAll(); });
@@ -776,6 +793,7 @@ function bindDynamicEvents() {
     submitCaptainTeamName(tNameForm.dataset.tkey, document.getElementById('p-team-name-input').value);
   };
   root.querySelectorAll('[data-player-vote]').forEach(b => b.onclick = () => { const [pid, qId] = b.dataset.playerVote.split(':'); castDraftVote(pid, qId); });
+  root.querySelectorAll('[data-player-topic-vote]').forEach(b => b.onclick = () => { const [pid, tk, qId] = b.dataset.playerTopicVote.split(':'); castTopicRepVote(pid, tk, qId); });
   root.querySelectorAll('[data-player-ace]').forEach(b => b.onclick = () => { const [tk, pid] = b.dataset.playerAce.split(':'); setTeamAce(tk, pid); });
   root.querySelectorAll('[data-player-ans]').forEach(b => b.onclick = () => { const [pid, idx] = b.dataset.playerAns.split(':'); playerClickRandomOption(pid, Number(idx)); });
   root.querySelectorAll('[data-player-topic-ans]').forEach(b => b.onclick = () => { const [pid, tk, idx] = b.dataset.playerTopicAns.split(':'); playerClickTopicOption(pid, tk, Number(idx)); });
@@ -959,9 +977,11 @@ function bindStaticShellEvents() {
       const foundTopic = getAllTopicsList().find(t => t.name === topicName);
       const topicId = foundTopic ? foundTopic.id : ('custom_' + topicName.slice(0, 10));
       const id = existingId || ('TC-' + Date.now().toString().slice(-4));
+      const pickedDiff = document.getElementById('eq-topic-tier').value || '보통';
       const obj = {
         id, topicId, topic: topicName,
-        tier: document.getElementById('eq-topic-tier').value,
+        diff: pickedDiff,
+        tier: pickedDiff === '쉬움' ? 'warm' : 'main',
         sub: document.getElementById('eq-topic-sub').value.trim() || '현장 출제',
         q: qText, opts, ansIdx: Number(document.getElementById('eq-topic-ans').value),
         hint, exp, expImg

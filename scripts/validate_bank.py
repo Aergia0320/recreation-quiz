@@ -175,7 +175,7 @@ def check_random(questions, label='random'):
             warn(label, 'ansIdx 분포가 고르지 않음 %s' % dict(idx_counter))
 
 
-def check_topic(questions, label='topic', expect_per_topic=6):
+def check_topic(questions, label='topic', expect_per_topic=8):
     ids = Counter(q.get('id') for q in questions)
     for i, c in ids.items():
         if c > 1:
@@ -183,13 +183,13 @@ def check_topic(questions, label='topic', expect_per_topic=6):
     by_topic = {}
     for q in questions:
         qid = q.get('id', '?')
-        for k in ('id', 'topicId', 'topic', 'tier', 'sub', 'q', 'opts', 'ansIdx', 'exp'):
+        for k in ('id', 'topicId', 'topic', 'tier', 'diff', 'sub', 'q', 'opts', 'ansIdx', 'exp'):
             if k not in q or q[k] in ('', None):
                 err(qid, '필수 필드 누락: %s' % k)
-        if 'hint' not in q or q['hint'] is None:
-            err(qid, '필수 필드 누락: hint')
         if q.get('tier') not in ('warm', 'main'):
             err(qid, "tier는 'warm' 또는 'main'")
+        if q.get('diff') not in ('쉬움', '보통', '어려움'):
+            err(qid, "diff는 '쉬움'/'보통'/'어려움'")
         if not check_text_common(q, True):
             continue
         check_leaks(q)
@@ -208,18 +208,17 @@ def check_topic(questions, label='topic', expect_per_topic=6):
         tag = 'T%s %s' % (tid, name)
         if len(qs) != expect_per_topic:
             err(tag, '문항 수 %d (기대 %d)' % (len(qs), expect_per_topic))
-        if expect_per_topic == 6:
-            w = sum(1 for q in qs if q.get('tier') == 'warm')
-            m = sum(1 for q in qs if q.get('tier') == 'main')
-            if (w, m) != (2, 4):
-                err(tag, '몸풀이/메인 구성 %d/%d (기대 2/4)' % (w, m))
+        if expect_per_topic == 8:
+            dc = Counter(q.get('diff') for q in qs)
+            if (dc.get('쉬움', 0), dc.get('보통', 0), dc.get('어려움', 0)) != (2, 4, 2):
+                err(tag, '난이도 구성 쉬움%d/보통%d/어려움%d (기대 2/4/2)' % (dc.get('쉬움', 0), dc.get('보통', 0), dc.get('어려움', 0)))
         subs = [q.get('sub') for q in qs]
         if len(set(subs)) != len(subs):
             err(tag, '세부 영역(sub) 중복: %s' % subs)
         idc = Counter(q.get('ansIdx') for q in qs)
-        if idc and max(idc.values()) > 2:
+        if idc and max(idc.values()) > 3:
             err(tag, 'ansIdx 쏠림 %s' % dict(idc))
-        if len(qs) == 6 and len(idc) < 4:
+        if len(qs) >= 6 and len(idc) < 4:
             warn(tag, 'ansIdx가 4가지 모두 나오지 않음 %s' % dict(idc))
     tot = sum(len(v) for v in by_topic.values())
     print('[%s] %d주제 / %d문항' % (label, len(by_topic), tot))
@@ -232,21 +231,19 @@ def check_candidates(files):
         name = os.path.basename(f)
         if len(data) != 12:
             err(name, '후보 수 %d (기대 12)' % len(data))
-        w = sum(1 for q in data if q.get('tier') == 'warm')
-        m = sum(1 for q in data if q.get('tier') == 'main')
-        if (w, m) != (4, 8):
-            err(name, '후보 구성 warm %d / main %d (기대 4/8)' % (w, m))
         sel = [q for q in data if q.get('selected')]
-        if len(sel) != 6:
-            err(name, 'selected 수 %d (기대 6)' % len(sel))
+        if len(sel) != 8:
+            err(name, 'selected 수 %d (기대 8)' % len(sel))
         # 후보 전체 기본 검사 (선택분만 엄격한 구조 검사)
         for q in data:
             qid = q.get('id', '?')
-            for k in ('id', 'topicId', 'topic', 'tier', 'sub', 'q', 'opts', 'ansIdx', 'exp'):
+            for k in ('id', 'topicId', 'topic', 'tier', 'diff', 'sub', 'q', 'opts', 'ansIdx', 'exp'):
                 if k not in q or q[k] in ('', None):
                     err(qid, '필수 필드 누락: %s' % k)
             if 'hint' not in q or q['hint'] is None:
                 err(qid, '필수 필드 누락: hint')
+            if q.get('diff') not in ('쉬움', '보통', '어려움'):
+                err(qid, "diff는 '쉬움'/'보통'/'어려움'")
             if check_text_common(q, True):
                 check_leaks(q)
                 if str(q.get('hint', '')).strip():
@@ -255,7 +252,7 @@ def check_candidates(files):
                     warn(qid, 'sources(출처 URL) 2개 미만')
         allsel.extend(sel)
     if allsel:
-        check_topic(allsel, 'candidates-selected')
+        check_topic(allsel, 'candidates-selected', expect_per_topic=8)
 
 
 def main():

@@ -108,9 +108,23 @@ const SKILL_META = {
     color: '#C084FC',
     needsTarget: true,
     powerTier: 'high'
+  },
+  search: {
+    icon: '🔍',
+    name: '합법 검색 찬스',
+    short: '검색찬스',
+    desc: '주제 퀴즈 전용! 발동 시 이번 라운드 우리 팀 비출전 팀원이 인터넷 검색 후 대표에게 비밀 시그널을 보낼 수 있습니다.',
+    timing: '주제 퀴즈 풀이 중',
+    color: '#38BDF8',
+    needsTarget: false,
+    topicOnly: true,
+    powerTier: 'core'
   }
 };
 const ALL_SKILL_KEYS = Object.keys(SKILL_META);
+function getModeSkillKeys(modeKey) {
+  return ALL_SKILL_KEYS.filter(k => modeKey === 'topic' || !SKILL_META[k].topicOnly);
+}
 
 // 19-Topic Official Catalog (v27)
 const TOPIC_CATALOG = [
@@ -163,10 +177,13 @@ function createDefaultGameConfig() {
       diffBase: { '하': 30, '중': 45, '상': 60 }, // per correct individual (4 correct = 120/180/240 team pts)
       noHintBonus: 15,         // per correct individual who locked before hint
       speedBonusCorrect: 15,   // fastest correct individual (NO wrong-answer bonus!)
-      topicWarmBase: 100,      // topic warm-up question base
-      topicMainBase: 180,      // topic main question base
-      betCorrectPts: 25,       // spectator prediction bet (정배: 맞힌다)
-      betUpsetPts: 40          // spectator prediction bet (역배: 틀린다)
+      topicEasyBase: 100,      // topic 쉬움 base
+      topicMidBase: 150,       // topic 보통 base
+      topicHardBase: 200,      // topic 어려움 base
+      topicWarmBase: 100,      // legacy alias
+      topicMainBase: 150,      // legacy alias
+      betCorrectPts: 25,       // non-rep prediction hit (지목 대표 정답)
+      betUpsetPts: 40          // non-rep upset hit (전원 오답 적중)
     },
     rules: {
       draftCount: 3,              // Default 3 candidate cards (adjustable 3~5)
@@ -205,14 +222,15 @@ function createDefaultGameConfig() {
   };
 }
 
-function createEmptySkillBag(starter = false) {
+function createEmptySkillBag(starter = false, isTopic = false) {
   return {
     fifty:  starter ? 1 : 0,
     double: starter ? 1 : 0,
     veto:   0,
     shield: starter ? 1 : 0,
     snipe:  0,
-    steal:  0
+    steal:  0,
+    search: (starter && isTopic) ? 2 : 0
   };
 }
 
@@ -240,9 +258,9 @@ function createInitialState() {
     showHostCheat: true,         // Host Director Console shows answer/hint preview cleanly
 
     teams: {
-      A: { name: '1팀', score: 0, leaderId: null, chances: { random: createEmptySkillBag(true), topic: createEmptySkillBag(true) } },
-      B: { name: '2팀', score: 0, leaderId: null, chances: { random: createEmptySkillBag(true), topic: createEmptySkillBag(true) } },
-      C: { name: '3팀', score: 0, leaderId: null, chances: { random: createEmptySkillBag(true), topic: createEmptySkillBag(true) } }
+      A: { name: '1팀', score: 0, leaderId: null, chances: { random: createEmptySkillBag(true, false), topic: createEmptySkillBag(true, true) } },
+      B: { name: '2팀', score: 0, leaderId: null, chances: { random: createEmptySkillBag(true, false), topic: createEmptySkillBag(true, true) } },
+      C: { name: '3팀', score: 0, leaderId: null, chances: { random: createEmptySkillBag(true, false), topic: createEmptySkillBag(true, true) } }
     },
 
     gameConfig: createDefaultGameConfig(),
@@ -295,15 +313,23 @@ function createInitialState() {
     simPlayerId: null,
     localPlayerId: null,
 
-    // Topic Quiz (v27: 20 Topics x 6 Questions, Full integration + Non-expert participation)
+    // Topic Quiz (v27.5: 19 Topics x 8 Active Qs -> 4 Rounds of 2-Card Rep Vote + Turn Pick + Cross-Team Prediction + Search Skill)
     topicQuestions: defTopicQs,
-    topicCompletedIds: [],       // Topic IDs (1..20) marked completed
-    topicCourse: 'full',         // 'full' (2 warm + 4 main = 6) | 'half' (1 warm + 2 main = 3)
-    topicActiveId: null,         // Selected topicId (1..20 or custom string)
-    topicQueue: [],              // Ordered question IDs in current topic session
-    topicCursor: 0,              // Index within topicQueue
+    topicCompletedIds: [],       // Topic IDs marked completed
+    topicPickTurnTeam: 'A',      // 'A' | 'B' | 'C' — rotates after each 4-round topic!
+    topicCourse: 'full',         // legacy field kept for compatibility
+    topicActiveId: null,         // Selected topicId
+    topicPool: [],               // 8 ordered active Q IDs for current topic
+    topicUsedInSession: [],      // Q IDs already offered in 2-card votes this topic
+    topicQueue: [],              // Played Q IDs in current topic session (for display)
+    topicCursor: 0,              // Legacy index alias (= topicPlayedCount)
+    topicPlayedCount: 0,         // 0..4 questions played in this topic
+    topicMaxRounds: 4,           // 4 rounds from 8 active questions
+    topicVotePair: [],           // 2 candidate Q IDs for 3-rep vote
+    topicRepVotes: {},           // { A: qId, B: qId, C: qId }
+    topicCurrentQId: null,       // Winning Q ID currently being played
     topicRoundSeq: 1,
-    topicPhase: 'grid',          // grid | setup | question | selector_reveal | answer_reveal | summary
+    topicPhase: 'grid',          // grid | setup | vote | question | selector_reveal | answer_reveal | summary
     topicOptionsOpened: false,
     topicOptionsOpenAt: null,
     topicReadingSecTotal: 0,
@@ -311,6 +337,7 @@ function createInitialState() {
     topicEliminatedOpts: [],
     topicActiveDoubleTeams: [],
     topicActiveShieldTeams: [],
+    topicActiveSearchTeams: [],  // Teams that activated 🔍 합법 검색 찬스 this round!
     topicSnipePairs: {},
     topicSkillProposals: {},
     topicTimerEndsAt: null,
@@ -321,11 +348,10 @@ function createInitialState() {
       B: { role: 'compete', playerId: null, optIdx: null, ts: null, graceUntil: 0, locked: false, beforeHint: true },
       C: { role: 'compete', playerId: null, optIdx: null, ts: null, graceUntil: 0, locked: false, beforeHint: true }
     },
-    // Non-expert participation:
-    // ① Legal search supporters send recommended option + <=15-char secret signal to their team's rep ONLY
+    // Private search signals (ONLY unlocked when team activates 🔍 검색 찬스 skill!)
     topicSupporters: {},         // { [teamKey]: { [playerId]: { name, optIdx, msg, ts } } }
-    // ② Spectator prediction betting: pick another team's competing rep (정배 'correct' vs 역배 'wrong')
-    topicBets: {},               // { [playerId]: { name, team, targetTeam, pick: 'correct'|'wrong', ts } }
+    // All 9 non-reps predict ANY competing rep ('A'|'B'|'C') or 'NONE' (전원 오답 역배)
+    topicBets: {},               // { [playerId]: { name, team, targetTeam, pick: 'correct'|'none', ts } }
     topicLastSummary: null,
     topicScored: false,
 
@@ -342,9 +368,11 @@ function createInitialState() {
 function normalizeTeamChances(teamObj) {
   const c = teamObj.chances || {};
   teamObj.chances = {
-    random: Object.assign(createEmptySkillBag(false), c.random || createEmptySkillBag(true)),
-    topic:  Object.assign(createEmptySkillBag(false), c.topic  || createEmptySkillBag(true))
+    random: Object.assign(createEmptySkillBag(false, false), c.random || createEmptySkillBag(true, false)),
+    topic:  Object.assign(createEmptySkillBag(false, true), c.topic  || createEmptySkillBag(true, true))
   };
+  teamObj.chances.random.search = 0; // Search chance is topic-only
+  if (typeof c.topic?.search === 'undefined') teamObj.chances.topic.search = 2;
   // Strip any removed legacy skill keys cleanly
   ['random', 'topic'].forEach(m => {
     Object.keys(teamObj.chances[m]).forEach(k => {
@@ -378,7 +406,7 @@ function loadState() {
       if (!merged.questions || merged.questions.length < (typeof DEFAULT_QUESTIONS !== 'undefined' ? DEFAULT_QUESTIONS.length : 0)) {
         merged.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
       }
-      if (!merged.topicQuestions || merged.topicQuestions.length !== (typeof DEFAULT_TOPIC_QUESTIONS !== 'undefined' ? DEFAULT_TOPIC_QUESTIONS.length : 0) || merged.topicQuestions.some(q => q.topicId === 11)) {
+      if (!merged.topicQuestions || merged.topicQuestions.length !== (typeof DEFAULT_TOPIC_QUESTIONS !== 'undefined' ? DEFAULT_TOPIC_QUESTIONS.length : 0) || merged.topicQuestions.some(q => q.topicId === 11 || !q.diff)) {
         merged.topicQuestions = JSON.parse(JSON.stringify(DEFAULT_TOPIC_QUESTIONS));
       }
       if (!merged.acePicks) merged.acePicks = { A: null, B: null, C: null };
@@ -386,6 +414,13 @@ function loadState() {
       if (!merged.topicSkillProposals) merged.topicSkillProposals = {};
       if (!merged.topicSupporters) merged.topicSupporters = {};
       if (!merged.topicBets) merged.topicBets = {};
+      if (!merged.topicPickTurnTeam || !['A', 'B', 'C'].includes(merged.topicPickTurnTeam)) merged.topicPickTurnTeam = 'A';
+      if (!merged.topicPool) merged.topicPool = [];
+      if (!merged.topicUsedInSession) merged.topicUsedInSession = [];
+      if (!merged.topicVotePair) merged.topicVotePair = [];
+      if (!merged.topicRepVotes) merged.topicRepVotes = {};
+      if (!merged.topicActiveSearchTeams) merged.topicActiveSearchTeams = [];
+      if (!merged.topicMaxRounds) merged.topicMaxRounds = 4;
       if (!merged.stopwatch) merged.stopwatch = { running: false, startedAt: 0, elapsedMs: 0, laps: [] };
       if (!merged.topicEntries) merged.topicEntries = base.topicEntries;
       if (!merged.topicCompletedIds) merged.topicCompletedIds = [];

@@ -419,17 +419,24 @@ function renderBoardRandomStage() {
   `;
 }
 
-// ---- TV BOARD: TOPIC QUIZ (20-Card Grid / Setup / Play / Summary) ----
+// ---- TV BOARD: TOPIC QUIZ (19-Card Grid / Setup / 2-Card Rep Vote / Play / Summary) ----
 function renderBoardTopicStage() {
   const tp = state.topicPhase || 'grid';
+  const pickTeam = state.topicPickTurnTeam || 'A';
   if (tp === 'grid') {
     const topics = state._remoteTopicCatalog || getAllTopicsList();
     const done = new Set((state.topicCompletedIds || []).map(String));
     return `
       <div class="h-full flex flex-col gap-3 overflow-hidden">
-        <div class="text-center">
-          <span class="stamp-badge text-sm" style="color:var(--accent);">🔥 고인물 주제 퀴즈 · ${TOPIC_CATALOG.length}개 분야</span>
-          <h1 class="font-black text-3xl xl:text-4xl mt-0.5">도전할 주제를 선택하세요!</h1>
+        <div class="flex items-center justify-between gap-4 px-2">
+          <div>
+            <span class="stamp-badge text-sm" style="color:var(--accent);">🔥 고인물 주제 퀴즈 · ${TOPIC_CATALOG.length}개 분야 · 8문항 중 4라운드</span>
+            <h1 class="font-black text-3xl xl:text-4xl mt-0.5">도전할 주제를 선택하세요!</h1>
+          </div>
+          <div class="surface-card rounded-2xl px-5 py-2.5 text-center shrink-0" style="border: 2.5px solid ${TEAM_COLORS[pickTeam].hex};">
+            <div class="text-xs font-bold" style="color:var(--text-muted);">🎯 이번 주제 선택권</div>
+            <div class="font-black text-2xl xl:text-3xl" style="color:${TEAM_COLORS[pickTeam].hex};">${esc(state.teams[pickTeam].name)}</div>
+          </div>
         </div>
         <div class="grid grid-cols-5 grid-rows-4 gap-3 flex-1 min-h-0">
           ${topics.slice(0, 20).map(t => {
@@ -449,6 +456,8 @@ function renderBoardTopicStage() {
 
   const info = getTopicInfo(state.topicActiveId);
   const curQ = getCurrentTopicQuestion();
+  const roundNum = Math.min((state.topicPlayedCount || 0) + 1, state.topicMaxRounds || 4);
+  const maxRounds = state.topicMaxRounds || 4;
 
   if (tp === 'setup') {
     const bets = Object.values(state.topicBets || {});
@@ -456,10 +465,10 @@ function renderBoardTopicStage() {
       <div class="h-full flex flex-col items-center justify-center gap-6 overflow-hidden">
         <div class="text-center space-y-2">
           <div class="text-6xl">${info.icon}</div>
-          <h1 class="font-black text-4xl xl:text-5xl">${esc(info.name)} · ${state.topicCursor + 1}/${state.topicQueue.length}번 문항</h1>
-          <div class="flex items-center justify-center gap-2">
-            <span class="px-3 py-1 rounded-full text-base font-black" style="${diffBadgeStyle(curQ ? curQ.tier : 'main')}">${curQ && curQ.tier === 'warm' ? '몸풀이' : '메인'}</span>
-            <span class="tag-pill text-base font-bold">비출전 팀원 = 🔍 합법 검색 서포터 · 🎰 승부예측 토토 (${bets.length}명 참여)</span>
+          <h1 class="font-black text-4xl xl:text-5xl">${esc(info.name)} · ${roundNum}/${maxRounds} 라운드</h1>
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <span class="tag-pill text-base font-bold">출전 대표 3인 ➔ 2지선다 문제 투표!</span>
+            <span class="tag-pill text-base font-bold" style="color:var(--amber);">비출전 9명 = 🎯 정답자 예측 픽 (${bets.length}명 참여)</span>
           </div>
         </div>
         <div class="grid grid-cols-3 gap-6 w-full max-w-5xl">
@@ -473,11 +482,52 @@ function renderBoardTopicStage() {
                 ${e.role === 'compete' && rep ? `
                   <div class="text-6xl">${esc(rep.emoji)}</div>
                   <div class="font-black text-3xl">${esc(rep.name)} 출전!</div>
-                  <div class="text-sm font-bold" style="color:var(--text-secondary);">팀원들은 검색 서포터 가능 🔍</div>
+                  <div class="text-sm font-bold" style="color:var(--text-secondary);">🔍 검색은 스킬 찬스 발동 시 오픈</div>
                 ` : `
-                  <div class="text-5xl py-2">🎰</div>
-                  <div class="font-black text-2xl" style="color:var(--amber);">관전 승부예측 토토!</div>
+                  <div class="text-5xl py-2">🎯</div>
+                  <div class="font-black text-2xl" style="color:var(--amber);">전원 정답자 예측!</div>
                 `}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  if (tp === 'vote') {
+    const pair = getTopicVotePairObjs();
+    const votes = state.topicRepVotes || {};
+    return `
+      <div class="h-full flex flex-col justify-between gap-5 overflow-hidden">
+        <div class="text-center space-y-1">
+          <span class="stamp-badge text-base" style="color:var(--accent);">🗳️ ${esc(info.name)} · ${roundNum}/${maxRounds}R · 출전 대표 3인 2지선다 투표</span>
+          <h1 class="font-black text-4xl xl:text-5xl">어느 문제를 풀 것인가?</h1>
+          <p class="text-lg font-bold" style="color:var(--text-secondary);">출전 대표 3인이 폰에서 유리한 영역에 투표 중! (동점 시 ${esc(state.teams[pickTeam].name)} 우선)</p>
+        </div>
+        <div class="grid grid-cols-2 gap-6 flex-1 min-h-0">
+          ${pair.map((c, idx) => {
+            const voters = ['A', 'B', 'C'].filter(tk => votes[tk] === c.id);
+            const d = getTopicDiff(c);
+            return `
+              <div class="surface-card rounded-3xl p-8 flex flex-col justify-between text-center ${voters.length >= 2 ? 'tv-opt-correct' : ''}" style="border: 3px solid ${voters.length >= 2 ? 'var(--accent)' : 'var(--border-strong)'};">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-kr font-black text-2xl px-3 py-1 rounded-xl" style="background:var(--accent-soft); color:var(--accent);">후보 ${idx === 0 ? 'A' : 'B'}</span>
+                  <span class="px-4 py-1 rounded-full text-xl font-black" style="${diffBadgeStyle(d)}">${d}</span>
+                </div>
+                <div class="py-6">
+                  <div class="text-sm font-bold mb-2" style="color:var(--text-muted);">${info.icon} ${esc(info.name)} 세부 영역</div>
+                  <div class="font-black text-4xl xl:text-5xl leading-tight break-keep">${esc(c.sub)}</div>
+                </div>
+                <div class="space-y-2 pt-4 border-t" style="border-color:var(--border);">
+                  <div class="font-mono-kr font-black text-3xl" style="color:var(--accent);">${voters.length}표</div>
+                  <div class="flex flex-wrap justify-center gap-2 min-h-[36px]">
+                    ${voters.map(tk => {
+                      const rep = getPlayerById(state.topicEntries[tk] && state.topicEntries[tk].playerId);
+                      return `<span class="px-4 py-1 rounded-full text-lg font-black animate-badge-pop" style="background:${TEAM_COLORS[tk].hex}; color:#0D0C0B;">${rep ? `${esc(rep.emoji)} ${esc(rep.name)}` : esc(state.teams[tk].name)}</span>`;
+                    }).join('')}
+                  </div>
+                </div>
               </div>
             `;
           }).join('')}
@@ -488,21 +538,24 @@ function renderBoardTopicStage() {
 
   if (tp === 'summary') {
     return `
-      <div class="h-full flex flex-col items-center justify-center gap-4 text-center">
+      <div class="h-full flex flex-col items-center justify-center gap-5 text-center">
         <div class="text-7xl">${info.icon}</div>
-        <h1 class="font-serif-kr font-black text-5xl">${esc(info.name)} 주제 완주!</h1>
-        <p class="text-xl font-bold" style="color:var(--text-secondary);">고인물들의 명승부가 종료되었습니다 👏</p>
+        <h1 class="font-serif-kr font-black text-5xl">${esc(info.name)} 4라운드 완주!</h1>
+        <p class="text-2xl font-black" style="color:${TEAM_COLORS[pickTeam].hex};">🎯 다음 주제 선택권 ➔ ${esc(state.teams[pickTeam].name)}!</p>
       </div>
     `;
   }
 
   if (!curQ) return '';
+  const curDiff = getTopicDiff(curQ);
+  const searchTeams = state.topicActiveSearchTeams || [];
+
   if (tp === 'question' && !state.topicOptionsOpened) {
     const rem = state.topicOptionsOpenAt ? Math.max(0, Math.ceil((state.topicOptionsOpenAt - Date.now()) / 1000)) : 0;
     return `
       <div class="h-full flex flex-col justify-between surface-card rounded-3xl p-10 overflow-hidden" style="border:2px solid var(--accent-border);">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2"><span class="text-2xl">${info.icon}</span><span class="font-black text-xl">${esc(info.name)}</span><span class="px-3 py-1 rounded-full text-base font-black" style="${diffBadgeStyle(curQ.tier)}">${curQ.tier === 'warm' ? '몸풀이' : '메인'}</span></div>
+          <div class="flex items-center gap-2"><span class="text-2xl">${info.icon}</span><span class="font-black text-xl">${esc(info.name)} (${roundNum}/${maxRounds}R)</span><span class="px-3 py-1 rounded-full text-base font-black" style="${diffBadgeStyle(curDiff)}">${curDiff}</span></div>
           <span class="stamp-badge text-base" style="color:var(--amber);">📖 READING ${rem}s</span>
         </div>
         <div class="flex-1 flex items-center justify-center"><div class="tv-q-text text-center" style="font-size: clamp(1.9rem, 3vw, 3rem);">${esc(curQ.q)}</div></div>
@@ -526,17 +579,18 @@ function renderBoardTopicStage() {
   return `
     <div class="h-full flex flex-col gap-3 overflow-hidden">
       <div class="surface-card rounded-3xl px-6 py-4 space-y-2 shrink-0">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="text-xl">${info.icon}</span>
-            <span class="font-black text-lg">${esc(info.name)} (${state.topicCursor + 1}/${state.topicQueue.length})</span>
-            <span class="px-2.5 py-0.5 rounded-full text-sm font-black" style="${diffBadgeStyle(curQ.tier)}">${curQ.tier === 'warm' ? '몸풀이' : '메인'}</span>
+            <span class="font-black text-lg">${esc(info.name)} (${roundNum}/${maxRounds}R)</span>
+            <span class="px-2.5 py-0.5 rounded-full text-sm font-black" style="${diffBadgeStyle(curDiff)}">${curDiff}</span>
             <span class="tag-pill text-sm font-bold">${esc(curQ.sub)}</span>
+            ${searchTeams.map(tk => `<span class="px-2.5 py-0.5 rounded-full text-xs font-black" style="background:${TEAM_COLORS[tk].badgeBg}; color:${TEAM_COLORS[tk].hex};">🔍 ${esc(state.teams[tk].name)} 검색 찬스!</span>`).join('')}
           </div>
           <div class="flex items-center gap-2">
             ${['A', 'B', 'C'].map(tk => {
               const e = state.topicEntries[tk];
-              if (!e || e.role !== 'compete') return `<span class="tag-pill text-xs">🎰 ${esc(state.teams[tk].name)}</span>`;
+              if (!e || e.role !== 'compete') return `<span class="tag-pill text-xs">🎯 ${esc(state.teams[tk].name)}</span>`;
               const rep = getPlayerById(e.playerId);
               return `<span class="px-2.5 py-0.5 rounded-lg text-xs font-black" style="background:${TEAM_COLORS[tk].badgeBg}; color:${TEAM_COLORS[tk].hex};">${rep ? esc(rep.name) : tk} ${e.submitted || e.optIdx != null ? '✅' : '⏳'}</span>`;
             }).join('')}
@@ -576,7 +630,7 @@ function renderBoardTopicStage() {
           <div class="text-sm font-black" style="color:var(--correct);">📖 해설</div>
           <p class="font-semibold text-lg leading-relaxed">${esc(curQ.exp)}</p>
           ${state.topicLastSummary && state.topicLastSummary.betHits && state.topicLastSummary.betHits.length ? `
-            <div class="text-sm font-bold pt-1" style="color:var(--amber);">🎰 토토 적중: ${state.topicLastSummary.betHits.map(h => `${esc(h.name)}(+${h.pts})`).join(', ')}</div>
+            <div class="text-sm font-bold pt-1" style="color:var(--amber);">🎯 정답자 예측 적중: ${state.topicLastSummary.betHits.map(h => `${esc(h.name)}(+${h.pts})`).join(', ')}</div>
           ` : ''}
         </div>
       ` : ''}

@@ -355,32 +355,39 @@ function renderPlayerRandomView(me) {
   `;
 }
 
-// ---- PLAYER: TOPIC QUIZ VIEW (Competing Rep / Legal Search Supporter / Spectator Betting!) ----
+// ---- PLAYER: TOPIC QUIZ VIEW (Turn Pick / 3-Rep 2-Card Vote / Skill-Gated Search / All-Non-Rep Prediction!) ----
 function renderPlayerTopicView(me) {
   const tp = state.topicPhase || 'grid';
+  const pickTeam = state.topicPickTurnTeam || 'A';
   if (tp === 'grid') {
     return `
-      <div class="surface-card rounded-3xl p-6 text-center space-y-2">
+      <div class="surface-card rounded-3xl p-6 text-center space-y-2.5">
         <div class="text-4xl">🔥</div>
         <h2 class="font-serif-kr font-bold text-xl">주제 퀴즈 선택 대기 중</h2>
-        <p class="text-xs" style="color:var(--text-secondary);">TV 화면의 ${TOPIC_CATALOG.length}개 주제 중 진행자가 주제를 고르면 자동으로 화면이 전환됩니다!</p>
+        <div class="inline-block px-3.5 py-1.5 rounded-xl text-xs font-black" style="background:${TEAM_COLORS[pickTeam].badgeBg}; color:${TEAM_COLORS[pickTeam].hex}; border:1px solid ${TEAM_COLORS[pickTeam].border};">
+          🎯 이번 주제 선택권: ${esc(state.teams[pickTeam].name)}
+        </div>
+        <p class="text-xs" style="color:var(--text-secondary);">TV 화면의 ${TOPIC_CATALOG.length}개 주제 중 선택이 끝나면 자동으로 전환됩니다!</p>
       </div>
     `;
   }
 
   const info = getTopicInfo(state.topicActiveId);
   const curQ = getCurrentTopicQuestion();
+  const roundNum = Math.min((state.topicPlayedCount || 0) + 1, state.topicMaxRounds || 4);
+  const maxRounds = state.topicMaxRounds || 4;
   const myEntry = me.team ? state.topicEntries[me.team] : null;
   const amIRep = myEntry && myEntry.role === 'compete' && myEntry.playerId === me.id;
   const isMyTeamCompeting = myEntry && myEntry.role === 'compete';
   const myBet = state.topicBets ? state.topicBets[me.id] : null;
+  const searchUnlocked = me.team && (state.topicActiveSearchTeams || []).includes(me.team);
 
   if (tp === 'summary') {
     return `
       <div class="surface-card rounded-3xl p-6 text-center space-y-2">
         <div class="text-5xl">${info.icon}</div>
-        <h2 class="font-serif-kr font-bold text-xl">${esc(info.name)} 완주!</h2>
-        <p class="text-xs" style="color:var(--text-secondary);">다음 주제나 상식 퀴즈를 기다려 주세요.</p>
+        <h2 class="font-serif-kr font-bold text-xl">${esc(info.name)} 4라운드 완주!</h2>
+        <p class="text-xs font-bold" style="color:${TEAM_COLORS[pickTeam].hex};">🎯 다음 주제 선택권 ➔ ${esc(state.teams[pickTeam].name)}</p>
       </div>
     `;
   }
@@ -390,9 +397,9 @@ function renderPlayerTopicView(me) {
       <div class="space-y-3">
         <div class="surface-card rounded-3xl p-5 text-center space-y-2">
           <div class="text-4xl">${info.icon}</div>
-          <h2 class="font-black text-xl">${esc(info.name)} · ${state.topicCursor + 1}/${state.topicQueue.length}번</h2>
+          <h2 class="font-black text-xl">${esc(info.name)} · ${roundNum}/${maxRounds} 라운드</h2>
           <div class="text-xs font-bold" style="color:${amIRep ? 'var(--accent)' : 'var(--amber)'};">
-            ${amIRep ? '🎯 당신이 이번 문항 우리 팀 출전 대표입니다!' : isMyTeamCompeting ? '🔍 비출전 팀원: 문제 시작 시 인터넷 검색 서포터 & 타팀 승부예측 가능!' : '🎰 관전 팀: 타팀 대표의 정답 여부를 예측해 포인트를 따세요!'}
+            ${amIRep ? '🎯 당신이 이번 라운드 우리 팀 출전 대표입니다! 곧 2지선다 투표가 열립니다.' : '🎯 비출전 팀원: 자기 팀이 아니어도 맞출 것 같은 대표(또는 전원 오답)를 예측해 점수를 따세요!'}
           </div>
         </div>
         ${!amIRep ? renderPlayerBetWidget(me, myBet) : ''}
@@ -400,7 +407,63 @@ function renderPlayerTopicView(me) {
     `;
   }
 
+  if (tp === 'vote') {
+    const pair = getTopicVotePairObjs();
+    const votes = state.topicRepVotes || {};
+    const myVote = me.team ? votes[me.team] : null;
+    if (amIRep) {
+      return `
+        <div class="space-y-3">
+          <div class="surface-card rounded-3xl p-4 text-center space-y-1">
+            <span class="stamp-badge" style="color:var(--accent);">🗳️ 출전 대표 3인 · 2지선다 투표</span>
+            <h2 class="font-black text-lg">${info.icon} ${esc(info.name)} (${roundNum}/${maxRounds}R)</h2>
+            <p class="text-xs" style="color:var(--text-secondary);">나에게 유리하거나 상대가 모를 것 같은 세부 영역을 골라 투표하세요!</p>
+          </div>
+          <div class="space-y-2.5">
+            ${pair.map((c, idx) => {
+              const d = getTopicDiff(c);
+              const picked = myVote === c.id;
+              const voters = ['A', 'B', 'C'].filter(tk => votes[tk] === c.id);
+              return `
+                <button data-player-topic-vote="${me.id}:${me.team}:${esc(c.id)}" class="surface-card w-full rounded-2xl p-4 text-left space-y-2 transition"
+                  style="border: 2.5px solid ${picked ? 'var(--accent)' : 'var(--border)'}; background: ${picked ? 'var(--accent-soft)' : 'var(--bg-surface)'};">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono-kr text-xs font-black" style="color:var(--accent);">후보 ${idx === 0 ? 'A' : 'B'}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-black" style="${diffBadgeStyle(d)}">${d}</span>
+                  </div>
+                  <div class="font-black text-lg leading-snug">${esc(c.sub)}</div>
+                  <div class="flex items-center justify-between text-[11px]" style="color:var(--text-muted);">
+                    <span>현재 ${voters.length}표</span>
+                    ${picked ? `<span class="font-black" style="color:var(--accent);">✓ 내 선택</span>` : `<span>탭하여 투표</span>`}
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="space-y-3">
+        <div class="surface-card rounded-3xl p-5 text-center space-y-2">
+          <div class="text-3xl">🗳️</div>
+          <h2 class="font-black text-lg">${info.icon} ${esc(info.name)} · 대표 3인 투표 중!</h2>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            ${pair.map((c, i) => `
+              <div class="surface-inset rounded-xl p-2.5 space-y-1">
+                <div class="text-[10px] font-bold" style="color:var(--accent);">후보 ${i === 0 ? 'A' : 'B'} · ${getTopicDiff(c)}</div>
+                <div class="font-bold text-xs">${esc(c.sub)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        ${renderPlayerBetWidget(me, myBet)}
+      </div>
+    `;
+  }
+
   if (!curQ) return '';
+  const curDiff = getTopicDiff(curQ);
 
   // Answer Reveal on Player Phone for Topic Quiz
   if (tp === 'answer_reveal') {
@@ -409,9 +472,9 @@ function renderPlayerTopicView(me) {
     return `
       <div class="space-y-3">
         <div class="surface-card rounded-3xl p-5 text-center space-y-2" style="border: 2px solid var(--correct-border);">
-          <div class="text-4xl">${amIRep ? (repWon ? '🎉' : '😢') : betHit ? '🎰' : '📖'}</div>
+          <div class="text-4xl">${amIRep ? (repWon ? '🎉' : '😢') : betHit ? '🎯' : '📖'}</div>
           <div class="font-black text-xl">정답: ${CIRCLES[curQ.ansIdx]} ${esc(curQ.opts[curQ.ansIdx])}</div>
-          ${betHit ? `<div class="text-sm font-black" style="color:var(--amber);">🎰 승부예측 토토 적중! +${betHit.pts}점 획득!</div>` : myBet ? `<div class="text-xs" style="color:var(--text-muted);">내 예측 토토는 아쉽게 빗나갔어요 😅</div>` : ''}
+          ${betHit ? `<div class="text-sm font-black" style="color:var(--amber);">🎯 정답자 예측 적중! +${betHit.pts}점 획득!</div>` : myBet ? `<div class="text-xs" style="color:var(--text-muted);">내 정답자 예측은 아쉽게 빗나갔어요 😅</div>` : ''}
         </div>
         <div class="surface-card rounded-2xl p-4 text-xs sm:text-sm leading-relaxed" style="color:var(--text-secondary);">
           <strong style="color:var(--correct);">해설:</strong> ${esc(curQ.exp)}
@@ -421,7 +484,7 @@ function renderPlayerTopicView(me) {
   }
 
   // Question Active: Split Role UI!
-  // 1) Competing Representative View (receives team supporter signals!)
+  // 1) Competing Representative View (receives team supporter signals ONLY if 🔍 검색 찬스 skill is active!)
   if (amIRep) {
     const signals = Object.values((state.topicSupporters && state.topicSupporters[me.team]) || {});
     const locked = myEntry.optIdx != null && isSubmissionLocked(myEntry, state.topicHintOpened);
@@ -429,22 +492,23 @@ function renderPlayerTopicView(me) {
       <div class="space-y-3">
         <div class="surface-card rounded-2xl p-4 space-y-2">
           <div class="flex items-center justify-between text-xs">
-            <span class="px-2 py-0.5 rounded-full font-bold" style="${diffBadgeStyle(curQ.tier)}">${curQ.tier === 'warm' ? '몸풀이' : '메인'} · ${esc(curQ.sub)}</span>
+            <span class="px-2 py-0.5 rounded-full font-bold" style="${diffBadgeStyle(curDiff)}">${curDiff} · ${esc(curQ.sub)}</span>
             <span class="font-bold" style="color:var(--accent);">🎯 대표 출전</span>
           </div>
           <div class="font-bold text-base leading-relaxed">${esc(curQ.q)}</div>
           ${state.topicHintOpened && curQ.hint ? `<div class="rounded-xl p-2 text-xs font-bold" style="background:var(--amber-soft); color:var(--amber);">💡 ${esc(curQ.hint)}</div>` : ''}
         </div>
 
-        <!-- Private Supporter Signals Box (ONLY visible to this team's Rep!) -->
-        <div class="surface-card rounded-2xl p-3 space-y-1.5" style="border:1.5px solid var(--accent-border);">
-          <div class="text-[11px] font-black" style="color:var(--accent);">📡 우리 팀 서포터 비밀 시그널 (${signals.length})</div>
-          ${signals.length === 0 ? `<div class="text-[11px]" style="color:var(--text-muted);">팀원들이 검색 후 추천 선지와 15자 힌트를 보내면 여기에 뜹니다!</div>` : signals.map(s => `
-            <div class="surface-inset rounded-xl px-2.5 py-1.5 text-xs flex items-center justify-between gap-2 animate-badge-pop">
-              <span class="font-bold">${esc(s.name)}: ${s.optIdx != null ? `<strong style="color:var(--amber);">${CIRCLES[s.optIdx]}</strong> ` : ''}${esc(s.msg)}</span>
-            </div>
-          `).join('')}
-        </div>
+        ${searchUnlocked ? `
+          <div class="surface-card rounded-2xl p-3 space-y-1.5" style="border:1.5px solid #38BDF8;">
+            <div class="text-[11px] font-black" style="color:#38BDF8;">🔍 합법 검색 찬스 발동! 우리 팀 비밀 시그널 (${signals.length})</div>
+            ${signals.length === 0 ? `<div class="text-[11px]" style="color:var(--text-muted);">팀원들이 검색 후 추천 선지와 15자 힌트를 보내면 여기에 뜹니다!</div>` : signals.map(s => `
+              <div class="surface-inset rounded-xl px-2.5 py-1.5 text-xs flex items-center justify-between gap-2 animate-badge-pop">
+                <span class="font-bold">${esc(s.name)}: ${s.optIdx != null ? `<strong style="color:var(--amber);">${CIRCLES[s.optIdx]}</strong> ` : ''}${esc(s.msg)}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
 
         ${!state.topicOptionsOpened ? `<div class="surface-inset rounded-2xl p-4 text-center text-xs font-bold" style="color:var(--amber);">📖 문제를 먼저 읽어보세요! 곧 선지가 열립니다...</div>` : `
           <div class="space-y-2">
@@ -467,11 +531,16 @@ function renderPlayerTopicView(me) {
     `;
   }
 
-  // 2) Non-Competing Player View: Legal Search Supporter + Spectator Betting!
+  // 2) Non-Competing Player View (ALL 9 non-reps!):
+  //    - Cross-team prediction (pick ANY competing rep including own team, or 'NONE' 전원 오답!)
+  //    - Search supporter ONLY unlocked when team activates 🔍 검색 찬스 skill!
   return `
     <div class="space-y-3">
       <div class="surface-card rounded-2xl p-4 space-y-2">
-        <div class="text-xs font-bold" style="color:var(--accent);">${info.icon} ${esc(info.name)} · ${curQ.tier === 'warm' ? '몸풀이' : '메인'}</div>
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold" style="color:var(--accent);">${info.icon} ${esc(info.name)}</span>
+          <span class="px-2 py-0.5 rounded-full font-bold" style="${diffBadgeStyle(curDiff)}">${curDiff}</span>
+        </div>
         <div class="font-bold text-sm leading-relaxed">${esc(curQ.q)}</div>
         ${state.topicOptionsOpened ? `
           <div class="grid grid-cols-1 gap-1 text-xs pt-1" style="color:var(--text-secondary);">
@@ -480,9 +549,9 @@ function renderPlayerTopicView(me) {
         ` : ''}
       </div>
 
-      ${isMyTeamCompeting ? `
-        <div class="surface-card rounded-2xl p-4 space-y-2.5" style="border: 1.5px solid var(--accent-border);">
-          <div class="text-xs font-black" style="color:var(--accent);">🔍 합법 검색 서포터 (우리 팀 대표에게만 비밀 전송!)</div>
+      ${isMyTeamCompeting && searchUnlocked ? `
+        <div class="surface-card rounded-2xl p-4 space-y-2.5" style="border: 2px solid #38BDF8;">
+          <div class="text-xs font-black" style="color:#38BDF8;">🔍 합법 검색 찬스 발동! (우리 팀 대표에게 비밀 전송)</div>
           <p class="text-[11px]" style="color:var(--text-muted);">지금 인터넷 검색 가능! 찾은 추천 선지와 15자 이내 시그널을 보내세요.</p>
           <form id="supporter-signal-form" data-pid="${me.id}" data-tkey="${me.team}" class="space-y-2">
             <div class="grid grid-cols-4 gap-1.5">
@@ -498,6 +567,10 @@ function renderPlayerTopicView(me) {
             </div>
           </form>
         </div>
+      ` : isMyTeamCompeting ? `
+        <div class="surface-inset rounded-2xl px-3.5 py-2.5 text-[11px] flex items-center justify-between gap-2" style="color:var(--text-muted);">
+          <span>🔒 검색 지원은 <strong>🔍 합법 검색 찬스</strong> 스킬 발동 시 열립니다!</span>
+        </div>
       ` : ''}
 
       ${renderPlayerBetWidget(me, myBet)}
@@ -506,29 +579,34 @@ function renderPlayerTopicView(me) {
 }
 
 function renderPlayerBetWidget(me, myBet) {
-  const otherReps = ['A', 'B', 'C'].filter(tk => tk !== me.team && state.topicEntries[tk] && state.topicEntries[tk].role === 'compete');
-  if (!otherReps.length) return '';
+  const competingReps = ['A', 'B', 'C'].filter(tk => state.topicEntries[tk] && state.topicEntries[tk].role === 'compete');
+  if (!competingReps.length) return '';
+  const pickedNone = myBet && (myBet.targetTeam === 'NONE' || myBet.pick === 'none');
   return `
     <div class="surface-card rounded-2xl p-4 space-y-2.5" style="border: 1.5px solid var(--amber-border);">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-black" style="color:var(--amber);">🎰 관전자 고인물 승부예측 토토</span>
-        <span class="text-[10px]" style="color:var(--text-muted);">정배 +${state.gameConfig.scoring.betCorrectPts} · 역배 +${state.gameConfig.scoring.betUpsetPts}</span>
+        <span class="text-xs font-black" style="color:var(--amber);">🎯 누가 맞출까? 정답자 예측 픽!</span>
+        <span class="text-[10px]" style="color:var(--text-muted);">적중 +${state.gameConfig.scoring.betCorrectPts} · 전원오답 +${state.gameConfig.scoring.betUpsetPts}</span>
       </div>
-      <div class="space-y-2">
-        ${otherReps.map(tk => {
+      <p class="text-[11px]" style="color:var(--text-muted);">우리 팀이 아니어도 맞출 것 같은 대표 1명을 고르세요! (적중 시 우리 팀 점수 획득)</p>
+      <div class="grid grid-cols-2 gap-2">
+        ${competingReps.map(tk => {
           const rep = getPlayerById(state.topicEntries[tk].playerId);
-          const pickedYes = myBet && myBet.targetTeam === tk && myBet.pick === 'correct';
-          const pickedNo = myBet && myBet.targetTeam === tk && myBet.pick === 'wrong';
+          const isMine = myBet && myBet.targetTeam === tk && myBet.pick !== 'none';
+          const isOwnTeam = tk === me.team;
           return `
-            <div class="surface-inset rounded-xl p-2.5 flex items-center justify-between gap-2">
-              <span class="text-xs font-bold" style="color:${TEAM_COLORS[tk].hex};">${esc(state.teams[tk].name)} (${rep ? esc(rep.name) : '대표'})</span>
-              <div class="flex gap-1.5">
-                <button data-place-bet="${me.id}:${tk}:correct" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold" style="background:${pickedYes ? 'var(--correct)' : 'var(--bg-surface)'}; color:${pickedYes ? '#081c15' : 'var(--text-primary)'};">정배(맞힘)</button>
-                <button data-place-bet="${me.id}:${tk}:wrong" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold" style="background:${pickedNo ? 'var(--crimson)' : 'var(--bg-surface)'}; color:${pickedNo ? '#fff' : 'var(--text-primary)'};">역배(틀림)</button>
-              </div>
-            </div>
+            <button data-place-bet="${me.id}:${tk}:correct" class="surface-inset rounded-xl p-2.5 text-left space-y-0.5 transition"
+              style="border: 2px solid ${isMine ? TEAM_COLORS[tk].hex : 'var(--border)'}; background: ${isMine ? TEAM_COLORS[tk].badgeBg : 'var(--bg-surface-2)'};">
+              <div class="text-[10px] font-bold" style="color:${TEAM_COLORS[tk].hex};">${esc(state.teams[tk].name)}${isOwnTeam ? ' (우리팀)' : ''}</div>
+              <div class="text-xs font-black truncate">${rep ? `${esc(rep.emoji)} ${esc(rep.name)}` : '대표'} ${isMine ? '✓' : ''}</div>
+            </button>
           `;
         }).join('')}
+        <button data-place-bet="${me.id}:NONE:none" class="surface-inset rounded-xl p-2.5 text-left space-y-0.5 transition"
+          style="border: 2px solid ${pickedNone ? 'var(--crimson)' : 'var(--border)'}; background: ${pickedNone ? 'var(--crimson-soft)' : 'var(--bg-surface-2)'};">
+          <div class="text-[10px] font-bold" style="color:var(--crimson);">역배 도전 (+${state.gameConfig.scoring.betUpsetPts})</div>
+          <div class="text-xs font-black">💀 전원 오답 ${pickedNone ? '✓' : ''}</div>
+        </button>
       </div>
     </div>
   `;

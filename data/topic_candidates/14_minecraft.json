@@ -1,9 +1,55 @@
 [
   {
-    "id": "T14-W1",
+    "id": "T14-W3",
     "topicId": 14,
     "topic": "마인크래프트",
     "tier": "warm",
+    "selected": true,
+    "sub": "차원별 침대·정박기 규칙",
+    "q": "오버월드·네더·엔드 3개 차원에서 침대와 부활 정박기(Respawn Anchor)를 사용할 때의 판정으로 옳은 것은?",
+    "opts": [
+      "부활 정박기는 오버월드에서 쓰면 안전하게 스폰 지점이 설정된다",
+      "부활 정박기는 엔드에서 발광석으로 충전해 쓰면 엔더 드래곤전에 스폰된다",
+      "침대는 네더와 엔드 모두에서 우클릭 시 폭발하며 정박기는 네더 전용이다",
+      "침대는 네더에서만 폭발하고 엔드에서는 정상적으로 잠을 잘 수 있다"
+    ],
+    "ansIdx": 2,
+    "hint": "",
+    "exp": "침대는 오버월드 전용(네더·엔드에서 사용 시 폭발)이고, 부활 정박기는 네더 전용(오버월드·엔드에서 충전 후 사용 시 폭발)이다.",
+    "sources": [
+      "https://minecraft.fandom.com/wiki/Respawn_Anchor",
+      "https://minecraft.fandom.com/wiki/Bed"
+    ],
+    "diff": "쉬움"
+  },
+  {
+    "id": "T14-W4",
+    "topicId": 14,
+    "topic": "마인크래프트",
+    "tier": "warm",
+    "selected": true,
+    "sub": "네더 포털 좌표 변환",
+    "q": "오버월드와 네더 사이의 포털 이동 시 수평(X·Z) 좌표와 높이(Y) 좌표의 변환 규칙으로 옳은 것은?",
+    "opts": [
+      "X·Z 좌표는 1:8 비율로 대응되며 Y 좌표는 1:1 비율을 유지한다",
+      "X·Y·Z 세 축 좌표가 모두 동일하게 1:8 비율로 압축된다",
+      "X·Z 좌표는 1:4 비율이며 네더가 오버월드보다 4배 더 넓다",
+      "네더 포털은 좌표와 무관하게 항상 오버월드 원점(0, 0)으로 이어진다"
+    ],
+    "ansIdx": 0,
+    "hint": "",
+    "exp": "네더에서 수평(X·Z) 1블록 이동은 오버월드 8블록에 해당하지만, 높이(Y) 좌표는 8배 변환되지 않고 1:1로 대응해 근처 포털을 탐색한다.",
+    "sources": [
+      "https://minecraft.fandom.com/wiki/Nether_portal",
+      "https://namu.wiki/w/%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8/%EC%B0%A8%EC%9B%90"
+    ],
+    "diff": "쉬움"
+  },
+  {
+    "id": "T14-W1",
+    "topicId": 14,
+    "topic": "마인크래프트",
+    "tier": "main",
     "selected": true,
     "sub": "숨겨진 몹·블록 판정",
     "q": "마인크래프트의 은근히 모르는 인게임 시각·물리 판정에 대한 설명 중 틀린 것은?",
@@ -19,73 +65,77 @@
     "sources": [
       "https://minecraft.fandom.com/wiki/Hay_Bale",
       "https://minecraft.fandom.com/wiki/Wolf"
-    ]
+    ],
+    "diff": "보통"
   },
   {
     "id": "T14-W2",
     "topicId": 14,
     "topic": "마인크래프트",
-    "tier": "warm",
+    "tier": "main",
     "selected": true,
     "sub": "포만감(숨은 허기) 시스템",
     "q": "화면에 직접 표시되지 않는 숨은 수치 '포만감(Saturation)' 기준, 구운 소고기(12.8)보다 포만감이 더 높은 음식은?",
     "opts": [
-      "황금 당근 (14.4)",
       "구운 감자 (6.0)",
+      "황금 당근 (14.4)",
       "호박 파이 (4.8)",
       "수박 조각 (1.2)"
     ],
-    "ansIdx": 0,
+    "ansIdx": 1,
     "hint": "",
     "exp": "황금 당근은 허기 회복량은 6(3칸)으로 스테이크(8)보다 적지만, 숨은 포만감 수치가 14.4로 일반 식량 중 최상위권(스테이크·구운 돼지고기 12.8)이라 전투 체력 재생 효율이 가장 좋다.",
     "sources": [
       "https://minecraft.fandom.com/wiki/Hunger",
       "https://minecraft.fandom.com/wiki/Golden_Carrot"
-    ]
-  },
-  {
-    "id": "T14-W3",
-    "topicId": 14,
-    "topic": "마인크래프트",
-    "tier": "warm",
-    "selected": false,
-    "sub": "차원별 침대·정박기 규칙",
-    "q": "오버월드·네더·엔드 3개 차원에서 침대와 부활 정박기(Respawn Anchor)를 사용할 때의 판정으로 옳은 것은?",
-    "opts": [
-      "부활 정박기는 오버월드에서 쓰면 안전하게 스폰 지점이 설정된다",
-      "침대는 네더와 엔드 모두에서 우클릭 시 폭발하며 정박기는 네더 전용이다",
-      "부활 정박기는 엔드에서 발광석으로 충전해 쓰면 엔더 드래곤전에 스폰된다",
-      "침대는 네더에서만 폭발하고 엔드에서는 정상적으로 잠을 잘 수 있다"
     ],
-    "ansIdx": 1,
-    "hint": "",
-    "exp": "침대는 오버월드 전용(네더·엔드에서 사용 시 폭발)이고, 부활 정박기는 네더 전용(오버월드·엔드에서 충전 후 사용 시 폭발)이다.",
-    "sources": [
-      "https://minecraft.fandom.com/wiki/Respawn_Anchor",
-      "https://minecraft.fandom.com/wiki/Bed"
-    ]
+    "diff": "보통"
   },
   {
-    "id": "T14-W4",
+    "id": "T14-M4",
     "topicId": 14,
     "topic": "마인크래프트",
-    "tier": "warm",
-    "selected": false,
-    "sub": "네더 포털 좌표 변환",
-    "q": "오버월드와 네더 사이의 포털 이동 시 수평(X·Z) 좌표와 높이(Y) 좌표의 변환 규칙으로 옳은 것은?",
+    "tier": "main",
+    "selected": true,
+    "sub": "마법 부여 배타 규칙",
+    "q": "생존 모드 모루에서 동일 장비에 절대 함께 부여할 수 없는 '상호 배타(충돌)' 마법 부여 짝이 아닌 것은?",
     "opts": [
-      "X·Z 좌표는 1:8 비율로 대응되며 Y 좌표는 1:1 비율을 유지한다",
-      "X·Y·Z 세 축 좌표가 모두 동일하게 1:8 비율로 압축된다",
-      "X·Z 좌표는 1:4 비율이며 네더가 오버월드보다 4배 더 넓다",
-      "네더 포털은 좌표와 무관하게 항상 오버월드 원점(0, 0)으로 이어진다"
+      "가시(Thorns) ↔ 수선(Mending)",
+      "무한(Infinity) ↔ 수선(Mending)",
+      "행운(Fortune) ↔ 섬세한 손길(Silk Touch)",
+      "날카로움(Sharpness) ↔ 강타(Smite)"
     ],
     "ansIdx": 0,
     "hint": "",
-    "exp": "네더에서 수평(X·Z) 1블록 이동은 오버월드 8블록에 해당하지만, 높이(Y) 좌표는 8배 변환되지 않고 1:1로 대응해 근처 포털을 탐색한다.",
+    "exp": "갑옷의 '가시'와 '수선'은 서로 충돌하지 않아 함께 부여할 수 있다(단 가시가 내구도를 빨리 깎아 주의가 필요하다). 행운-섬세한 손길, 무한-수선, 날카로움-강타는 모두 상호 배타 관계다.",
     "sources": [
-      "https://minecraft.fandom.com/wiki/Nether_portal",
-      "https://namu.wiki/w/%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8/%EC%B0%A8%EC%9B%90"
-    ]
+      "https://minecraft.fandom.com/wiki/Enchanting",
+      "https://namu.wiki/w/%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8/%EB%A7%88%EB%B2%95%20%EB%B6%80%EC%97%AC"
+    ],
+    "diff": "보통"
+  },
+  {
+    "id": "T14-M6",
+    "topicId": 14,
+    "topic": "마인크래프트",
+    "tier": "main",
+    "selected": true,
+    "sub": "주민 직업 블록 매칭",
+    "q": "마인크래프트 마을 주민의 직업과 해당 직업을 부여하는 작업소 블록의 연결이 틀린 것은?",
+    "opts": [
+      "사서 — 독서대",
+      "갑옷 제조인 — 용광로",
+      "성직자 — 가마솥",
+      "화살 제조인 — 화살 작업대"
+    ],
+    "ansIdx": 2,
+    "hint": "",
+    "exp": "성직자(Cleric)의 작업소 블록은 가마솥이 아니라 '양조기'다. 가마솥은 '가죽 세공인'의 작업소 블록이다.",
+    "sources": [
+      "https://minecraft.fandom.com/wiki/Villager",
+      "https://namu.wiki/w/%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8/%EB%AA%B9/%EC%A3%BC%EB%AF%BC"
+    ],
+    "diff": "보통"
   },
   {
     "id": "T14-M1",
@@ -107,7 +157,8 @@
     "sources": [
       "https://minecraft.fandom.com/wiki/Difficulty#Regional_difficulty",
       "https://namu.wiki/w/%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8/%EB%82%9C%EC%9D%B4%EB%8F%84"
-    ]
+    ],
+    "diff": "어려움"
   },
   {
     "id": "T14-M2",
@@ -120,66 +171,23 @@
     "opts": [
       "자석석(Lodestone) — 조각 석재 벽돌 8 + 철 주괴 1",
       "관측기(Observer) — 조약돌 6 + 레드스톤 2 + 네더 석영 1",
-      "레드스톤 비교기 — 돌 3 + 레드스톤 횃불 3 + 엔더의 눈 1",
-      "부활 정박기 — 우는 흑요석 6 + 발광석 3"
+      "부활 정박기 — 우는 흑요석 6 + 발광석 3",
+      "레드스톤 비교기 — 돌 3 + 레드스톤 횃불 3 + 엔더의 눈 1"
     ],
-    "ansIdx": 2,
+    "ansIdx": 3,
     "hint": "",
     "exp": "레드스톤 비교기 중앙 재료는 엔더의 눈이 아니라 '네더 석영 1개'다. 참고로 자석석은 원래 네더라이트 주괴가 필요했으나 1.21.5 업데이트에서 철 주괴 1개로 대폭 완화되었다.",
     "sources": [
       "https://minecraft.fandom.com/wiki/Lodestone",
       "https://minecraft.fandom.com/wiki/Redstone_Comparator"
-    ]
-  },
-  {
-    "id": "T14-M3",
-    "topicId": 14,
-    "topic": "마인크래프트",
-    "tier": "main",
-    "selected": true,
-    "sub": "호퍼 통과·높이 판정",
-    "q": "일반 호퍼(깔때기) 바로 위에 블록을 덮어놓아도, 블록 높이가 1칸보다 미세하게 낮아 위의 아이템을 빨아들이는 블록 조합은?",
-    "opts": [
-      "흑요석 · 조약돌 · 참나무 판자",
-      "영혼 모래 · 진흙 · 경작지",
-      "유리 블록 · 얼음 · 발광석",
-      "꿀 블록 · 슬라임 블록 · 양털"
     ],
-    "ansIdx": 1,
-    "hint": "",
-    "exp": "영혼 모래(14픽셀)·진흙(14픽셀)·경작지(15픽셀) 등은 충돌 높이가 1블록(16픽셀)보다 낮아 일반 호퍼로도 위쪽 아이템을 그대로 통과 흡수할 수 있다. 꿀 블록은 옆면만 좁고 높이는 15픽셀이지만 슬라임·양털은 16픽셀 온전한 블록이다.",
-    "sources": [
-      "https://minecraft.fandom.com/wiki/Hopper",
-      "https://minecraft.fandom.com/wiki/Mud"
-    ]
-  },
-  {
-    "id": "T14-M4",
-    "topicId": 14,
-    "topic": "마인크래프트",
-    "tier": "main",
-    "selected": true,
-    "sub": "마법 부여 배타 규칙",
-    "q": "생존 모드 모루에서 동일 장비에 절대 함께 부여할 수 없는 '상호 배타(충돌)' 마법 부여 짝이 아닌 것은?",
-    "opts": [
-      "행운(Fortune) ↔ 섬세한 손길(Silk Touch)",
-      "무한(Infinity) ↔ 수선(Mending)",
-      "가시(Thorns) ↔ 수선(Mending)",
-      "날카로움(Sharpness) ↔ 강타(Smite)"
-    ],
-    "ansIdx": 2,
-    "hint": "",
-    "exp": "갑옷의 '가시'와 '수선'은 서로 충돌하지 않아 함께 부여할 수 있다(단 가시가 내구도를 빨리 깎아 주의가 필요하다). 행운-섬세한 손길, 무한-수선, 날카로움-강타는 모두 상호 배타 관계다.",
-    "sources": [
-      "https://minecraft.fandom.com/wiki/Enchanting",
-      "https://namu.wiki/w/%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8/%EB%A7%88%EB%B2%95%20%EB%B6%80%EC%97%AC"
-    ]
+    "diff": "어려움"
   },
   {
     "id": "T14-M5",
     "topicId": 14,
     "topic": "마인크래프트",
-    "tier": "main",
+    "tier": "warm",
     "selected": false,
     "sub": "시련의 회당·철퇴 제작",
     "q": "1.21 '시련의 회당'에서 얻는 신규 무기 '철퇴(Mace)'의 조합 재료와 낙하 공격 특성으로 옳은 것은?",
@@ -195,29 +203,8 @@
     "sources": [
       "https://minecraft.fandom.com/wiki/Mace",
       "https://minecraft.fandom.com/wiki/Trial_Chambers"
-    ]
-  },
-  {
-    "id": "T14-M6",
-    "topicId": 14,
-    "topic": "마인크래프트",
-    "tier": "main",
-    "selected": false,
-    "sub": "주민 직업 블록 매칭",
-    "q": "마인크래프트 마을 주민의 직업과 해당 직업을 부여하는 작업소 블록의 연결이 틀린 것은?",
-    "opts": [
-      "사서 — 독서대",
-      "갑옷 제조인 — 용광로",
-      "화살 제조인 — 화살 작업대",
-      "성직자 — 가마솥"
     ],
-    "ansIdx": 3,
-    "hint": "",
-    "exp": "성직자(Cleric)의 작업소 블록은 가마솥이 아니라 '양조기'다. 가마솥은 '가죽 세공인'의 작업소 블록이다.",
-    "sources": [
-      "https://minecraft.fandom.com/wiki/Villager",
-      "https://namu.wiki/w/%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8/%EB%AA%B9/%EC%A3%BC%EB%AF%BC"
-    ]
+    "diff": "쉬움"
   },
   {
     "id": "T14-M7",
@@ -239,7 +226,8 @@
     "sources": [
       "https://minecraft.fandom.com/wiki/Dispenser",
       "https://minecraft.fandom.com/wiki/Dropper"
-    ]
+    ],
+    "diff": "보통"
   },
   {
     "id": "T14-M8",
@@ -261,6 +249,30 @@
     "sources": [
       "https://minecraft.fandom.com/wiki/Warden",
       "https://namu.wiki/w/%EC%9B%8C%EB%93%A0(%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8)"
-    ]
+    ],
+    "diff": "보통"
+  },
+  {
+    "id": "T14-M3",
+    "topicId": 14,
+    "topic": "마인크래프트",
+    "tier": "main",
+    "selected": false,
+    "sub": "호퍼 통과·높이 판정",
+    "q": "일반 호퍼(깔때기) 바로 위에 블록을 덮어놓아도, 블록 높이가 1칸보다 미세하게 낮아 위의 아이템을 빨아들이는 블록 조합은?",
+    "opts": [
+      "흑요석 · 조약돌 · 참나무 판자",
+      "영혼 모래 · 진흙 · 경작지",
+      "유리 블록 · 얼음 · 발광석",
+      "꿀 블록 · 슬라임 블록 · 양털"
+    ],
+    "ansIdx": 1,
+    "hint": "",
+    "exp": "영혼 모래(14픽셀)·진흙(14픽셀)·경작지(15픽셀) 등은 충돌 높이가 1블록(16픽셀)보다 낮아 일반 호퍼로도 위쪽 아이템을 그대로 통과 흡수할 수 있다. 꿀 블록은 옆면만 좁고 높이는 15픽셀이지만 슬라임·양털은 16픽셀 온전한 블록이다.",
+    "sources": [
+      "https://minecraft.fandom.com/wiki/Hopper",
+      "https://minecraft.fandom.com/wiki/Mud"
+    ],
+    "diff": "어려움"
   }
 ]

@@ -230,16 +230,15 @@ function executeSkillHost(teamKey, skillKey, targetTeam = null, modeKey = 'rando
     playSfx('siren');
     if (isTopic) {
       // Replace with another unused question from same topic if available
-      const allT = state.topicQuestions.filter(q => String(q.topicId) === String(state.topicActiveId) && !state.topicQueue.includes(q.id));
+      const used = new Set([...(state.topicUsedInSession || []), state.topicCurrentQId].filter(Boolean));
+      const allT = getActiveQuestionsForTopic(state.topicActiveId).filter(q => !used.has(q.id));
       if (allT.length > 0) {
         const nextQ = allT[0];
-        state.topicQueue[state.topicCursor] = nextQ.id;
-        launchTopicQuestionAtCursor();
-      } else if (state.topicCursor + 1 < state.topicQueue.length) {
-        state.topicCursor++;
+        if (!state.topicUsedInSession.includes(nextQ.id)) state.topicUsedInSession.push(nextQ.id);
+        state.topicCurrentQId = nextQ.id;
         launchTopicQuestionAtCursor();
       } else {
-        showToast('대체할 주제 문항이 없어 다음 단계로 넘어갑니다.', 'info');
+        showToast('대체할 주제 문항이 남아 있지 않습니다.', 'info');
       }
     } else {
       const avail = state.questions.filter(q => !state.usedIds.includes(q.id));
@@ -256,10 +255,18 @@ function executeSkillHost(teamKey, skillKey, targetTeam = null, modeKey = 'rando
     playSfx('shock');
     const bonus = state.gameConfig.skillParams.snipeBonusPts || 60;
     broadcastSkillBanner('🎯', `${team.name} ➔ ${state.teams[targetTeam].name} 공개 저격!`, `${state.teams[targetTeam].name}보다 높은 점수를 기록하면 +${bonus}점 보너스!`, sk.color, teamKey);
+  } else if (skillKey === 'search') {
+    if (!isTopic || !inQuestion) { showToast('합법 검색 찬스는 주제 퀴즈 풀이 중에만 사용할 수 있습니다.', 'error'); return false; }
+    if (!state.topicActiveSearchTeams) state.topicActiveSearchTeams = [];
+    if (state.topicActiveSearchTeams.includes(teamKey)) { showToast('이미 이번 라운드 검색 찬스가 발동 중입니다!', 'info'); return false; }
+    state.topicActiveSearchTeams.push(teamKey);
+    bag.search--;
+    playSfx('skill');
+    broadcastSkillBanner('🔍', `${team.name} · 합법 검색 찬스 발동!`, `비출전 팀원들이 인터넷 검색 후 대표에게 15자 비밀 시그널을 보냅니다!`, sk.color, teamKey);
   } else if (skillKey === 'steal') {
     if (!targetTeam || targetTeam === teamKey || !state.teams[targetTeam]) { showToast('강탈할 상대 팀을 선택해 주세요.', 'error'); return false; }
     const targetBag = state.teams[targetTeam].chances[modeKey];
-    const stealable = ALL_SKILL_KEYS.filter(k => (targetBag[k] || 0) > 0);
+    const stealable = getModeSkillKeys(modeKey).filter(k => (targetBag[k] || 0) > 0);
     if (!stealable.length) {
       showToast(`${state.teams[targetTeam].name}이 보유한 스킬이 없어 발동이 취소되었습니다.`, 'error');
       return false;

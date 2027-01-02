@@ -26,9 +26,15 @@ function calcLenCat(text) {
   return '장문';
 }
 
+function getTopicDiff(q) {
+  if (!q) return '보통';
+  if (q.diff === '쉬움' || q.diff === '보통' || q.diff === '어려움') return q.diff;
+  return q.tier === 'warm' ? '쉬움' : '보통';
+}
+
 function diffBadgeStyle(diff) {
-  if (diff === '하' || diff === 'warm') return 'background: var(--correct-soft); color: var(--correct); border: 1px solid var(--correct-border);';
-  if (diff === '상' || diff === 'main') return 'background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson-border);';
+  if (diff === '하' || diff === 'warm' || diff === '쉬움') return 'background: var(--correct-soft); color: var(--correct); border: 1px solid var(--correct-border);';
+  if (diff === '상' || diff === 'main' || diff === '어려움') return 'background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson-border);';
   return 'background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border);';
 }
 

@@ -1,9 +1,55 @@
 [
   {
-    "id": "T20-W1",
+    "id": "T20-W4",
     "topicId": 20,
     "topic": "포켓몬",
     "tier": "warm",
+    "selected": true,
+    "sub": "복합 타입 0배 무효화",
+    "q": "본가 18타입 체계에서 '노말·고스트' 복합 타입(예: 히스이 조로아크)이 완전히 무효화(0배)하는 공격 타입 3가지는?",
+    "opts": [
+      "노말 · 격투 · 고스트",
+      "노말 · 독 · 에스퍼",
+      "격투 · 땅 · 드래곤",
+      "고스트 · 악 · 페어리"
+    ],
+    "ansIdx": 0,
+    "hint": "",
+    "exp": "고스트 타입은 노말·격투에 0배, 노말 타입은 고스트에 0배이므로 노말·고스트 복합 타입은 세 타입 모두를 무효화하고 오직 악 타입 하나에만 2배 약점을 찔린다.",
+    "sources": [
+      "https://pokemon.fandom.com/ko/wiki/%ED%83%80%EC%9E%85_%EC%83%81%EC%84%B1%ED%91%9C",
+      "https://bulbapedia.bulbagarden.net/wiki/Normal_(type)"
+    ],
+    "diff": "쉬움"
+  },
+  {
+    "id": "T20-M6",
+    "topicId": 20,
+    "topic": "포켓몬",
+    "tier": "warm",
+    "selected": true,
+    "sub": "1~6세대 600족 계보",
+    "q": "각 세대를 대표하는 비전설 최강 포켓몬 '600족'(종족값 총합 600, 3단 진화)과 세대 연결 중 틀린 것은?",
+    "opts": [
+      "1세대 망나뇽 · 2세대 마기라스",
+      "3세대 보만다 · 메타그로스 (유일한 2종 세대)",
+      "6세대 미끄래곤 · 루카리오",
+      "4세대 한카리아스 · 5세대 삼삼드래"
+    ],
+    "ansIdx": 2,
+    "hint": "",
+    "exp": "루카리오는 4세대 포켓몬이자 종족값 합계 525(2단 진화)로 600족이 아니다. 6세대의 600족은 미끄래곤 단독이며, 3세대(보만다·메타그로스)가 유일하게 600족이 두 마리인 세대다.",
+    "sources": [
+      "https://namu.wiki/w/600%EC%A1%B1",
+      "https://bulbapedia.bulbagarden.net/wiki/Pseudo-legendary_Pok%C3%A9mon"
+    ],
+    "diff": "쉬움"
+  },
+  {
+    "id": "T20-W1",
+    "topicId": 20,
+    "topic": "포켓몬",
+    "tier": "main",
     "selected": true,
     "sub": "1세대 버그·단일 특수 스탯",
     "q": "포켓몬스터 1세대(적·녹·청) 본가에서만 존재했던 유명한 시스템·버그 사실로 옳지 않은 것은?",
@@ -19,13 +65,14 @@
     "sources": [
       "https://namu.wiki/w/%ED%8F%AC%EC%BC%93%EB%AA%AC%EC%8A%A4%ED%84%B0(%ED%8F%AC%EC%BC%93%EB%AA%AC%EC%8A%A4%ED%84%B0)/%EB%8A%A5%EB%A0%A5%EC%B9%98",
       "https://pokemon.fandom.com/ko/wiki/%EC%97%90%EC%8A%A4%ED%8D%BC_(%ED%83%80%EC%9E%85)"
-    ]
+    ],
+    "diff": "보통"
   },
   {
     "id": "T20-W2",
     "topicId": 20,
     "topic": "포켓몬",
-    "tier": "warm",
+    "tier": "main",
     "selected": true,
     "sub": "포켓몬 개발사·비화",
     "q": "포켓몬스터 초기 게임 개발사(1~2세대)에 얽힌 실제 비화로 올바르지 않은 것은?",
@@ -41,7 +88,100 @@
     "sources": [
       "https://en.wikipedia.org/wiki/Rhydon",
       "https://en.wikipedia.org/wiki/Mew_(Pok%C3%A9mon)"
-    ]
+    ],
+    "diff": "보통"
+  },
+  {
+    "id": "T20-M3",
+    "topicId": 20,
+    "topic": "포켓몬",
+    "tier": "main",
+    "selected": true,
+    "sub": "선공기 우선도 서열",
+    "q": "스피드가 완전히 같은 포켓몬끼리 격돌할 때, 기술의 '우선도(Priority)'가 높은 순에서 낮은 순으로 바른 것은?",
+    "opts": [
+      "속이다(+4) > 방어(+3) > 불릿펀치(+2) > 신속(+1)",
+      "신속(+3) > 방어(+2) > 속이다(+1) > 불릿펀치(+1)",
+      "방어(+4) > 속이다(+3) > 신속(+2) > 불릿펀치(+1)",
+      "방어(+3) > 신속(+2) > 속이다(+1) > 불릿펀치(+1)"
+    ],
+    "ansIdx": 2,
+    "hint": "",
+    "exp": "정규 배틀 우선도는 방어·판별(+4) > 속이다(+3) > 신속·만나자마자(+2) > 전광석화·불릿펀치·기습·아쿠아제트(+1) 순이다. 그래서 신속(+2)은 일반 선공기(+1)보다 항상 먼저 나간다.",
+    "sources": [
+      "https://bulbapedia.bulbagarden.net/wiki/Priority",
+      "https://namu.wiki/w/%EC%9A%B0%EC%84%A0%EB%8F%84"
+    ],
+    "diff": "보통"
+  },
+  {
+    "id": "T20-M4",
+    "topicId": 20,
+    "topic": "포켓몬",
+    "tier": "main",
+    "selected": true,
+    "sub": "성격·개체·노력치·날씨",
+    "q": "3~6세대에 확립된 포켓몬 육성·배틀 핵심 수치 규칙에 대한 설명 중 올바르지 않은 것은?",
+    "opts": [
+      "화상 상태이상에 걸리면 '특수공격' 피해가 절반이 된다",
+      "개체값 0~31(V=31), 노력치 총합 510·단일 최대 252다",
+      "성격 25종 중 무보정 5종 외에는 한 스탯 1.1배·다른 0.9배",
+      "모래바람 날씨에서는 바위 타입의 '특수방어'가 1.5배다"
+    ],
+    "ansIdx": 0,
+    "hint": "",
+    "exp": "화상 상태이상이 절반으로 깎는 것은 특수공격이 아니라 '물리 공격' 피해량이다(근성 특성·객기 예외). 25종 성격, V=31·노력치 510/252, 4세대 이후 모래바람의 바위 타입 특방 1.5배는 모두 정확한 공식이다.",
+    "sources": [
+      "https://namu.wiki/w/%EC%84%B1%EA%B2%A9(%ED%8F%AC%EC%BC%93%EB%AA%AC%EC%8A%A4%ED%84%B0)",
+      "https://bulbapedia.bulbagarden.net/wiki/Sandstorm_(weather_condition)"
+    ],
+    "diff": "보통"
+  },
+  {
+    "id": "T20-M1",
+    "topicId": 20,
+    "topic": "포켓몬",
+    "tier": "main",
+    "selected": true,
+    "sub": "3세대 vs 4세대 물특 분화",
+    "q": "4세대(DP)에서 기술별 물리·특수 분화가 도입되기 전, 3세대(RSE)까지의 '타입별 물리·특수' 분류가 옳게 짝지어진 것은?",
+    "opts": [
+      "고스트 = 물리 / 악 = 물리 / 불꽃 = 물리",
+      "고스트 = 특수 / 악 = 물리 / 드래곤 = 물리",
+      "고스트 = 특수 / 악 = 특수 / 얼음 = 물리",
+      "고스트 = 물리 / 악 = 특수 / 드래곤 = 특수"
+    ],
+    "ansIdx": 3,
+    "hint": "",
+    "exp": "3세대까지는 이브이 진화형 타입+드래곤(불꽃·물·풀·전기·얼음·에스퍼·악·드래곤)이 모두 특수, 나머지(고스트 포함!)가 전부 물리였다. 이 때문에 3세대 팬텀은 자속 섀도볼이 물리 판정이라 애를 먹었다.",
+    "sources": [
+      "https://namu.wiki/w/%ED%8F%AC%EC%BC%93%EB%AA%AC%EC%8A%A4%ED%84%B0/%ED%83%80%EC%9E%85",
+      "https://bulbapedia.bulbagarden.net/wiki/Damage_category"
+    ],
+    "diff": "어려움"
+  },
+  {
+    "id": "T20-M2",
+    "topicId": 20,
+    "topic": "포켓몬",
+    "tier": "main",
+    "selected": true,
+    "sub": "스텔스록·장판 데미지",
+    "q": "4세대에 도입돼 실전 메타를 뒤바꾼 '스텔스록(Stealth Rock)'의 교체 출전 피해량 공식으로 옳은 것은?",
+    "opts": [
+      "타입 무관하게 모든 포켓몬에게 최대 체력 1/8 고정 피해",
+      "바위 상성에 따라 최대 체력의 1/32~1/2(4배 약점) 피해",
+      "비행 타입이나 부유 특성은 공중에 떠 있어 맞지 않는다",
+      "최대 3회 중첩 설치되며 3중첩 시 최대 체력 1/4 피해"
+    ],
+    "ansIdx": 1,
+    "hint": "",
+    "exp": "스텔스록은 1회만 설치 가능하지만 비행·부유도 피할 수 없고, 출전 포켓몬의 바위 상성에 따라 기본 1/8에서 4배 약점(리자몽·파이어로 등)은 무려 최대 체력의 50%(1/2)를 깎는다. 3중첩 1/4은 '압정뿌리기'다.",
+    "sources": [
+      "https://bulbapedia.bulbagarden.net/wiki/Stealth_Rock_(move)",
+      "https://namu.wiki/w/%EC%8A%A4%ED%85%94%EC%8A%A4%EB%A1%9D"
+    ],
+    "diff": "어려움"
   },
   {
     "id": "T20-W3",
@@ -63,161 +203,8 @@
     "sources": [
       "https://pokemon.fandom.com/ko/wiki/%ED%83%80%EC%9E%85_%EC%83%81%EC%84%B1%ED%91%9C",
       "https://bulbapedia.bulbagarden.net/wiki/Steel_(type)"
-    ]
-  },
-  {
-    "id": "T20-W4",
-    "topicId": 20,
-    "topic": "포켓몬",
-    "tier": "warm",
-    "selected": false,
-    "sub": "복합 타입 0배 무효화",
-    "q": "본가 18타입 체계에서 '노말·고스트' 복합 타입(예: 히스이 조로아크)이 완전히 무효화(0배)하는 공격 타입 3가지는?",
-    "opts": [
-      "노말 · 격투 · 고스트",
-      "노말 · 독 · 에스퍼",
-      "격투 · 땅 · 드래곤",
-      "고스트 · 악 · 페어리"
     ],
-    "ansIdx": 0,
-    "hint": "",
-    "exp": "고스트 타입은 노말·격투에 0배, 노말 타입은 고스트에 0배이므로 노말·고스트 복합 타입은 세 타입 모두를 무효화하고 오직 악 타입 하나에만 2배 약점을 찔린다.",
-    "sources": [
-      "https://pokemon.fandom.com/ko/wiki/%ED%83%80%EC%9E%85_%EC%83%81%EC%84%B1%ED%91%9C",
-      "https://bulbapedia.bulbagarden.net/wiki/Normal_(type)"
-    ]
-  },
-  {
-    "id": "T20-M1",
-    "topicId": 20,
-    "topic": "포켓몬",
-    "tier": "main",
-    "selected": true,
-    "sub": "3세대 vs 4세대 물특 분화",
-    "q": "4세대(DP)에서 기술별 물리·특수 분화가 도입되기 전, 3세대(RSE)까지의 '타입별 물리·특수' 분류가 옳게 짝지어진 것은?",
-    "opts": [
-      "고스트 = 물리 / 악 = 특수 / 드래곤 = 특수",
-      "고스트 = 특수 / 악 = 물리 / 드래곤 = 물리",
-      "고스트 = 특수 / 악 = 특수 / 얼음 = 물리",
-      "고스트 = 물리 / 악 = 물리 / 불꽃 = 물리"
-    ],
-    "ansIdx": 0,
-    "hint": "",
-    "exp": "3세대까지는 이브이 진화형 타입+드래곤(불꽃·물·풀·전기·얼음·에스퍼·악·드래곤)이 모두 특수, 나머지(고스트 포함!)가 전부 물리였다. 이 때문에 3세대 팬텀은 자속 섀도볼이 물리 판정이라 애를 먹었다.",
-    "sources": [
-      "https://namu.wiki/w/%ED%8F%AC%EC%BC%93%EB%AA%AC%EC%8A%A4%ED%84%B0/%ED%83%80%EC%9E%85",
-      "https://bulbapedia.bulbagarden.net/wiki/Damage_category"
-    ]
-  },
-  {
-    "id": "T20-M2",
-    "topicId": 20,
-    "topic": "포켓몬",
-    "tier": "main",
-    "selected": true,
-    "sub": "스텔스록·장판 데미지",
-    "q": "4세대에 도입돼 실전 메타를 뒤바꾼 '스텔스록(Stealth Rock)'의 교체 출전 피해량 공식으로 옳은 것은?",
-    "opts": [
-      "타입 무관하게 모든 포켓몬에게 최대 체력 1/8 고정 피해",
-      "비행 타입이나 부유 특성은 공중에 떠 있어 맞지 않는다",
-      "바위 상성에 따라 최대 체력의 1/32~1/2(4배 약점) 피해",
-      "최대 3회 중첩 설치되며 3중첩 시 최대 체력 1/4 피해"
-    ],
-    "ansIdx": 2,
-    "hint": "",
-    "exp": "스텔스록은 1회만 설치 가능하지만 비행·부유도 피할 수 없고, 출전 포켓몬의 바위 상성에 따라 기본 1/8에서 4배 약점(리자몽·파이어로 등)은 무려 최대 체력의 50%(1/2)를 깎는다. 3중첩 1/4은 '압정뿌리기'다.",
-    "sources": [
-      "https://bulbapedia.bulbagarden.net/wiki/Stealth_Rock_(move)",
-      "https://namu.wiki/w/%EC%8A%A4%ED%85%94%EC%8A%A4%EB%A1%9D"
-    ]
-  },
-  {
-    "id": "T20-M3",
-    "topicId": 20,
-    "topic": "포켓몬",
-    "tier": "main",
-    "selected": true,
-    "sub": "선공기 우선도 서열",
-    "q": "스피드가 완전히 같은 포켓몬끼리 격돌할 때, 기술의 '우선도(Priority)'가 높은 순에서 낮은 순으로 바른 것은?",
-    "opts": [
-      "속이다(+4) > 방어(+3) > 불릿펀치(+2) > 신속(+1)",
-      "방어(+4) > 속이다(+3) > 신속(+2) > 불릿펀치(+1)",
-      "신속(+3) > 방어(+2) > 속이다(+1) > 불릿펀치(+1)",
-      "방어(+3) > 신속(+2) > 속이다(+1) > 불릿펀치(+1)"
-    ],
-    "ansIdx": 1,
-    "hint": "",
-    "exp": "정규 배틀 우선도는 방어·판별(+4) > 속이다(+3) > 신속·만나자마자(+2) > 전광석화·불릿펀치·기습·아쿠아제트(+1) 순이다. 그래서 신속(+2)은 일반 선공기(+1)보다 항상 먼저 나간다.",
-    "sources": [
-      "https://bulbapedia.bulbagarden.net/wiki/Priority",
-      "https://namu.wiki/w/%EC%9A%B0%EC%84%A0%EB%8F%84"
-    ]
-  },
-  {
-    "id": "T20-M4",
-    "topicId": 20,
-    "topic": "포켓몬",
-    "tier": "main",
-    "selected": true,
-    "sub": "성격·개체·노력치·날씨",
-    "q": "3~6세대에 확립된 포켓몬 육성·배틀 핵심 수치 규칙에 대한 설명 중 올바르지 않은 것은?",
-    "opts": [
-      "성격 25종 중 무보정 5종 외에는 한 스탯 1.1배·다른 0.9배",
-      "개체값 0~31(V=31), 노력치 총합 510·단일 최대 252다",
-      "화상 상태이상에 걸리면 '특수공격' 피해가 절반이 된다",
-      "모래바람 날씨에서는 바위 타입의 '특수방어'가 1.5배다"
-    ],
-    "ansIdx": 2,
-    "hint": "",
-    "exp": "화상 상태이상이 절반으로 깎는 것은 특수공격이 아니라 '물리 공격' 피해량이다(근성 특성·객기 예외). 25종 성격, V=31·노력치 510/252, 4세대 이후 모래바람의 바위 타입 특방 1.5배는 모두 정확한 공식이다.",
-    "sources": [
-      "https://namu.wiki/w/%EC%84%B1%EA%B2%A9(%ED%8F%AC%EC%BC%93%EB%AA%AC%EC%8A%A4%ED%84%B0)",
-      "https://bulbapedia.bulbagarden.net/wiki/Sandstorm_(weather_condition)"
-    ]
-  },
-  {
-    "id": "T20-M5",
-    "topicId": 20,
-    "topic": "포켓몬",
-    "tier": "main",
-    "selected": false,
-    "sub": "자속 보정·실전 도구 공식",
-    "q": "포켓몬 본가 배틀의 자속 보정(STAB)과 대표 실전 도구 효과 수치 연결로 틀린 것은?",
-    "opts": [
-      "기본 자속 보정은 1.5배이며 '적응력' 특성일 때는 2.0배로 오른다",
-      "생명의구슬은 기술 위력을 1.3배 올리는 대신 공격 후 최대 체력 1/10 소모",
-      "구애스카프는 같은 기술만 써야 하는 대신 스피드를 1.5배로 높여 준다",
-      "돌격조끼는 방어와 특수방어를 모두 1.5배 올리는 대신 변화기 사용 불가"
-    ],
-    "ansIdx": 3,
-    "hint": "",
-    "exp": "돌격조끼는 물리 방어는 올리지 않고 오직 '특수방어'만 1.5배로 올려 주는 대신 변화기 사용을 막는다. 자속 1.5배/적응력 2.0배, 생명의구슬 1.3배, 구애스카프 스피드 1.5배는 모두 정확하다.",
-    "sources": [
-      "https://bulbapedia.bulbagarden.net/wiki/Assault_Vest",
-      "https://bulbapedia.bulbagarden.net/wiki/Same-type_attack_bonus"
-    ]
-  },
-  {
-    "id": "T20-M6",
-    "topicId": 20,
-    "topic": "포켓몬",
-    "tier": "main",
-    "selected": false,
-    "sub": "1~6세대 600족 계보",
-    "q": "각 세대를 대표하는 비전설 최강 포켓몬 '600족'(종족값 총합 600, 3단 진화)과 세대 연결 중 틀린 것은?",
-    "opts": [
-      "1세대 망나뇽 · 2세대 마기라스",
-      "3세대 보만다 · 메타그로스 (유일한 2종 세대)",
-      "4세대 한카리아스 · 5세대 삼삼드래",
-      "6세대 미끄래곤 · 루카리오"
-    ],
-    "ansIdx": 3,
-    "hint": "",
-    "exp": "루카리오는 4세대 포켓몬이자 종족값 합계 525(2단 진화)로 600족이 아니다. 6세대의 600족은 미끄래곤 단독이며, 3세대(보만다·메타그로스)가 유일하게 600족이 두 마리인 세대다.",
-    "sources": [
-      "https://namu.wiki/w/600%EC%A1%B1",
-      "https://bulbapedia.bulbagarden.net/wiki/Pseudo-legendary_Pok%C3%A9mon"
-    ]
+    "diff": "쉬움"
   },
   {
     "id": "T20-M7",
@@ -239,7 +226,8 @@
     "sources": [
       "https://bulbapedia.bulbagarden.net/wiki/Generation_II",
       "https://bulbapedia.bulbagarden.net/wiki/Generation_III"
-    ]
+    ],
+    "diff": "보통"
   },
   {
     "id": "T20-M8",
@@ -261,6 +249,30 @@
     "sources": [
       "https://www.pokemon.com/us/pokemon-video-games/pokemon-legends-z-a",
       "https://namu.wiki/w/Pok%C3%A9mon%20LEGENDS%20Z-A"
-    ]
+    ],
+    "diff": "보통"
+  },
+  {
+    "id": "T20-M5",
+    "topicId": 20,
+    "topic": "포켓몬",
+    "tier": "main",
+    "selected": false,
+    "sub": "자속 보정·실전 도구 공식",
+    "q": "포켓몬 본가 배틀의 자속 보정(STAB)과 대표 실전 도구 효과 수치 연결로 틀린 것은?",
+    "opts": [
+      "기본 자속 보정은 1.5배이며 '적응력' 특성일 때는 2.0배로 오른다",
+      "생명의구슬은 기술 위력을 1.3배 올리는 대신 공격 후 최대 체력 1/10 소모",
+      "구애스카프는 같은 기술만 써야 하는 대신 스피드를 1.5배로 높여 준다",
+      "돌격조끼는 방어와 특수방어를 모두 1.5배 올리는 대신 변화기 사용 불가"
+    ],
+    "ansIdx": 3,
+    "hint": "",
+    "exp": "돌격조끼는 물리 방어는 올리지 않고 오직 '특수방어'만 1.5배로 올려 주는 대신 변화기 사용을 막는다. 자속 1.5배/적응력 2.0배, 생명의구슬 1.3배, 구애스카프 스피드 1.5배는 모두 정확하다.",
+    "sources": [
+      "https://bulbapedia.bulbagarden.net/wiki/Assault_Vest",
+      "https://bulbapedia.bulbagarden.net/wiki/Same-type_attack_bonus"
+    ],
+    "diff": "어려움"
   }
 ]

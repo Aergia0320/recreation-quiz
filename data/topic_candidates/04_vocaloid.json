@@ -8,70 +8,49 @@
     "selected": true,
     "q": "하츠네 미쿠의 공식 디자인·색상과 트레이드마크에 얽힌 유래 설명으로 가장 옳은 것은?",
     "opts": [
-      "초기 일러스트는 DECO*27이 직접 그렸다",
+      "청록색은 야마하 DX7 버튼 색에서 착안했다",
       "대파 밈은 공식 패키지 초기부터 포함됐다",
       "이름은 공식적으로 '마지막 전자음'을 뜻한다",
-      "청록색은 야마하 DX7 버튼 색에서 착안했다"
+      "초기 일러스트는 DECO*27이 직접 그렸다"
     ],
-    "ansIdx": 3,
+    "ansIdx": 0,
     "hint": "",
     "exp": "하츠네 미쿠의 청록색 디자인과 손목 레이아웃은 야마하 DX7 신디사이저에서 착안했다. 대파는 '파돌리기송' 2차 창작 밈에서 유래했고 일러스트는 KEI가 그렸다.",
     "sources": [
       "https://namu.wiki/w/%ED%95%98%EC%B8%A0%EB%84%A4%20%EB%AF%B8%EC%BF%A0",
       "https://ko.wikipedia.org/wiki/%ED%95%98%EC%B8%A0%EB%84%A4_%EB%AF%B8%EC%BF%A0"
     ],
-    "note": "피드백 반영: 보컬로이드 공식 설정 문항 추가."
-  },
-  {
-    "id": "T04-W2",
-    "topicId": 4,
-    "topic": "보컬로이드",
-    "tier": "warm",
-    "sub": "한국 보컬로이드 대표",
-    "selected": false,
-    "q": "한국어 보컬로이드 캐릭터 '시유(SeeU)'와 '유니(UNI)'에 대한 설명 중 틀린 것은?",
-    "opts": [
-      "시유는 SBS아트텍이 만든 한국 첫 보컬로이드다",
-      "유니는 미쿠와 같은 크립톤 퓨처 미디어 제작이다",
-      "유니는 ST MEDiA의 VOCALOID4 음원이다",
-      "시유의 대표 오리지널 곡으로 〈숨바꼭질〉이 유명하다"
-    ],
-    "ansIdx": 1,
-    "hint": "",
-    "exp": "유니는 한국 개발사 ST MEDiA가 제작한 라이브러리다. 시유는 SBS아트텍 개발이며 〈숨바꼭질〉로 널리 알려졌다.",
-    "sources": [
-      "https://namu.wiki/w/%EC%8B%9C%EC%9C%A0(%EC%9D%8C%EC%84%B1%20%ED%95%A9%EC%84%B1%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC)",
-      "https://namu.wiki/w/%EC%88%A8%EB%B0%94%EA%BC%AD%EC%A7%88(VOCALOID%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%20%EA%B3%A1)"
-    ],
-    "note": "피드백 반영: 한국 보컬로이드 문항 추가!"
+    "note": "피드백 반영: 보컬로이드 공식 설정 문항 추가.",
+    "diff": "쉬움"
   },
   {
     "id": "T04-W3",
     "topicId": 4,
     "topic": "보컬로이드",
     "tier": "warm",
-    "selected": false,
+    "selected": true,
     "sub": "니코니코 입성 계급 체계",
     "q": "니코니코 동화 보컬로이드 오리지널 곡의 재생 수 칭호(전당·전설·신화입성) 기준 조합으로 옳은 것은?",
     "opts": [
-      "전당입성 10만 · 전설입성 100만 · 신화입성 1,000만",
-      "전당입성 5만 · 전설입성 50만 · 신화입성 500만",
       "전당입성 10만 · 전설입성 500만 · 신화입성 1억",
+      "전당입성 5만 · 전설입성 50만 · 신화입성 500만",
+      "전당입성 10만 · 전설입성 100만 · 신화입성 1,000만",
       "전당입성 1만 · 전설입성 100만 · 신화입성 5,000만"
     ],
-    "ansIdx": 0,
+    "ansIdx": 2,
     "hint": "",
     "exp": "니코니코 동화 VOCALOID 태그의 공식 관례 기준은 전당입성 10만 재생, 전설입성 100만 재생, 신화입성 1,000만 재생이다.",
     "sources": [
       "https://namu.wiki/w/VOCALOID/%EC%8B%A0%ED%99%94%EC%9E%85%EC%84%B1",
       "https://vocadb.net/"
-    ]
+    ],
+    "diff": "쉬움"
   },
   {
     "id": "T04-W4",
     "topicId": 4,
     "topic": "보컬로이드",
-    "tier": "warm",
+    "tier": "main",
     "selected": true,
     "sub": "이요와·엔진 분류",
     "q": "보카로P 이요와(iyowa)의 대표곡 가운데 CeVIO AI나 VOCALOID가 아니라 UTAU 음원(아다치 레이)으로 제작된 곡은?",
@@ -87,7 +66,8 @@
     "sources": [
       "https://namu.wiki/w/%EC%97%B4%EC%9D%B4%EC%83%81",
       "https://vocadb.net/S/449203"
-    ]
+    ],
+    "diff": "보통"
   },
   {
     "id": "T04-M1",
@@ -100,17 +80,18 @@
     "opts": [
       "〈데빌이 아닌걸〉 — DECO*27 × 피노키오피",
       "〈월광〉 — 하루마키고한 × 키타니 타츠야",
-      "〈언노운 마더 구스〉 — wowaka × 하치",
-      "〈세카이〉 — DECO*27 × 호리에 쇼타(kemu)"
+      "〈세카이〉 — DECO*27 × 호리에 쇼타(kemu)",
+      "〈언노운 마더 구스〉 — wowaka × 하치"
     ],
-    "ansIdx": 2,
+    "ansIdx": 3,
     "hint": "",
     "exp": "〈언노운 마더 구스〉는 wowaka 단독 곡이다. 〈데빌이 아닌걸〉(DECO*27 × 피노키오피), 〈월광〉(하루마키고한 × 키타니 타츠야), 〈세카이〉(DECO*27 × kemu)는 모두 실제 합작곡이다.",
     "sources": [
       "https://vocadb.net/",
       "https://namu.wiki/w/DECO*27"
     ],
-    "note": "피드백 반영: 합작 '아닌 것 고르기' 형식!"
+    "note": "피드백 반영: 합작 '아닌 것 고르기' 형식!",
+    "diff": "보통"
   },
   {
     "id": "T04-M2",
@@ -121,19 +102,43 @@
     "selected": true,
     "q": "2023~2024년 카사네 테토 열풍을 이끈 대표 히트곡 가운데 Synthesizer V AI가 아니라 UTAU로 제작된 곡은?",
     "opts": [
-      "〈의학〉",
-      "〈테트리스〉",
       "〈메스머라이저〉",
+      "〈테트리스〉",
+      "〈의학〉",
       "〈오버라이드〉"
     ],
-    "ansIdx": 0,
+    "ansIdx": 2,
     "hint": "",
     "exp": "하라구치 사스케의 〈의학〉은 UTAU 카사네 테토 오리지널 곡으로 보카콜레 2024 겨울 TOP100 우승을 차지했다. 나머지 세 곡은 모두 SynthV AI 버전이다.",
     "sources": [
       "https://namu.wiki/w/%EC%B9%B4%EC%82%AC%EB%84%A4%20%ED%85%8C%ED%86%A0",
       "https://vocadb.net/"
     ],
-    "note": "피드백 반영: V2 몸풀이 → 메인 격상!"
+    "note": "피드백 반영: V2 몸풀이 → 메인 격상!",
+    "diff": "보통"
+  },
+  {
+    "id": "T04-M5",
+    "topicId": 4,
+    "topic": "보컬로이드",
+    "tier": "main",
+    "selected": true,
+    "sub": "초기 전설 명곡·작곡가",
+    "q": "보컬로이드 초기 황금기를 연 대표 명곡과 작곡가(보카로P)의 연결이 올바르지 않은 것은?",
+    "opts": [
+      "〈마그넷(magnet)〉 — 진(자연의 적P)",
+      "〈천본앵(센본자쿠라)〉 — 쿠로우사P",
+      "〈로미오와 신데렐라〉 — doriko",
+      "〈멜트〉 · 〈월드 이즈 마인〉 — ryo(supercell)"
+    ],
+    "ansIdx": 0,
+    "hint": "",
+    "exp": "〈마그넷(magnet)〉의 작곡가는 진(자연의 적P)이 아니라 minato(유성P)다. 진(자연의 적P)은 〈카게로우 데이즈〉 등 카게로우 프로젝트의 작곡가다.",
+    "sources": [
+      "https://namu.wiki/w/magnet",
+      "https://namu.wiki/w/%EC%B2%9C%EB%B3%B8%EC%95%B5"
+    ],
+    "diff": "보통"
   },
   {
     "id": "T04-M3",
@@ -156,7 +161,8 @@
       "https://vocaloid-collection.jp/",
       "https://namu.wiki/w/The%20VOCALOID%20Collection"
     ],
-    "note": "피드백 반영: 보카콜레 TOP100 호평 문항 계승!"
+    "note": "피드백 반영: 보카콜레 TOP100 호평 문항 계승!",
+    "diff": "어려움"
   },
   {
     "id": "T04-M4",
@@ -179,29 +185,32 @@
       "https://namu.wiki/w/wowaka",
       "https://vocadb.net/"
     ],
-    "note": "피드백 반영: '배계 도플갱어' → '친애하는 도플갱어에게' 수정!"
+    "note": "피드백 반영: '배계 도플갱어' → '친애하는 도플갱어에게' 수정!",
+    "diff": "어려움"
   },
   {
-    "id": "T04-M5",
+    "id": "T04-W2",
     "topicId": 4,
     "topic": "보컬로이드",
-    "tier": "main",
+    "tier": "warm",
+    "sub": "한국 보컬로이드 대표",
     "selected": false,
-    "sub": "초기 전설 명곡·작곡가",
-    "q": "보컬로이드 초기 황금기를 연 대표 명곡과 작곡가(보카로P)의 연결이 올바르지 않은 것은?",
+    "q": "한국어 보컬로이드 캐릭터 '시유(SeeU)'와 '유니(UNI)'에 대한 설명 중 틀린 것은?",
     "opts": [
-      "〈멜트〉 · 〈월드 이즈 마인〉 — ryo(supercell)",
-      "〈천본앵(센본자쿠라)〉 — 쿠로우사P",
-      "〈로미오와 신데렐라〉 — doriko",
-      "〈마그넷(magnet)〉 — 진(자연의 적P)"
+      "시유는 SBS아트텍이 만든 한국 첫 보컬로이드다",
+      "유니는 미쿠와 같은 크립톤 퓨처 미디어 제작이다",
+      "유니는 ST MEDiA의 VOCALOID4 음원이다",
+      "시유의 대표 오리지널 곡으로 〈숨바꼭질〉이 유명하다"
     ],
-    "ansIdx": 3,
+    "ansIdx": 1,
     "hint": "",
-    "exp": "〈마그넷(magnet)〉의 작곡가는 진(자연의 적P)이 아니라 minato(유성P)다. 진(자연의 적P)은 〈카게로우 데이즈〉 등 카게로우 프로젝트의 작곡가다.",
+    "exp": "유니는 한국 개발사 ST MEDiA가 제작한 라이브러리다. 시유는 SBS아트텍 개발이며 〈숨바꼭질〉로 널리 알려졌다.",
     "sources": [
-      "https://namu.wiki/w/magnet",
-      "https://namu.wiki/w/%EC%B2%9C%EB%B3%B8%EC%95%B5"
-    ]
+      "https://namu.wiki/w/%EC%8B%9C%EC%9C%A0(%EC%9D%8C%EC%84%B1%20%ED%95%A9%EC%84%B1%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC)",
+      "https://namu.wiki/w/%EC%88%A8%EB%B0%94%EA%BC%AD%EC%A7%88(VOCALOID%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%20%EA%B3%A1)"
+    ],
+    "note": "피드백 반영: 한국 보컬로이드 문항 추가!",
+    "diff": "쉬움"
   },
   {
     "id": "T04-M6",
@@ -223,7 +232,8 @@
     "sources": [
       "https://namu.wiki/w/Synthesizer%20V",
       "https://namu.wiki/w/VOICEVOX"
-    ]
+    ],
+    "diff": "보통"
   },
   {
     "id": "T04-M7",
@@ -246,7 +256,8 @@
       "https://namu.wiki/w/%EC%B8%A0%EB%AF%B8%ED%82%A4",
       "https://vocadb.net/"
     ],
-    "note": "검수 통과 V11 계승."
+    "note": "검수 통과 V11 계승.",
+    "diff": "보통"
   },
   {
     "id": "T04-M8",
@@ -269,6 +280,7 @@
       "https://namu.wiki/w/DECO*27",
       "https://vocadb.net/"
     ],
-    "note": "검수 통과 V7 계승."
+    "note": "검수 통과 V7 계승.",
+    "diff": "어려움"
   }
 ]

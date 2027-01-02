@@ -1,12 +1,13 @@
 // =========================================================================
-// 06. TOPIC QUIZ ENGINE (20 Topics x 6Q, Skills/Missions, Legal Search Supporter, Spectator Betting)
+// 06. TOPIC QUIZ ENGINE (v27.5: 19 Topics x 8Q -> 4 Rounds of 2-Card Rep Vote,
+//     Turn-Based Topic Pick, Cross-Team Prediction for All Non-Reps, Search Skill)
 // =========================================================================
 
 function getCurrentTopicQuestion() {
   if ((isBoardDisplay || isStandalonePlayer) && state._remoteCurrentTopicQ) {
     return state._remoteCurrentTopicQ;
   }
-  const qid = (state.topicQueue || [])[state.topicCursor || 0];
+  const qid = state.topicCurrentQId || (state.topicQueue || [])[state.topicCursor || 0];
   return qid ? getTopicQuestionById(qid) : null;
 }
 
@@ -14,29 +15,94 @@ function getQuestionsForTopic(topicId) {
   return (state.topicQuestions || []).filter(q => String(q.topicId) === String(topicId));
 }
 
-function selectTopicToPlay(topicId) {
-  const qs = getQuestionsForTopic(topicId);
-  if (!qs.length) { showToast('해당 주제에 등록된 문항이 없습니다.', 'error'); return; }
-  const warm = qs.filter(q => q.tier === 'warm');
-  const main = qs.filter(q => q.tier !== 'warm');
-  let queue = [];
-  if (state.topicCourse === 'half') {
-    queue = [...warm.slice(0, 1), ...main.slice(0, 2)].map(q => q.id);
-  } else {
-    queue = [...warm.slice(0, 2), ...main.slice(0, 4)].map(q => q.id);
+function getActiveQuestionsForTopic(topicId) {
+  const rank = { '쉬움': 0, '보통': 1, '어려움': 2 };
+  return getQuestionsForTopic(topicId)
+    .filter(q => !q.disabled)
+    .sort((a, b) => (rank[getTopicDiff(a)] ?? 1) - (rank[getTopicDiff(b)] ?? 1));
+}
+
+function getTopicVotePairObjs() {
+  if ((isBoardDisplay || isStandalonePlayer) && Array.isArray(state._remoteTopicVotePairObjs)) {
+    return state._remoteTopicVotePairObjs;
   }
-  if (!queue.length) queue = qs.slice(0, 6).map(q => q.id);
+  return (state.topicVotePair || []).map(id => {
+    const q = getTopicQuestionById(id);
+    if (!q) return null;
+    return { id: q.id, sub: q.sub, diff: getTopicDiff(q), tier: q.tier, topic: q.topic };
+  }).filter(Boolean);
+}
+
+// Host 1-click inline difficulty / active pool management
+function setTopicQuestionDifficulty(qId, newDiff) {
+  if (!['쉬움', '보통', '어려움'].includes(newDiff)) return;
+  const q = getTopicQuestionById(qId);
+  if (!q) return;
+  q.diff = newDiff;
+  q.tier = newDiff === '쉬움' ? 'warm' : 'main';
+  state.topicOverrides[q.id] = Object.assign({}, state.topicOverrides[q.id] || {}, q);
+  if (state.fbUrl && fbConnected) fbWriteGlobal(`topicOverrides/${q.id}`, state.topicOverrides[q.id]);
+  // Refresh active topicPool ordering if currently in setup of this topic
+  if (state.topicActiveId != null && String(q.topicId) === String(state.topicActiveId) && state.topicPhase === 'setup' && (state.topicPlayedCount || 0) === 0) {
+    state.topicPool = getActiveQuestionsForTopic(state.topicActiveId).slice(0, 8).map(x => x.id);
+  }
+  playSfx('click');
+  saveState(true);
+  renderSmart();
+}
+
+function toggleTopicQuestionDisabled(qId) {
+  const q = getTopicQuestionById(qId);
+  if (!q) return;
+  q.disabled = !q.disabled;
+  state.topicOverrides[q.id] = Object.assign({}, state.topicOverrides[q.id] || {}, q);
+  if (state.fbUrl && fbConnected) fbWriteGlobal(`topicOverrides/${q.id}`, state.topicOverrides[q.id]);
+  if (state.topicActiveId != null && String(q.topicId) === String(state.topicActiveId) && state.topicPhase === 'setup' && (state.topicPlayedCount || 0) === 0) {
+    state.topicPool = getActiveQuestionsForTopic(state.topicActiveId).slice(0, 8).map(x => x.id);
+  }
+  playSfx('click');
+  saveState(true);
+  renderSmart();
+}
+
+function setTopicPickTurn(teamKey) {
+  if (!['A', 'B', 'C'].includes(teamKey)) return;
+  state.topicPickTurnTeam = teamKey;
+  playSfx('click');
+  saveState(true);
+  renderSmart();
+}
+
+function advanceTopicPickTurn() {
+  const order = ['A', 'B', 'C'];
+  const idx = order.indexOf(state.topicPickTurnTeam || 'A');
+  state.topicPickTurnTeam = order[(idx + 1) % 3];
+}
+
+function selectTopicToPlay(topicId) {
+  const qs = getActiveQuestionsForTopic(topicId);
+  if (!qs.length) { showToast('해당 주제에 활성화된 문항이 없습니다.', 'error'); return; }
+  const pool = qs.slice(0, 8).map(q => q.id);
+  const maxRounds = Math.min(4, Math.max(1, Math.floor(pool.length / 2) || pool.length));
 
   state.topicActiveId = topicId;
-  state.topicQueue = queue;
+  state.topicPool = pool;
+  state.topicUsedInSession = [];
+  state.topicQueue = [];
   state.topicCursor = 0;
+  state.topicPlayedCount = 0;
+  state.topicMaxRounds = maxRounds;
+  state.topicVotePair = [];
+  state.topicRepVotes = {};
+  state.topicCurrentQId = null;
   state.topicPhase = 'setup';
   state.topicScored = false;
   state.topicLastSummary = null;
   state.topicSupporters = {};
   state.topicBets = {};
+  state.topicActiveSearchTeams = [];
 
-  // Pre-assign default representatives if team has members
+  // Default 1 representative per team (no per-person appearance restriction!)
   ['A', 'B', 'C'].forEach(tk => {
     const members = getTeamMembers(tk);
     const curPid = state.topicEntries[tk] && state.topicEntries[tk].playerId;
@@ -58,6 +124,9 @@ function backToTopicGrid() {
   state.topicActiveId = null;
   state.topicTimerEndsAt = null;
   state.topicLastSummary = null;
+  state.topicVotePair = [];
+  state.topicRepVotes = {};
+  state.topicCurrentQId = null;
   saveState(true);
   renderSmart();
 }
@@ -83,6 +152,84 @@ function setTopicTeamRole(teamKey, role, playerId = null) {
   renderSmart();
 }
 
+// Draw next 2 unplayed questions from topicPool for 3-rep 2-choice voting!
+function startTopicVotePair() {
+  const used = new Set(state.topicUsedInSession || []);
+  const remaining = (state.topicPool || []).filter(id => !used.has(id) && getTopicQuestionById(id));
+  if (!remaining.length) {
+    showToast('남은 주제 문항이 없습니다.', 'error');
+    return;
+  }
+  if (remaining.length === 1) {
+    state.topicUsedInSession.push(remaining[0]);
+    state.topicCurrentQId = remaining[0];
+    launchTopicQuestionAtCursor();
+    return;
+  }
+  const pair = remaining.slice(0, 2);
+  state.topicRoundSeq = (state.topicRoundSeq || 1) + 1;
+  state.topicVotePair = pair;
+  state.topicRepVotes = {};
+  state.topicCurrentQId = null;
+  state.topicPhase = 'vote';
+  state.topicScored = false;
+  state.topicLastSummary = null;
+  state.topicSupporters = {};
+  state.topicBets = {};
+  state.topicActiveSearchTeams = [];
+  playSfx('reveal');
+  saveState(true);
+  renderSmart();
+}
+
+function castTopicRepVote(playerId, teamKey, qId) {
+  if (state.topicPhase !== 'vote') return;
+  if (!(state.topicVotePair || []).includes(qId)) return;
+  const e = state.topicEntries[teamKey];
+  if (!e || e.role !== 'compete' || e.playerId !== playerId) {
+    showToast('출전 대표 3인만 문제 투표에 참여할 수 있습니다!', 'info');
+    return;
+  }
+  if (isStandalonePlayer) {
+    state.topicRepVotes[teamKey] = qId;
+    sendPlayerAction('TOPIC_REP_VOTE', { teamKey, playerId, qId, ts: Date.now() });
+    playSfx('vote');
+    renderSmart();
+  } else {
+    state.topicRepVotes[teamKey] = qId;
+    playSfx('vote');
+    saveState(true);
+    renderSmart();
+  }
+}
+
+function finalizeTopicVote(forcedQId = null) {
+  if (state.topicPhase !== 'vote') return;
+  const pair = state.topicVotePair || [];
+  if (!pair.length) return;
+
+  let winnerId = forcedQId && pair.includes(forcedQId) ? forcedQId : null;
+  if (!winnerId) {
+    const c0 = ['A', 'B', 'C'].filter(tk => state.topicRepVotes[tk] === pair[0]).length;
+    const c1 = ['A', 'B', 'C'].filter(tk => state.topicRepVotes[tk] === pair[1]).length;
+    if (c0 > c1) winnerId = pair[0];
+    else if (c1 > c0) winnerId = pair[1];
+    else {
+      // Tie-breaker: topic-picker team's rep vote wins if cast, else random 50/50
+      const pickVote = state.topicRepVotes[state.topicPickTurnTeam];
+      winnerId = (pickVote && pair.includes(pickVote)) ? pickVote : pair[Math.floor(Math.random() * pair.length)];
+    }
+  }
+
+  pair.forEach(id => {
+    if (!state.topicUsedInSession.includes(id)) state.topicUsedInSession.push(id);
+  });
+  state.topicCurrentQId = winnerId;
+  if (!state.topicQueue.includes(winnerId)) state.topicQueue.push(winnerId);
+  state.topicCursor = state.topicPlayedCount || 0;
+  launchTopicQuestionAtCursor();
+}
+
 function launchTopicQuestionAtCursor() {
   const q = getCurrentTopicQuestion();
   if (!q) { showToast('출제할 주제 문항이 없습니다.', 'error'); return; }
@@ -93,10 +240,11 @@ function launchTopicQuestionAtCursor() {
   state.topicEliminatedOpts = [];
   state.topicActiveDoubleTeams = [];
   state.topicActiveShieldTeams = [];
+  state.topicActiveSearchTeams = [];
   state.topicSnipePairs = {};
   state.topicSkillProposals = {};
   state.topicSupporters = {};
-  state.topicBets = {};
+  state.topicBets = state.topicBets || {};
   state.topicLastSummary = null;
   state.topicScored = false;
 
@@ -187,10 +335,14 @@ function playerClickTopicOption(playerId, teamKey, optIdx) {
   }
 }
 
-// Non-expert Participation ①: Legal Search Supporter sends optIdx + <=15-char signal to team rep ONLY!
+// Search Supporter Signal — ONLY allowed when team has activated 🔍 합법 검색 찬스 skill!
 function sendSupporterSignal(playerId, teamKey, optIdx, rawMsg) {
   const pl = getPlayerById(playerId);
   if (!pl || pl.team !== teamKey) return;
+  if (!(state.topicActiveSearchTeams || []).includes(teamKey)) {
+    showToast('🔍 합법 검색 찬스 스킬이 발동된 라운드에만 시그널을 보낼 수 있습니다!', 'error');
+    return;
+  }
   const msg = String(rawMsg || '').trim().slice(0, 15);
   if (optIdx == null && !msg) { showToast('추천 선지 또는 15자 메시지를 입력해 주세요.', 'error'); return; }
   const payload = { teamKey, playerId, name: pl.name, optIdx, msg, ts: Date.now() };
@@ -210,17 +362,27 @@ function sendSupporterSignal(playerId, teamKey, optIdx, rawMsg) {
   }
 }
 
-// Non-expert Participation ②: Spectator Prediction Betting (정배 'correct' vs 역배 'wrong' on OTHER team's rep)
-function placeTopicBet(playerId, targetTeam, pick) {
+// Cross-Team Prediction: ALL 9 non-reps can pick ANY competing rep ('A'|'B'|'C', own team allowed!) OR 'NONE' (전원 오답 역배)!
+function placeTopicBet(playerId, targetTeam, pick = 'correct') {
   const pl = getPlayerById(playerId);
   if (!pl || !pl.team) return;
-  if (pl.team === targetTeam) { showToast('우리 팀 대표에게는 베팅할 수 없어요! (다른 팀 대표 선택)', 'error'); return; }
-  const payload = { playerId, name: pl.name, team: pl.team, targetTeam, pick, ts: Date.now() };
+  // Representatives cannot bet on their own round
+  const myEntry = state.topicEntries[pl.team];
+  if (myEntry && myEntry.role === 'compete' && myEntry.playerId === pl.id) {
+    showToast('출전 대표는 승부예측에 참여할 수 없습니다!', 'info');
+    return;
+  }
+  const normalizedTarget = targetTeam === 'NONE' ? 'NONE' : targetTeam;
+  const normalizedPick = normalizedTarget === 'NONE' ? 'none' : (pick || 'correct');
+  const payload = { playerId, name: pl.name, team: pl.team, targetTeam: normalizedTarget, pick: normalizedPick, ts: Date.now() };
+  const label = normalizedTarget === 'NONE'
+    ? '💀 전원 오답 (역배)'
+    : `${state.teams[normalizedTarget].name} 대표 정답 예측`;
   if (isStandalonePlayer) {
     state.topicBets[playerId] = payload;
     sendPlayerAction('TOPIC_BET', payload);
     playSfx('vote');
-    showToast(`🎰 ${state.teams[targetTeam].name} 대표 [${pick === 'correct' ? '정배·맞힌다' : '역배·틀린다'}] 예측 완료!`, 'success');
+    showToast(`🎯 [${label}] 픽 완료!`, 'success');
     renderSmart();
   } else {
     state.topicBets[playerId] = payload;
@@ -254,6 +416,13 @@ function revealTopicSelectors() {
   renderSmart();
 }
 
+function getTopicBasePoints(q, cfg) {
+  const d = getTopicDiff(q);
+  if (d === '쉬움') return Number(cfg.scoring.topicEasyBase ?? cfg.scoring.topicWarmBase) || 100;
+  if (d === '어려움') return Number(cfg.scoring.topicHardBase) || 200;
+  return Number(cfg.scoring.topicMidBase ?? cfg.scoring.topicMainBase) || 150;
+}
+
 function revealTopicAnswerAndScore() {
   if (state.topicPhase !== 'question' && state.topicPhase !== 'selector_reveal') return;
   const q = getCurrentTopicQuestion();
@@ -265,7 +434,7 @@ function revealTopicAnswerAndScore() {
   if (state.topicScored) { saveState(true); renderSmart(); return; }
 
   const cfg = state.gameConfig;
-  const basePts = q.tier === 'warm' ? (Number(cfg.scoring.topicWarmBase) || 100) : (Number(cfg.scoring.topicMainBase) || 180);
+  const basePts = getTopicBasePoints(q, cfg);
   const roundMult = Number(cfg.rules.roundMultiplier) || 1;
   const dblMult = Number(cfg.skillParams.doubleMultiplier) || 2;
   const shieldPct = (Number(cfg.skillParams.shieldRefundPct) || 50) / 100;
@@ -281,9 +450,12 @@ function revealTopicAnswerAndScore() {
   const playerChanges = [];
 
   // 1. Score competing representatives
+  const competingTeams = [];
   ['A', 'B', 'C'].forEach(tk => {
     const e = state.topicEntries[tk];
-    if (!e || e.role !== 'compete' || e.optIdx == null) return;
+    if (!e || e.role !== 'compete') return;
+    competingTeams.push(tk);
+    if (e.optIdx == null) return;
     e.locked = true;
     const isCorrect = e.optIdx === q.ansIdx;
     teamRes[tk].repCorrect = isCorrect;
@@ -321,16 +493,24 @@ function revealTopicAnswerAndScore() {
     }
   });
 
-  // 3. Spectator Prediction Betting (Non-expert players betting on OTHER teams' reps!)
+  // 3. Cross-Team Prediction Betting (All non-reps picking ANY rep or 'NONE' 전원 오답!)
+  const allRepsMissed = competingTeams.length > 0 && competingTeams.every(tk => !teamRes[tk].repCorrect);
   const betHits = [];
   Object.entries(state.topicBets || {}).forEach(([pid, bet]) => {
     if (!bet || !bet.targetTeam || !teamRes[bet.team]) return;
-    const tgtEntry = state.topicEntries[bet.targetTeam];
-    if (!tgtEntry || tgtEntry.role !== 'compete' || tgtEntry.optIdx == null) return;
-    const tgtCorrect = teamRes[bet.targetTeam].repCorrect;
-    const won = (bet.pick === 'correct' && tgtCorrect) || (bet.pick === 'wrong' && !tgtCorrect);
+    let won = false;
+    let pts = 0;
+    if (bet.targetTeam === 'NONE' || bet.pick === 'none') {
+      won = allRepsMissed;
+      pts = betUpsetPts;
+    } else {
+      const tgtEntry = state.topicEntries[bet.targetTeam];
+      if (!tgtEntry || tgtEntry.role !== 'compete') return;
+      const tgtCorrect = teamRes[bet.targetTeam].repCorrect;
+      won = bet.pick === 'wrong' ? !tgtCorrect : tgtCorrect;
+      pts = bet.pick === 'wrong' ? betUpsetPts : betCorrectPts;
+    }
     if (won) {
-      const pts = bet.pick === 'wrong' ? betUpsetPts : betCorrectPts;
       teamRes[bet.team].betPts += pts;
       teamRes[bet.team].total += pts;
       const pl = getPlayerById(pid);
@@ -342,7 +522,7 @@ function revealTopicAnswerAndScore() {
     }
   });
   ['A', 'B', 'C'].forEach(tk => {
-    if (teamRes[tk].betPts > 0) teamRes[tk].notes.push(`🎰 예측토토 +${teamRes[tk].betPts}`);
+    if (teamRes[tk].betPts > 0) teamRes[tk].notes.push(`🎯 정답예측 +${teamRes[tk].betPts}`);
   });
 
   const changes = [];
@@ -353,11 +533,11 @@ function revealTopicAnswerAndScore() {
   });
 
   state.scoreHistory.push({
-    ts: Date.now(), type: 'topic', qId: q.id, reason: `주제[${q.topic}] ${q.id} 채점`,
+    ts: Date.now(), type: 'topic', qId: q.id, reason: `주제[${q.topic}] ${q.id}(${getTopicDiff(q)}) 채점`,
     changes, playerChanges
   });
 
-  state.topicLastSummary = { qId: q.id, ansIdx: q.ansIdx, basePts, teams: teamRes, betHits };
+  state.topicLastSummary = { qId: q.id, ansIdx: q.ansIdx, basePts, diff: getTopicDiff(q), teams: teamRes, betHits };
   state.topicScored = true;
 
   playSfx('fanfare');
@@ -367,16 +547,25 @@ function revealTopicAnswerAndScore() {
 }
 
 function nextTopicQuestion() {
-  if (state.topicCursor + 1 < state.topicQueue.length) {
-    state.topicCursor++;
+  state.topicPlayedCount = (state.topicPlayedCount || 0) + 1;
+  state.topicCursor = state.topicPlayedCount;
+  const used = new Set(state.topicUsedInSession || []);
+  const hasMorePool = (state.topicPool || []).some(id => !used.has(id));
+
+  if (state.topicPlayedCount < (state.topicMaxRounds || 4) && hasMorePool) {
     state.topicPhase = 'setup';
     state.topicScored = false;
     state.topicLastSummary = null;
+    state.topicVotePair = [];
+    state.topicRepVotes = {};
+    state.topicCurrentQId = null;
+    state.topicActiveSearchTeams = [];
     playSfx('click');
   } else {
     if (state.topicActiveId != null && !state.topicCompletedIds.includes(String(state.topicActiveId))) {
       state.topicCompletedIds.push(String(state.topicActiveId));
     }
+    advanceTopicPickTurn();
     state.topicPhase = 'summary';
     playSfx('fanfare');
   }
