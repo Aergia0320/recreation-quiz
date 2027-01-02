@@ -1,290 +1,374 @@
 [
-  {
-    "id": "T15-W1",
-    "topicId": 15,
-    "topic": "엘든 링",
-    "tier": "warm",
-    "sub": "상태 이상 메커니즘",
-    "selected": true,
-    "q": "엘든 링의 상태 이상 중 발동 시 최대 체력 비례 피해와 함께 일정 시간 동안 '받는 피해량 20% 증가' 디버프를 부여하는 것은?",
-    "opts": [
-      "출혈",
-      "수면",
-      "맹독",
-      "동상"
-    ],
-    "ansIdx": 3,
-    "hint": "",
-    "exp": "동상은 발동 시 최대 체력 비례 피해를 주고 30초간 받는 피해를 20% 증가시킨다. 화염 피해를 주면 해제되어 다시 축적할 수 있으며, 출혈은 즉발 비례 피해만, 맹독은 지속 피해, 수면은 행동 불능 효과를 낸다.",
-    "sources": [
-      "https://eldenring.wiki.fextralife.com/Frostbite",
-      "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%83%81%ED%83%9C%20%EC%9D%B4%EC%83%81"
-    ],
-    "note": "Fextralife Frostbite 및 나무위키 상태 이상 문서 교차 확인.",
-    "diff": "쉬움"
-  },
-  {
-    "id": "T15-W3",
-    "topicId": 15,
-    "topic": "엘든 링",
-    "tier": "warm",
-    "sub": "데미갓·보스 관계",
-    "selected": true,
-    "q": "라니의 퀘스트를 진행하기 위해 반드시 쓰러뜨려 밤하늘의 별을 다시 흐르게 만들어야 하는 데미갓은?",
-    "opts": [
-      "접목의 고드릭",
-      "별 부수는 라단",
-      "모독의 군주 라이커드",
-      "흉조의 왕 모르고트"
-    ],
-    "ansIdx": 1,
-    "hint": "",
-    "exp": "라단을 처치해야 봉인됐던 별이 떨어져 노크론으로 가는 구덩이가 열린다. 고드릭과 모르고트는 림그레이브·로데일, 라이커드는 화산관 소속 보스다.",
-    "sources": [
-      "https://eldenring.wiki.fextralife.com/Starscourge+Radahn",
-      "https://namu.wiki/w/%EB%B3%84%20%EB%B6%80%EC%88%98%EB%8A%94%20%EB%9D%BC%EB%8B%A8"
-    ],
-    "note": "Fextralife 및 나무위키 라단 공략 조건 확인.",
-    "diff": "쉬움"
-  },
-  {
-    "id": "T15-W2",
-    "topicId": 15,
-    "topic": "엘든 링",
-    "tier": "main",
-    "sub": "DLC 가호 성장",
-    "selected": true,
-    "q": "확장팩 〈황금 나무의 그림자〉에서 그림자 땅 내부에서만 공격력과 경감률을 크게 높여 주는 강화 단계 '그림자 나무의 가호'의 최대 레벨은?",
-    "opts": [
-      "10레벨",
-      "15레벨",
-      "20레벨",
-      "25레벨"
-    ],
-    "ansIdx": 2,
-    "hint": "",
-    "exp": "그림자 나무의 파편 50개를 모아 올릴 수 있는 그림자 나무의 가호는 최대 20레벨이다. 1.12.2 패치 이후 초반 구간의 상승 폭이 상향 조정되어 공략 체감 난도가 완화됐다.",
-    "sources": [
-      "https://eldenring.wiki.fextralife.com/Scadutree_Fragment",
-      "https://www.ign.com/articles/psa-shadow-of-the-erdtrees-scadutree-blessings-are-the-answer-to-elden-ring-dlcs-difficulty"
-    ],
-    "note": "Fextralife Scadutree Fragment 및 IGN 패치 1.12.2 분석 확인.",
-    "diff": "보통"
-  },
-  {
-    "id": "T15-M2",
-    "topicId": 15,
-    "topic": "엘든 링",
-    "tier": "main",
-    "sub": "스탯·보정 계산",
-    "selected": true,
-    "q": "무기를 양손으로 잡았을 때 근력 능력치에 적용되는 가상 보정과, 이에 따른 요구 근력 변화로 옳은 것은?",
-    "opts": [
-      "근력 1.5배 적용, 표기보다 낮은 근력으로 착용 가능",
-      "근력 2배 적용, 민첩 보정도 동일하게 상승",
-      "근력 1.25배 적용, FP 소모량 25% 감소",
-      "요구 근력은 그대로이며 물리 공격력만 고정 +20"
-    ],
-    "ansIdx": 0,
-    "hint": "",
-    "exp": "양손 잡기는 근력 수치를 1.5배로 계산해 요구 근력 30짜리 무기를 20에서 들 수 있게 해 준다. 2배 적용이나 민첩 상승, FP 감소 효과는 없다.",
-    "sources": [
-      "https://eldenring.wiki.fextralife.com/Strength",
-      "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EB%8A%A5%EB%A0%A5%EC%B9%98"
-    ],
-    "note": "Fextralife Strength 문서의 양손 잡기 1.5배 공식 확인.",
-    "diff": "보통"
-  },
-  {
-    "id": "T15-M4",
-    "topicId": 15,
-    "topic": "엘든 링",
-    "tier": "main",
-    "sub": "장비·회피 판정",
-    "selected": true,
-    "q": "구르기 회피 성능이 달라지는 '장비 중량' 비율 구간 중 가장 무거운 '중량 초과' 직전의 구르기 단계(무거운 구르기) 시작 기준은?",
-    "opts": [
-      "최대 중량의 50% 초과",
-      "최대 중량의 70% 초과",
-      "최대 중량의 85% 초과",
-      "최대 중량의 60% 초과"
-    ],
-    "ansIdx": 1,
-    "hint": "",
-    "exp": "엘든 링 장비 중량은 29.9% 이하 가벼움, 30~69.9% 보통, 70~99.9% 무거움(뚱구르기), 100% 초과 시 구르기 불가로 구분된다.",
-    "sources": [
-      "https://eldenring.wiki.fextralife.com/Equip+Load",
-      "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EB%8A%A5%EB%A0%A5%EC%B9%98"
-    ],
-    "note": "Fextralife Equip Load 구간표(30%/70%/100%) 확인.",
-    "diff": "보통"
-  },
-  {
-    "id": "T15-M7",
-    "topicId": 15,
-    "topic": "엘든 링",
-    "tier": "main",
-    "sub": "엔딩·분기 조건",
-    "selected": true,
-    "q": "황금 나무 내부 진입 후 선택 가능한 엔딩 중, 한 번 조건을 밟으면 '미켈라의 침'으로만 유일하게 철회할 수 있는 엔딩은?",
-    "opts": [
-      "엘데의 왕 (규율)",
-      "별의 세기 (라니)",
-      "어둠의 시대 (피아)",
-      "미친 불의 왕"
-    ],
-    "ansIdx": 3,
-    "hint": "",
-    "exp": "로데일 지하에서 세 손가락을 만나 '미친 불'을 계승하면 다른 모든 엔딩 분기가 강제 잠금되며, 용왕 플라키두삭스 전투방에서 '미켈라의 침'을 사용해야만 철회하고 다른 엔딩을 볼 수 있다.",
-    "sources": [
-      "https://eldenring.wiki.fextralife.com/Endings",
-      "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%97%94%EB%94%A9"
-    ],
-    "note": "Fextralife Endings 및 미친 불 해제 조건 확인.",
-    "diff": "보통"
-  },
-  {
-    "id": "T15-M3",
-    "topicId": 15,
-    "topic": "엘든 링",
-    "tier": "main",
-    "sub": "로어·외신 체계",
-    "selected": true,
-    "q": "황금률과 틈새의 땅 세력 구도에서 '외부 신(Outer God)'과 그 권능의 대변자 연결이 옳지 않은 것은?",
-    "opts": [
-      "부패의 외신 — 말레니아",
-      "세 손가락·미친 불 — 샤브리리",
-      "위대한 의지 — 마법 교수 셀렌",
-      "진실의 어머니 — 피의 군주 모그"
-    ],
-    "ansIdx": 2,
-    "hint": "",
-    "exp": "마법 교수 셀렌은 휘석 마술과 원류 탐구자이며 위대한 의지의 대변자가 아니다. 위대한 의지의 사자는 두 손가락이며, 말레니아·모그·샤브리리는 각각 해당 외신과 연결된다.",
-    "sources": [
-      "https://eldenring.wiki.fextralife.com/Lore",
-      "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%84%A4%EC%A0%95"
-    ],
-    "note": "Fextralife Lore 및 나무위키 설정 문서 대조.",
-    "diff": "어려움"
-  },
-  {
-    "id": "T15-M1",
-    "topicId": 15,
-    "topic": "엘든 링",
-    "tier": "main",
-    "sub": "파생작·업데이트",
-    "selected": true,
-    "q": "2025년 5월 정식 출시된 엘든 링 세계관의 3인 협동 로그라이크 스핀오프 타이틀과, 같은 해 12월 출시된 DLC 명칭의 조합은?",
-    "opts": [
-      "나이트레인 / 더 포세이큰 할로우즈",
-      "타니시드 에디션 / 림그레이브 연대기",
-      "섀도우 본 / 에르드트리 잔재",
-      "다크문 / 콜리세움 확장팩"
-    ],
-    "ansIdx": 0,
-    "hint": "",
-    "exp": "〈엘든 링 나이트레인〉은 2025년 5월 30일 출시된 협동 액션 타이틀이며, DLC 〈The Forsaken Hollows〉가 2025년 12월 4일 출시됐다. 나머지는 존재하지 않거나 다른 명칭이다.",
-    "sources": [
-      "https://en.bandainamcoent.eu/elden-ring/elden-ring-nightreign",
-      "https://www.bandainamcoent.com/news/elden-ring-nightreign-how-to-unlock-the-dlc-content"
-    ],
-    "note": "반다이남코 공식 사이트 Nightreign 출시일 및 2025년 12월 DLC 공지 확인.",
-    "diff": "어려움"
-  },
-  {
-    "id": "T15-W4",
-    "topicId": 15,
-    "topic": "엘든 링",
-    "tier": "warm",
-    "sub": "기본 전투 시스템",
-    "selected": false,
-    "q": "가드 직후 강한 공격 버튼을 눌러 반격하는 '가드 카운터'가 가장 크게 기여하는 전투 지표는?",
-    "opts": [
-      "적의 강인도 누적 파괴",
-      "FP 즉시 회복",
-      "출혈 게이지 초기화",
-      "무기 내구도 복구"
-    ],
-    "ansIdx": 0,
-    "hint": "",
-    "exp": "가드 카운터는 적의 강인도(자세)를 크게 깎아 그로기를 유도하는 핵심 기술이다. 엘든 링에는 무기 내구도 시스템 자체가 없고 FP 회복은 탈리스만 등 별도 효과다.",
-    "sources": [
-      "https://eldenring.wiki.fextralife.com/Guard+Counter",
-      "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%A0%84%ED%88%AC"
-    ],
-    "note": "Fextralife Guard Counter 및 나무위키 전투 문서 확인.",
-    "diff": "쉬움"
-  },
-  {
-    "id": "T15-M5",
-    "topicId": 15,
-    "topic": "엘든 링",
-    "tier": "main",
-    "sub": "변질·전회 시스템",
-    "selected": false,
-    "q": "숫돌 칼날 중 무기를 '피' 또는 '신비' 변질로 바꿀 때 필요한 아이템은?",
-    "opts": [
-      "철 숫돌 칼날",
-      "휘석 숫돌 칼날",
-      "타오르는 숫돌 칼날",
-      "검은 숫돌 칼날"
-    ],
-    "ansIdx": 3,
-    "hint": "",
-    "exp": "검은 숫돌 칼날은 독·피·신비 변질을 해금한다. 철은 중후·예리·상질, 휘석은 마력·냉기, 타오르는 숫돌은 화염·화염술 변질용이다.",
-    "sources": [
-      "https://eldenring.wiki.fextralife.com/Black+Whetblade",
-      "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%A0%84%ED%9A%8C"
-    ],
-    "note": "Fextralife Black Whetblade 해금 변질 확인.",
-    "diff": "보통"
-  },
-  {
-    "id": "T15-M8",
-    "topicId": 15,
-    "topic": "엘든 링",
-    "tier": "main",
-    "sub": "보스 기믹·상성",
-    "selected": false,
-    "q": "화산관 보스 '모독의 군주 라이커드' 공략 시 전용 무기로 전투방 입구에 배치되어 특수 원거리 참격을 날리게 해 주는 무기는?",
-    "opts": [
-      "뱀 사냥꾼",
-      "월은",
-      "시산혈하",
-      "밤과 불꽃의 검"
-    ],
-    "ansIdx": 0,
-    "hint": "",
-    "exp": "뱀 사냥꾼은 라이커드 전투 구역에서만 거대한 빛의 참격을 발사하는 전용 기믹 무기다. 월은·시산혈하·밤과 불꽃의 검은 일반 전설/유명 무기다.",
-    "sources": [
-      "https://eldenring.wiki.fextralife.com/Serpent-Hunter",
-      "https://namu.wiki/w/%EB%B1%80%20%EC%82%AC%EB%83%A5%EA%BE%BC"
-    ],
-    "note": "Fextralife Serpent-Hunter 확인.",
-    "diff": "보통"
-  },
-  {
-    "id": "T15-M6",
-    "topicId": 15,
-    "topic": "엘든 링",
-    "tier": "main",
-    "sub": "DLC 영체·성장",
-    "selected": false,
-    "q": "〈황금 나무의 그림자〉에서 그림자 나무의 가호와 별개로, 소환한 뼛가루 영체와 영마 토렌트의 능력을 강화하는 요소는?",
-    "opts": [
-      "고룡의 단석",
-      "영혼 재의 가호",
-      "물방울 유생",
-      "황금 종자"
-    ],
-    "ansIdx": 1,
-    "hint": "",
-    "exp": "영혼 재의 가호는 그림자 땅에서 소환 영체와 토렌트의 공격력·경감률을 올린다. 물방울 유생은 스탯 초기화, 황금 종자는 성배병 횟수 증가다.",
-    "sources": [
-      "https://eldenring.wiki.fextralife.com/Revered+Spirit+Ash",
-      "https://namu.wiki/w/%EC%98%81%ED%98%BC%20%EC%9E%AC"
-    ],
-    "note": "Fextralife Revered Spirit Ash 확인.",
-    "diff": "어려움"
-  }
+ {
+  "id": "T15-W1",
+  "topicId": 15,
+  "topic": "엘든 링",
+  "tier": "warm",
+  "sub": "상태 이상 메커니즘",
+  "selected": true,
+  "q": "엘든 링의 상태 이상 중 발동 시 최대 체력 비례 피해와 함께 일정 시간 동안 '받는 피해량 20% 증가' 디버프를 부여하는 것은?",
+  "opts": [
+   "출혈",
+   "수면",
+   "맹독",
+   "동상"
+  ],
+  "ansIdx": 3,
+  "hint": "",
+  "exp": "동상은 발동 시 최대 체력 비례 피해를 주고 30초간 받는 피해를 20% 증가시킨다. 화염 피해를 주면 해제되어 다시 축적할 수 있으며, 출혈은 즉발 비례 피해만, 맹독은 지속 피해, 수면은 행동 불능 효과를 낸다.",
+  "sources": [
+   "https://eldenring.wiki.fextralife.com/Frostbite",
+   "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%83%81%ED%83%9C%20%EC%9D%B4%EC%83%81"
+  ],
+  "note": "Fextralife Frostbite 및 나무위키 상태 이상 문서 교차 확인.",
+  "diff": "쉬움",
+  "tags": [
+   "상태",
+   "이상",
+   "수치·계산",
+   "판정·상성",
+   "소울라이크"
+  ]
+ },
+ {
+  "id": "T15-W3",
+  "topicId": 15,
+  "topic": "엘든 링",
+  "tier": "warm",
+  "sub": "데미갓·보스 관계",
+  "selected": true,
+  "q": "라니의 퀘스트를 진행하기 위해 반드시 쓰러뜨려 밤하늘의 별을 다시 흐르게 만들어야 하는 데미갓은?",
+  "opts": [
+   "접목의 고드릭",
+   "별 부수는 라단",
+   "모독의 군주 라이커드",
+   "흉조의 왕 모르고트"
+  ],
+  "ansIdx": 1,
+  "hint": "",
+  "exp": "라단을 처치해야 봉인됐던 별이 떨어져 노크론으로 가는 구덩이가 열린다. 고드릭과 모르고트는 림그레이브·로데일, 라이커드는 화산관 소속 보스다.",
+  "sources": [
+   "https://eldenring.wiki.fextralife.com/Starscourge+Radahn",
+   "https://namu.wiki/w/%EB%B3%84%20%EB%B6%80%EC%88%98%EB%8A%94%20%EB%9D%BC%EB%8B%A8"
+  ],
+  "note": "Fextralife 및 나무위키 라단 공략 조건 확인.",
+  "diff": "쉬움",
+  "tags": [
+   "데미갓",
+   "보스",
+   "유닛·로스터",
+   "소울라이크",
+   "프롬소프트"
+  ]
+ },
+ {
+  "id": "T15-W2",
+  "topicId": 15,
+  "topic": "엘든 링",
+  "tier": "main",
+  "sub": "DLC 가호 성장",
+  "selected": true,
+  "q": "확장팩 〈황금 나무의 그림자〉에서 그림자 땅 내부에서만 공격력과 경감률을 크게 높여 주는 강화 단계 '그림자 나무의 가호'의 최대 레벨은?",
+  "opts": [
+   "10레벨",
+   "15레벨",
+   "20레벨",
+   "25레벨"
+  ],
+  "ansIdx": 2,
+  "hint": "",
+  "exp": "그림자 나무의 파편 50개를 모아 올릴 수 있는 그림자 나무의 가호는 최대 20레벨이다. 1.12.2 패치 이후 초반 구간의 상승 폭이 상향 조정되어 공략 체감 난도가 완화됐다.",
+  "sources": [
+   "https://eldenring.wiki.fextralife.com/Scadutree_Fragment",
+   "https://www.ign.com/articles/psa-shadow-of-the-erdtrees-scadutree-blessings-are-the-answer-to-elden-ring-dlcs-difficulty"
+  ],
+  "note": "Fextralife Scadutree Fragment 및 IGN 패치 1.12.2 분석 확인.",
+  "diff": "보통",
+  "tags": [
+   "DLC",
+   "가호",
+   "수치·계산",
+   "소울라이크",
+   "프롬소프트"
+  ]
+ },
+ {
+  "id": "T15-M2",
+  "topicId": 15,
+  "topic": "엘든 링",
+  "tier": "main",
+  "sub": "스탯·보정 계산",
+  "selected": true,
+  "q": "무기를 양손으로 잡았을 때 근력 능력치에 적용되는 가상 보정과, 이에 따른 요구 근력 변화로 옳은 것은?",
+  "opts": [
+   "근력 1.5배 적용, 표기보다 낮은 근력으로 착용 가능",
+   "근력 2배 적용, 민첩 보정도 동일하게 상승",
+   "근력 1.25배 적용, FP 소모량 25% 감소",
+   "요구 근력은 그대로이며 물리 공격력만 고정 +20"
+  ],
+  "ansIdx": 0,
+  "hint": "",
+  "exp": "양손 잡기는 근력 수치를 1.5배로 계산해 요구 근력 30짜리 무기를 20에서 들 수 있게 해 준다. 2배 적용이나 민첩 상승, FP 감소 효과는 없다.",
+  "sources": [
+   "https://eldenring.wiki.fextralife.com/Strength",
+   "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EB%8A%A5%EB%A0%A5%EC%B9%98"
+  ],
+  "note": "Fextralife Strength 문서의 양손 잡기 1.5배 공식 확인.",
+  "diff": "보통",
+  "tags": [
+   "스탯",
+   "보정",
+   "수치·계산",
+   "소울라이크",
+   "프롬소프트"
+  ]
+ },
+ {
+  "id": "T15-M4",
+  "topicId": 15,
+  "topic": "엘든 링",
+  "tier": "main",
+  "sub": "장비·회피 판정",
+  "selected": true,
+  "q": "구르기 회피 성능이 달라지는 '장비 중량' 비율 구간 중 가장 무거운 '중량 초과' 직전의 구르기 단계(무거운 구르기) 시작 기준은?",
+  "opts": [
+   "최대 중량의 50% 초과",
+   "최대 중량의 70% 초과",
+   "최대 중량의 85% 초과",
+   "최대 중량의 60% 초과"
+  ],
+  "ansIdx": 1,
+  "hint": "",
+  "exp": "엘든 링 장비 중량은 29.9% 이하 가벼움, 30~69.9% 보통, 70~99.9% 무거움(뚱구르기), 100% 초과 시 구르기 불가로 구분된다.",
+  "sources": [
+   "https://eldenring.wiki.fextralife.com/Equip+Load",
+   "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EB%8A%A5%EB%A0%A5%EC%B9%98"
+  ],
+  "note": "Fextralife Equip Load 구간표(30%/70%/100%) 확인.",
+  "diff": "보통",
+  "tags": [
+   "장비",
+   "회피",
+   "수치·계산",
+   "아이템·빌드",
+   "판정·상성"
+  ]
+ },
+ {
+  "id": "T15-M7",
+  "topicId": 15,
+  "topic": "엘든 링",
+  "tier": "main",
+  "sub": "엔딩·분기 조건",
+  "selected": true,
+  "q": "황금 나무 내부 진입 후 선택 가능한 엔딩 중, 한 번 조건을 밟으면 '미켈라의 침'으로만 유일하게 철회할 수 있는 엔딩은?",
+  "opts": [
+   "엘데의 왕 (규율)",
+   "별의 세기 (라니)",
+   "어둠의 시대 (피아)",
+   "미친 불의 왕"
+  ],
+  "ansIdx": 3,
+  "hint": "",
+  "exp": "로데일 지하에서 세 손가락을 만나 '미친 불'을 계승하면 다른 모든 엔딩 분기가 강제 잠금되며, 용왕 플라키두삭스 전투방에서 '미켈라의 침'을 사용해야만 철회하고 다른 엔딩을 볼 수 있다.",
+  "sources": [
+   "https://eldenring.wiki.fextralife.com/Endings",
+   "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%97%94%EB%94%A9"
+  ],
+  "note": "Fextralife Endings 및 미친 불 해제 조건 확인.",
+  "diff": "보통",
+  "tags": [
+   "엔딩",
+   "분기",
+   "로어·배경",
+   "소울라이크",
+   "프롬소프트"
+  ]
+ },
+ {
+  "id": "T15-M3",
+  "topicId": 15,
+  "topic": "엘든 링",
+  "tier": "main",
+  "sub": "로어·외신 체계",
+  "selected": true,
+  "q": "황금률과 틈새의 땅 세력 구도에서 '외부 신(Outer God)'과 그 권능의 대변자 연결이 옳지 않은 것은?",
+  "opts": [
+   "부패의 외신 — 말레니아",
+   "세 손가락·미친 불 — 샤브리리",
+   "위대한 의지 — 마법 교수 셀렌",
+   "진실의 어머니 — 피의 군주 모그"
+  ],
+  "ansIdx": 2,
+  "hint": "",
+  "exp": "마법 교수 셀렌은 휘석 마술과 원류 탐구자이며 위대한 의지의 대변자가 아니다. 위대한 의지의 사자는 두 손가락이며, 말레니아·모그·샤브리리는 각각 해당 외신과 연결된다.",
+  "sources": [
+   "https://eldenring.wiki.fextralife.com/Lore",
+   "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%84%A4%EC%A0%95"
+  ],
+  "note": "Fextralife Lore 및 나무위키 설정 문서 대조.",
+  "diff": "어려움",
+  "tags": [
+   "로어",
+   "외신",
+   "로어·배경",
+   "소울라이크",
+   "프롬소프트"
+  ]
+ },
+ {
+  "id": "T15-M1",
+  "topicId": 15,
+  "topic": "엘든 링",
+  "tier": "main",
+  "sub": "파생작·업데이트",
+  "selected": true,
+  "q": "2025년 5월 정식 출시된 엘든 링 세계관의 3인 협동 로그라이크 스핀오프 타이틀과, 같은 해 12월 출시된 DLC 명칭의 조합은?",
+  "opts": [
+   "나이트레인 / 더 포세이큰 할로우즈",
+   "타니시드 에디션 / 림그레이브 연대기",
+   "섀도우 본 / 에르드트리 잔재",
+   "다크문 / 콜리세움 확장팩"
+  ],
+  "ansIdx": 0,
+  "hint": "",
+  "exp": "〈엘든 링 나이트레인〉은 2025년 5월 30일 출시된 협동 액션 타이틀이며, DLC 〈The Forsaken Hollows〉가 2025년 12월 4일 출시됐다. 나머지는 존재하지 않거나 다른 명칭이다.",
+  "sources": [
+   "https://en.bandainamcoent.eu/elden-ring/elden-ring-nightreign",
+   "https://www.bandainamcoent.com/news/elden-ring-nightreign-how-to-unlock-the-dlc-content"
+  ],
+  "note": "반다이남코 공식 사이트 Nightreign 출시일 및 2025년 12월 DLC 공지 확인.",
+  "diff": "어려움",
+  "tags": [
+   "파생작",
+   "업데이트",
+   "최신변화",
+   "역사·클래식",
+   "아이템·빌드"
+  ]
+ },
+ {
+  "id": "T15-W4",
+  "topicId": 15,
+  "topic": "엘든 링",
+  "tier": "warm",
+  "sub": "기본 전투 시스템",
+  "selected": false,
+  "q": "가드 직후 강한 공격 버튼을 눌러 반격하는 '가드 카운터'가 가장 크게 기여하는 전투 지표는?",
+  "opts": [
+   "적의 강인도 누적 파괴",
+   "FP 즉시 회복",
+   "출혈 게이지 초기화",
+   "무기 내구도 복구"
+  ],
+  "ansIdx": 0,
+  "hint": "",
+  "exp": "가드 카운터는 적의 강인도(자세)를 크게 깎아 그로기를 유도하는 핵심 기술이다. 엘든 링에는 무기 내구도 시스템 자체가 없고 FP 회복은 탈리스만 등 별도 효과다.",
+  "sources": [
+   "https://eldenring.wiki.fextralife.com/Guard+Counter",
+   "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%A0%84%ED%88%AC"
+  ],
+  "note": "Fextralife Guard Counter 및 나무위키 전투 문서 확인.",
+  "diff": "쉬움",
+  "tags": [
+   "전투",
+   "판정·상성",
+   "소울라이크",
+   "프롬소프트",
+   "기초체크"
+  ]
+ },
+ {
+  "id": "T15-M5",
+  "topicId": 15,
+  "topic": "엘든 링",
+  "tier": "main",
+  "sub": "변질·전회 시스템",
+  "selected": false,
+  "q": "숫돌 칼날 중 무기를 '피' 또는 '신비' 변질로 바꿀 때 필요한 아이템은?",
+  "opts": [
+   "철 숫돌 칼날",
+   "휘석 숫돌 칼날",
+   "타오르는 숫돌 칼날",
+   "검은 숫돌 칼날"
+  ],
+  "ansIdx": 3,
+  "hint": "",
+  "exp": "검은 숫돌 칼날은 독·피·신비 변질을 해금한다. 철은 중후·예리·상질, 휘석은 마력·냉기, 타오르는 숫돌은 화염·화염술 변질용이다.",
+  "sources": [
+   "https://eldenring.wiki.fextralife.com/Black+Whetblade",
+   "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%A0%84%ED%9A%8C"
+  ],
+  "note": "Fextralife Black Whetblade 해금 변질 확인.",
+  "diff": "보통",
+  "tags": [
+   "변질",
+   "전회",
+   "아이템·빌드",
+   "시스템·능력",
+   "소울라이크"
+  ]
+ },
+ {
+  "id": "T15-M8",
+  "topicId": 15,
+  "topic": "엘든 링",
+  "tier": "main",
+  "sub": "보스 기믹·상성",
+  "selected": false,
+  "q": "화산관 보스 '모독의 군주 라이커드' 공략 시 전용 무기로 전투방 입구에 배치되어 특수 원거리 참격을 날리게 해 주는 무기는?",
+  "opts": [
+   "뱀 사냥꾼",
+   "월은",
+   "시산혈하",
+   "밤과 불꽃의 검"
+  ],
+  "ansIdx": 0,
+  "hint": "",
+  "exp": "뱀 사냥꾼은 라이커드 전투 구역에서만 거대한 빛의 참격을 발사하는 전용 기믹 무기다. 월은·시산혈하·밤과 불꽃의 검은 일반 전설/유명 무기다.",
+  "sources": [
+   "https://eldenring.wiki.fextralife.com/Serpent-Hunter",
+   "https://namu.wiki/w/%EB%B1%80%20%EC%82%AC%EB%83%A5%EA%BE%BC"
+  ],
+  "note": "Fextralife Serpent-Hunter 확인.",
+  "diff": "보통",
+  "tags": [
+   "보스",
+   "기믹",
+   "상성",
+   "판정·상성",
+   "유닛·로스터"
+  ]
+ },
+ {
+  "id": "T15-M6",
+  "topicId": 15,
+  "topic": "엘든 링",
+  "tier": "main",
+  "sub": "DLC 영체·성장",
+  "selected": false,
+  "q": "〈황금 나무의 그림자〉에서 그림자 나무의 가호와 별개로, 소환한 뼛가루 영체와 영마 토렌트의 능력을 강화하는 요소는?",
+  "opts": [
+   "고룡의 단석",
+   "영혼 재의 가호",
+   "물방울 유생",
+   "황금 종자"
+  ],
+  "ansIdx": 1,
+  "hint": "",
+  "exp": "영혼 재의 가호는 그림자 땅에서 소환 영체와 토렌트의 공격력·경감률을 올린다. 물방울 유생은 스탯 초기화, 황금 종자는 성배병 횟수 증가다.",
+  "sources": [
+   "https://eldenring.wiki.fextralife.com/Revered+Spirit+Ash",
+   "https://namu.wiki/w/%EC%98%81%ED%98%BC%20%EC%9E%AC"
+  ],
+  "note": "Fextralife Revered Spirit Ash 확인.",
+  "diff": "어려움",
+  "tags": [
+   "DLC",
+   "영체",
+   "소울라이크",
+   "프롬소프트",
+   "고인물컷"
+  ]
+ }
 ]

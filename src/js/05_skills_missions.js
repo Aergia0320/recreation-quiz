@@ -544,3 +544,108 @@ function drawRouletteWheel(canvas, poolKeys, rotationDeg) {
   ctx.textAlign = 'center';
   ctx.fillText('🎯', cx, cy + 10);
 }
+
+// ---- Mission Selection Roulette (Pick Subset of 16+ Missions & Spin!) ----
+const MISSION_SLICE_COLORS = ['#FF5E7E', '#38BDF8', '#B784FF', '#FBBF24', '#34D399', '#D97757', '#F472B6', '#A78BFA', '#60A5FA', '#FCD34D', '#4ADE80', '#FB923C'];
+
+function getMissionPresets() {
+  return (state.gameConfig && Array.isArray(state.gameConfig.missionPresets) && state.gameConfig.missionPresets.length)
+    ? state.gameConfig.missionPresets
+    : DEFAULT_MISSION_PRESETS;
+}
+
+function getMissionPoolIds() {
+  const presets = getMissionPresets();
+  const valid = new Set(presets.map(p => p.id));
+  const raw = Array.isArray(state.gameConfig && state.gameConfig.missionPoolIds) ? state.gameConfig.missionPoolIds : [];
+  const filtered = raw.filter(id => valid.has(id));
+  return filtered;
+}
+
+function startMissionRouletteSpin() {
+  const presets = getMissionPresets();
+  const poolIds = getMissionPoolIds();
+  const pool = poolIds.length
+    ? poolIds.map(id => presets.find(p => p.id === id)).filter(Boolean)
+    : presets.slice(0, Math.min(6, presets.length));
+  if (pool.length < 2) {
+    showToast('룰렛을 돌리려면 미션을 최소 2개 이상 선택해 주세요!', 'error');
+    return;
+  }
+  const targetIdx = Math.floor(Math.random() * pool.length);
+  const winnerPreset = JSON.parse(JSON.stringify(pool[targetIdx]));
+  const sliceDeg = 360 / pool.length;
+  const sliceCenterDeg = targetIdx * sliceDeg + sliceDeg / 2;
+  const jitter = (Math.random() - 0.5) * (sliceDeg * 0.5);
+  const fullSpins = 360 * (5 + Math.floor(Math.random() * 2));
+  const finalDeg = fullSpins + (270 - sliceCenterDeg + jitter + 360) % 360;
+
+  state.activeMission = null;
+  state.activeRoulette = null;
+  state.activeMissionRoulette = {
+    active: true,
+    spinId: 'mspin_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+    pool: pool.map(p => ({ id: p.id, title: p.title, tag: p.tag || '돌발', digitalType: p.digitalType || null, stopwatch: !!p.stopwatch })),
+    targetIdx,
+    finalDeg,
+    winnerPreset,
+    startedAt: Date.now()
+  };
+  saveState(true);
+  renderSmart();
+}
+
+function drawMissionRouletteWheel(canvas, pool, rotationDeg) {
+  if (!canvas || !pool || !pool.length) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W / 2, cy = H / 2, r = W / 2 - 12;
+  ctx.clearRect(0, 0, W, H);
+  const n = pool.length;
+  const arc = (Math.PI * 2) / n;
+  const rotRad = (rotationDeg * Math.PI) / 180;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rotRad);
+  for (let i = 0; i < n; i++) {
+    const item = pool[i];
+    const color = MISSION_SLICE_COLORS[i % MISSION_SLICE_COLORS.length];
+    const a0 = i * arc, a1 = a0 + arc;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, r, a0, a1);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#171614';
+    ctx.stroke();
+
+    const maxLen = n <= 4 ? 12 : n <= 8 ? 9 : 7;
+    const raw = String(item.title || '미션').replace(/\s*\(.*?\)\s*/g, '').trim();
+    const label = raw.length > maxLen ? raw.slice(0, maxLen) + '…' : raw;
+    const icon = item.digitalType ? '📱 ' : item.stopwatch ? '⏱ ' : '';
+    ctx.save();
+    ctx.rotate(a0 + arc / 2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#14110F';
+    ctx.font = `800 ${n <= 6 ? 24 : n <= 10 ? 20 : 16}px "Noto Sans KR", sans-serif`;
+    ctx.fillText(icon + label, r - 22, 8);
+    ctx.restore();
+  }
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, 44, 0, Math.PI * 2);
+  ctx.fillStyle = '#1C1917';
+  ctx.fill();
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#FBBF24';
+  ctx.stroke();
+  ctx.fillStyle = '#F6F1E9';
+  ctx.font = 'bold 28px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('⚡', cx, cy + 10);
+}
+

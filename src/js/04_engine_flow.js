@@ -680,20 +680,33 @@ function revealAnswerAndScore() {
     }
 
     sub.locked = true;
+    ensurePlayerStatsFields(pl);
     teamResults[tk].submittedCount++;
     pl.totalSubmissions = (pl.totalSubmissions || 0) + 1;
-    const respMs = state.roundStartedAt ? Math.max(300, (sub.ts || Date.now()) - state.roundStartedAt) : 5000;
+    const respMs = state.roundStartedAt ? Math.max(300, Math.min(180000, (sub.ts || Date.now()) - state.roundStartedAt)) : 5000;
     pl.totalResponseMs = (pl.totalResponseMs || 0) + respMs;
+    pl.timedSubmissions = (pl.timedSubmissions || 0) + 1;
+    if (!pl.minResponseMs || respMs < pl.minResponseMs) pl.minResponseMs = respMs;
+    if (!pl.maxResponseMs || respMs > pl.maxResponseMs) pl.maxResponseMs = respMs;
 
     const isCorrect = sub.optIdx === q.ansIdx;
+    const domKey = q.domain || '기타';
+    if (!pl.domainStats[domKey]) pl.domainStats[domKey] = { right: 0, total: 0 };
+    pl.domainStats[domKey].total++;
+
     const tags = [];
     let pts = 0;
 
     if (isCorrect) {
       pl.correctCount = (pl.correctCount || 0) + 1;
+      pl.domainStats[domKey].right++;
+      pl.currentStreak = (pl.currentStreak || 0) + 1;
+      if (pl.currentStreak > (pl.maxStreak || 0)) pl.maxStreak = pl.currentStreak;
+      if (q.diff === '상') pl.hardCorrect = (pl.hardCorrect || 0) + 1;
       teamResults[tk].correctCount++;
       pts = basePerPerson;
       if (sub.beforeHint) {
+        pl.noHintCorrect = (pl.noHintCorrect || 0) + 1;
         pts += noHintBonus;
         tags.push(`노힌트+${noHintBonus}`);
       }
@@ -714,12 +727,16 @@ function revealAnswerAndScore() {
         pts = Math.round(pts * roundMult);
         tags.push(`🔥×${roundMult}`);
       }
-    } else if (hasShield) {
-      pts = Math.round(basePerPerson * shieldPct * roundMult);
-      tags.push(`🛡️쉴드+${pts}`);
+    } else {
+      pl.currentStreak = 0;
+      if (hasShield) {
+        pts = Math.round(basePerPerson * shieldPct * roundMult);
+        tags.push(`🛡️쉴드+${pts}`);
+      }
     }
 
     pl.score = (pl.score || 0) + pts;
+    pl.randomScore = (pl.randomScore || 0) + pts;
     teamResults[tk].baseSum += pts;
     teamResults[tk].total += pts;
     teamResults[tk].memberBreakdown.push({

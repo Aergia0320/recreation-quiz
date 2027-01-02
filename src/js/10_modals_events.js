@@ -141,65 +141,118 @@ function syncOverlaysOnly() {
     }
   }
 
-  // 2. Spinning Wheel Roulette Overlay (Synced Host, Board, Player)
+  // 2. Spinning Wheel Roulette Overlay (Skill Roulette OR Mission Selection Roulette — Synced Host, Board, Player)
   const rOv = document.getElementById('live-roulette-overlay');
   const ar = state.activeRoulette;
+  const amr = state.activeMissionRoulette;
   if (rOv) {
-    if (ar && ar.active) {
+    const showSkillR = !!(ar && ar.active);
+    const showMissionR = !showSkillR && !!(amr && amr.active);
+    if (showSkillR || showMissionR) {
       rOv.classList.remove('hidden'); rOv.classList.add('flex');
-      const tName = state.teams[ar.teamKey] ? state.teams[ar.teamKey].name : ar.teamKey;
-      document.getElementById('roulette-team-badge').textContent = ar.isUnderdog
-        ? `🎁 ${tName} 언더독 강력 보급 룰렛!`
-        : `🎡 ${tName} 미션 보상 원판 룰렛!`;
       const hostActs = document.getElementById('roulette-host-actions');
       const closeTop = document.getElementById('btn-close-roulette-overlay');
+      const mLaunchBtn = document.getElementById('btn-mroulette-launch');
+      const mRespinBtn = document.getElementById('btn-mroulette-respin');
+      const sUndoBtn = document.getElementById('btn-roulette-undo-respin');
+      const sCloseBtn = document.getElementById('btn-roulette-confirm-close');
       if (isHostConsole) {
         hostActs.classList.remove('hidden'); hostActs.classList.add('flex');
         if (closeTop) closeTop.classList.remove('hidden');
+        if (mLaunchBtn) mLaunchBtn.classList.toggle('hidden', !showMissionR);
+        if (mRespinBtn) mRespinBtn.classList.toggle('hidden', !showMissionR);
+        if (sUndoBtn) sUndoBtn.classList.toggle('hidden', !showSkillR);
+        if (sCloseBtn) sCloseBtn.textContent = showMissionR ? '닫기' : '확인 · 게임으로 돌아가기';
       } else {
         hostActs.classList.add('hidden');
         if (closeTop) closeTop.classList.add('hidden');
       }
       const canvas = document.getElementById('roulette-canvas');
       const resBox = document.getElementById('roulette-result-box');
-      const sk = SKILL_META[ar.rewardKey] || { icon: '🎁', name: ar.rewardKey, desc: '' };
 
-      if (lastPlayedRouletteSpinId !== ar.spinId) {
-        lastPlayedRouletteSpinId = ar.spinId;
-        if (rouletteAnimFrame) cancelAnimationFrame(rouletteAnimFrame);
-        const duration = 3800;
-        const t0 = performance.now();
-        let lastSliceTick = -1;
-        resBox.innerHTML = `<div class="text-sm font-bold animate-pulse" style="color: var(--amber);">원판이 돌아가는 중...</div>`;
-
-        const animate = (now) => {
-          const p = Math.min(1, (now - t0) / duration);
-          const eased = 1 - Math.pow(1 - p, 3.5);
-          const curDeg = ar.finalDeg * eased;
-          drawRouletteWheel(canvas, ar.poolKeys, curDeg);
-          const sliceIdxNow = Math.floor(((curDeg % 360) / (360 / ar.poolKeys.length)));
-          if (sliceIdxNow !== lastSliceTick && p < 0.98) {
-            lastSliceTick = sliceIdxNow;
-            playSfx('click');
-          }
-          if (p < 1) {
-            rouletteAnimFrame = requestAnimationFrame(animate);
-          } else {
-            playSfx('fanfare');
-            try { confetti({ particleCount: 75, spread: 80, origin: { y: 0.6 }, colors: ['#FF5E7E', '#38BDF8', '#B784FF', '#FBBF24'] }); } catch (e) {}
-            resBox.innerHTML = `
-              <div class="text-2xl font-serif-kr font-black" style="color: var(--amber);">${sk.icon} ${esc(sk.name)} 당첨!</div>
-              <div class="text-xs sm:text-sm" style="color: var(--text-secondary);">${esc(sk.desc)} (${esc(tName)} +1 지급 완료)</div>
-            `;
-          }
-        };
-        rouletteAnimFrame = requestAnimationFrame(animate);
+      if (showMissionR) {
+        document.getElementById('roulette-team-badge').textContent = `🎲 돌발 미션 룰렛! (후보 ${amr.pool.length}종)`;
+        const win = amr.winnerPreset || { title: '미션', desc: '' };
+        if (lastPlayedRouletteSpinId !== amr.spinId) {
+          lastPlayedRouletteSpinId = amr.spinId;
+          if (rouletteAnimFrame) cancelAnimationFrame(rouletteAnimFrame);
+          const duration = 3800;
+          const t0 = performance.now();
+          let lastSliceTick = -1;
+          resBox.innerHTML = `<div class="text-sm font-bold animate-pulse" style="color: var(--amber);">돌발 미션을 추첨하는 중...</div>`;
+          const animate = (now) => {
+            const p = Math.min(1, (now - t0) / duration);
+            const eased = 1 - Math.pow(1 - p, 3.5);
+            const curDeg = amr.finalDeg * eased;
+            drawMissionRouletteWheel(canvas, amr.pool, curDeg);
+            const sliceIdxNow = Math.floor(((curDeg % 360) / (360 / amr.pool.length)));
+            if (sliceIdxNow !== lastSliceTick && p < 0.98) {
+              lastSliceTick = sliceIdxNow;
+              playSfx('click');
+            }
+            if (p < 1) {
+              rouletteAnimFrame = requestAnimationFrame(animate);
+            } else {
+              playSfx('fanfare');
+              try { confetti({ particleCount: 75, spread: 80, origin: { y: 0.6 }, colors: ['#FF5E7E', '#38BDF8', '#B784FF', '#FBBF24'] }); } catch (e) {}
+              resBox.innerHTML = `
+                <div class="text-2xl font-serif-kr font-black" style="color: var(--amber);">${win.digitalType ? '📱 ' : win.stopwatch ? '⏱️ ' : '⚡ '}${esc(win.title)} 당첨!</div>
+                <div class="text-xs sm:text-sm" style="color: var(--text-secondary);">${esc(win.desc)}</div>
+              `;
+            }
+          };
+          rouletteAnimFrame = requestAnimationFrame(animate);
+        } else {
+          drawMissionRouletteWheel(canvas, amr.pool, amr.finalDeg);
+          resBox.innerHTML = `
+            <div class="text-2xl font-serif-kr font-black" style="color: var(--amber);">${win.digitalType ? '📱 ' : win.stopwatch ? '⏱️ ' : '⚡ '}${esc(win.title)} 당첨!</div>
+            <div class="text-xs sm:text-sm" style="color: var(--text-secondary);">${esc(win.desc)}</div>
+          `;
+        }
       } else {
-        drawRouletteWheel(canvas, ar.poolKeys, ar.finalDeg);
-        resBox.innerHTML = `
-          <div class="text-2xl font-serif-kr font-black" style="color: var(--amber);">${sk.icon} ${esc(sk.name)} 당첨!</div>
-          <div class="text-xs sm:text-sm" style="color: var(--text-secondary);">${esc(sk.desc)}</div>
-        `;
+        const tName = state.teams[ar.teamKey] ? state.teams[ar.teamKey].name : ar.teamKey;
+        document.getElementById('roulette-team-badge').textContent = ar.isUnderdog
+          ? `🎁 ${tName} 언더독 강력 보급 룰렛!`
+          : `🎡 ${tName} 미션 보상 원판 룰렛!`;
+        const sk = SKILL_META[ar.rewardKey] || { icon: '🎁', name: ar.rewardKey, desc: '' };
+
+        if (lastPlayedRouletteSpinId !== ar.spinId) {
+          lastPlayedRouletteSpinId = ar.spinId;
+          if (rouletteAnimFrame) cancelAnimationFrame(rouletteAnimFrame);
+          const duration = 3800;
+          const t0 = performance.now();
+          let lastSliceTick = -1;
+          resBox.innerHTML = `<div class="text-sm font-bold animate-pulse" style="color: var(--amber);">원판이 돌아가는 중...</div>`;
+
+          const animate = (now) => {
+            const p = Math.min(1, (now - t0) / duration);
+            const eased = 1 - Math.pow(1 - p, 3.5);
+            const curDeg = ar.finalDeg * eased;
+            drawRouletteWheel(canvas, ar.poolKeys, curDeg);
+            const sliceIdxNow = Math.floor(((curDeg % 360) / (360 / ar.poolKeys.length)));
+            if (sliceIdxNow !== lastSliceTick && p < 0.98) {
+              lastSliceTick = sliceIdxNow;
+              playSfx('click');
+            }
+            if (p < 1) {
+              rouletteAnimFrame = requestAnimationFrame(animate);
+            } else {
+              playSfx('fanfare');
+              try { confetti({ particleCount: 75, spread: 80, origin: { y: 0.6 }, colors: ['#FF5E7E', '#38BDF8', '#B784FF', '#FBBF24'] }); } catch (e) {}
+              resBox.innerHTML = `
+                <div class="text-2xl font-serif-kr font-black" style="color: var(--amber);">${sk.icon} ${esc(sk.name)} 당첨!</div>
+                <div class="text-xs sm:text-sm" style="color: var(--text-secondary);">${esc(sk.desc)} (${esc(tName)} +1 지급 완료)</div>
+              `;
+            }
+          };
+          rouletteAnimFrame = requestAnimationFrame(animate);
+        } else {
+          drawRouletteWheel(canvas, ar.poolKeys, ar.finalDeg);
+          resBox.innerHTML = `
+            <div class="text-2xl font-serif-kr font-black" style="color: var(--amber);">${sk.icon} ${esc(sk.name)} 당첨!</div>
+            <div class="text-xs sm:text-sm" style="color: var(--text-secondary);">${esc(sk.desc)}</div>
+          `;
+        }
       }
     } else {
       rOv.classList.add('hidden'); rOv.classList.remove('flex');
@@ -334,39 +387,122 @@ function openTargetPickerModal(actorIdOrTeam, myTeam, skillKey, modeKey = 'rando
 // =========================================================================
 function openMissionModal() {
   const body = document.getElementById('mission-modal-body');
-  const presets = (state.gameConfig && state.gameConfig.missionPresets) || DEFAULT_MISSION_PRESETS;
+  const presets = getMissionPresets();
+  if (!state.gameConfig.missionPresets) state.gameConfig.missionPresets = JSON.parse(JSON.stringify(DEFAULT_MISSION_PRESETS));
+  const poolSet = new Set(getMissionPoolIds());
   const am = state.activeMission;
   body.innerHTML = `
     ${am && am.active ? renderHostActiveMissionCard(am) : ''}
+
+    <!-- Mission Selection Roulette Panel -->
+    <div class="surface-inset rounded-2xl p-3.5 space-y-2.5" style="border: 1.5px solid var(--accent-border);">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <span class="text-xs font-black" style="color:var(--accent);">🎲 돌발 미션 추첨 룰렛 (후보 <strong class="font-mono-kr">${poolSet.size}</strong>종 선택됨)</span>
+          <div class="text-[11px]" style="color:var(--text-muted);">아래 목록에서 체크박스로 룰렛에 넣을 미션을 고른 뒤 돌려보세요!</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-mpool-rec" class="btn-ghost px-2.5 py-1 rounded-lg text-[11px] font-bold">추천 6종</button>
+          <button id="btn-mpool-all" class="btn-ghost px-2.5 py-1 rounded-lg text-[11px] font-bold">전체 선택</button>
+          <button id="btn-mpool-none" class="btn-ghost px-2.5 py-1 rounded-lg text-[11px] font-bold">해제</button>
+          <button id="btn-spin-mission-roulette" class="btn-accent px-4 py-1.5 rounded-xl text-xs font-black">🎲 선택 미션 룰렛 돌리기!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skill Reward Roulette Panel -->
     <div class="surface-inset rounded-2xl p-3.5 space-y-2.5">
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <span class="text-xs font-bold">🎡 즉시 원판 룰렛 돌리기 (미션 보상 / 언더독 보급)</span>
+        <span class="text-xs font-bold">🎡 승리 팀 스킬 보상 룰렛 / 언더독 보급</span>
         <button id="btn-modal-underdog" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold" style="color:var(--amber); border-color:var(--amber-border);">🎁 꼴찌 팀 언더독 보급 룰렛</button>
       </div>
       <div class="grid grid-cols-3 gap-2">
         ${['A', 'B', 'C'].map(tk => `<button data-modal-spin="${tk}" class="py-2 rounded-xl text-xs font-black text-white" style="background:${TEAM_COLORS[tk].hex};">🎡 ${esc(state.teams[tk].name)} 보상 룰렛</button>`).join('')}
       </div>
     </div>
+
+    <!-- Editable Mission Presets Grid -->
     <div class="space-y-2">
-      <div class="text-xs font-bold">⚡ 돌발 미션 프리셋 (${presets.length}종 · 상단 2종은 스마트폰 디지털 연동!)</div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs font-bold">⚡ 돌발 미션 프리셋 (${presets.length}종 · 체크=룰렛 포함 · 상단 2종 디지털 연동)</div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-add-mission-preset" class="btn-accent px-3 py-1 rounded-lg text-[11px] font-bold">+ 새 미션 추가</button>
+          <button id="btn-reset-mission-presets" class="btn-ghost px-2.5 py-1 rounded-lg text-[11px]" style="color:var(--text-muted);">기본 16종 복원</button>
+        </div>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        ${presets.map((p, idx) => `
-          <div class="surface-inset rounded-xl p-3 flex flex-col justify-between gap-2" style="${p.digitalType ? 'border-color: var(--accent-border);' : ''}">
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <span class="font-bold text-sm">${p.digitalType ? '📱 ' : p.stopwatch ? '⏱️ ' : ''}${esc(p.title)}</span>
-                <span class="tag-pill text-[10px]">${esc(p.tag)}</span>
+        ${presets.map((p, idx) => {
+          const checked = poolSet.has(p.id);
+          return `
+            <div class="surface-inset rounded-xl p-3 flex flex-col justify-between gap-2 transition" style="border: 1.5px solid ${checked ? 'var(--accent)' : p.digitalType ? 'var(--accent-border)' : 'var(--border)'}; background:${checked ? 'var(--accent-soft)' : 'var(--bg-surface-2)'};">
+              <div class="space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer min-w-0 flex-1">
+                    <input type="checkbox" data-toggle-mpool="${esc(p.id)}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-[var(--accent)] shrink-0" />
+                    <span class="font-bold text-sm leading-snug">${p.digitalType ? '📱 ' : p.stopwatch ? '⏱️ ' : ''}${esc(p.title)}</span>
+                  </label>
+                  <span class="tag-pill text-[10px] shrink-0">${esc(p.tag)}</span>
+                </div>
+                <p class="text-[11px] leading-snug pl-6" style="color:var(--text-secondary);">${esc(p.desc)}</p>
               </div>
-              <p class="text-[11px] mt-1 leading-snug" style="color:var(--text-secondary);">${esc(p.desc)}</p>
+              <div class="flex items-center gap-1.5 pl-6">
+                <button data-launch-preset="${idx}" class="btn-accent flex-1 py-1.5 rounded-lg text-xs font-bold">발동하기 ▶</button>
+                <button data-edit-mission="${idx}" class="btn-ghost px-2.5 py-1.5 rounded-lg text-xs font-bold">✏️ 편집</button>
+              </div>
             </div>
-            <button data-launch-preset="${idx}" class="btn-accent py-1.5 rounded-lg text-xs font-bold">발동하기 ▶</button>
-          </div>
-        `).join('')}
+          `;
+        }).join('')}
       </div>
     </div>
   `;
   const m = document.getElementById('mission-modal');
   m.classList.remove('hidden'); m.classList.add('flex');
+
+  const syncPoolConfig = (ids) => {
+    state.gameConfig.missionPoolIds = ids;
+    state.gameConfig.updatedAt = Date.now();
+    if (state.fbUrl && fbConnected) fbWriteGlobal('gameConfig', state.gameConfig);
+    saveState(true);
+    openMissionModal();
+  };
+
+  const bSpinM = document.getElementById('btn-spin-mission-roulette');
+  if (bSpinM) bSpinM.onclick = () => {
+    if (getMissionPoolIds().length < 2) { showToast('룰렛에 넣을 미션을 최소 2개 이상 체크해 주세요!', 'error'); return; }
+    m.classList.add('hidden'); m.classList.remove('flex');
+    startMissionRouletteSpin();
+  };
+  const bRec = document.getElementById('btn-mpool-rec');
+  if (bRec) bRec.onclick = () => syncPoolConfig(presets.slice(0, 6).map(p => p.id));
+  const bAll = document.getElementById('btn-mpool-all');
+  if (bAll) bAll.onclick = () => syncPoolConfig(presets.map(p => p.id));
+  const bNone = document.getElementById('btn-mpool-none');
+  if (bNone) bNone.onclick = () => syncPoolConfig([]);
+  const bAddM = document.getElementById('btn-add-mission-preset');
+  if (bAddM) bAddM.onclick = () => openMissionEditModal(-1);
+  const bResetM = document.getElementById('btn-reset-mission-presets');
+  if (bResetM) bResetM.onclick = () => {
+    openConfirm('미션 기본값 복원', '편집/추가한 돌발 미션을 기본 16종으로 복원할까요?', () => {
+      state.gameConfig.missionPresets = JSON.parse(JSON.stringify(DEFAULT_MISSION_PRESETS));
+      state.gameConfig.missionPoolIds = DEFAULT_MISSION_PRESETS.slice(0, 6).map(p => p.id);
+      state.gameConfig.updatedAt = Date.now();
+      if (state.fbUrl && fbConnected) fbWriteGlobal('gameConfig', state.gameConfig);
+      saveState(true);
+      openMissionModal();
+      showToast('기본 16종 돌발 미션으로 복원했습니다!', 'info');
+    });
+  };
+  body.querySelectorAll('[data-toggle-mpool]').forEach(chk => {
+    chk.onchange = () => {
+      const id = chk.dataset.toggleMpool;
+      const cur = new Set(getMissionPoolIds());
+      if (chk.checked) cur.add(id); else cur.delete(id);
+      syncPoolConfig(Array.from(cur));
+    };
+  });
+  body.querySelectorAll('[data-edit-mission]').forEach(b => {
+    b.onclick = () => openMissionEditModal(Number(b.dataset.editMission));
+  });
 
   const uBtn = document.getElementById('btn-modal-underdog');
   if (uBtn) uBtn.onclick = () => { m.classList.add('hidden'); m.classList.remove('flex'); triggerUnderdogSupply(); };
@@ -377,6 +513,24 @@ function openMissionModal() {
     b.onclick = () => { launchMission(presets[Number(b.dataset.launchPreset)]); openMissionModal(); };
   });
   bindMissionInlineControls(body);
+}
+
+function openMissionEditModal(idx = -1) {
+  const presets = state.gameConfig.missionPresets || [];
+  const isNew = idx < 0 || !presets[idx];
+  const p = isNew ? { id: '', title: '', tag: '현장 미션', desc: '', timerSec: 45, digitalType: '', stopwatch: false } : presets[idx];
+  document.getElementById('mission-edit-title').textContent = isNew ? '+ 새 돌발 미션 추가' : `✏️ 돌발 미션 편집 (${p.id})`;
+  document.getElementById('me-idx').value = String(isNew ? -1 : idx);
+  document.getElementById('me-title').value = p.title || '';
+  document.getElementById('me-tag').value = p.tag || '';
+  document.getElementById('me-desc').value = p.desc || '';
+  document.getElementById('me-timer').value = String(Number(p.timerSec) || 0);
+  document.getElementById('me-digital').value = p.digitalType || '';
+  document.getElementById('me-stopwatch').checked = !!p.stopwatch;
+  document.getElementById('btn-delete-me').classList.toggle('hidden', isNew);
+  const m = document.getElementById('mission-edit-modal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+  setTimeout(() => { const el = document.getElementById('me-title'); if (el) el.focus(); }, 30);
 }
 
 function bindMissionInlineControls(container) {
@@ -535,6 +689,8 @@ function openEditModal(kind = 'random', qId = null, presetTopicName = '') {
     document.getElementById('eq-topic-tier').value = q ? getTopicDiff(q) : '보통';
     document.getElementById('eq-topic-sub').value = q ? (q.sub || '') : '';
     document.getElementById('eq-topic-ans').value = q ? String(q.ansIdx) : '0';
+    const tTagsEl = document.getElementById('eq-topic-tags');
+    if (tTagsEl) tTagsEl.value = q ? (q.tags || []).join(', ') : '';
   } else {
     document.getElementById('eq-diff').value = q ? q.diff : '중';
     document.getElementById('eq-domain').value = q ? q.domain : '언어·문화';
@@ -614,31 +770,69 @@ function openCloudModal() {
 function openAwardsModal() {
   const ranked = getRankedTeams();
   const prizes = ['🥇 1위 · 상품', '🥈 2위 · 생존', '🧹 3위 · 청소 당첨'];
-  const activePlayers = state.players.filter(p => (p.totalSubmissions || 0) > 0 || p.correctCount > 0);
-  const mostCorrect = [...activePlayers].sort((a, b) => b.correctCount - a.correctCount || b.score - a.score)[0];
-  const leastCorrect = [...activePlayers].sort((a, b) => a.correctCount - b.correctCount || a.score - b.score)[0];
-  const timed = state.players.filter(p => (p.totalSubmissions || 0) > 0).map(p => ({ ...p, avgSec: Number(((p.totalResponseMs || 0) / p.totalSubmissions / 1000).toFixed(1)) }));
-  const fastest = [...timed].sort((a, b) => a.avgSec - b.avgSec)[0];
-  const slowest = [...timed].sort((a, b) => b.avgSec - a.avgSec)[0];
+  const an = computeAwardsAnalytics();
+  const dp = an.domainPerfects[0] || null;
+  const dz = an.domainZeros[0] || null;
 
   document.getElementById('btn-toggle-tv-awards').textContent = state.tvAwardsActive ? '📺 TV 시상식 끄기' : '📺 TV에 시상식 띄우기';
+  const pgBtn = document.getElementById('btn-toggle-tv-awards-page');
+  if (pgBtn) pgBtn.textContent = state.tvAwardsPage === 2 ? '🏆 TV 포디움 페이지(1/2)' : '📊 TV 상세 통계 페이지(2/2)';
+
   document.getElementById('awards-content').innerHTML = `
-    <div class="space-y-2.5">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
       ${ranked.map((t, i) => `
         <div class="surface-inset rounded-2xl p-4 flex items-center justify-between" style="border-left: 5px solid ${t.meta.hex};">
           <div>
             <div class="text-xs font-bold" style="color:${t.meta.hex};">${prizes[i]}</div>
             <div class="font-bold text-lg">${esc(t.name)}</div>
           </div>
-          <div class="font-mono-kr font-black text-2xl" style="color:${t.meta.hex};">${t.score} PTS</div>
+          <div class="font-mono-kr font-black text-2xl" style="color:${t.meta.hex};">${t.score}</div>
         </div>
       `).join('')}
     </div>
-    <div class="grid grid-cols-2 gap-2.5 text-xs">
-      <div class="surface-inset rounded-xl p-3"><div class="font-bold" style="color:var(--correct);">👑 최다 정답왕</div><div class="font-bold text-sm mt-1">${mostCorrect ? `${esc(mostCorrect.emoji)} ${esc(mostCorrect.name)} (${mostCorrect.correctCount}회)` : '-'}</div></div>
-      <div class="surface-inset rounded-xl p-3"><div class="font-bold" style="color:var(--crimson);">🌱 분발상</div><div class="font-bold text-sm mt-1">${leastCorrect ? `${esc(leastCorrect.emoji)} ${esc(leastCorrect.name)} (${leastCorrect.correctCount}회)` : '-'}</div></div>
-      <div class="surface-inset rounded-xl p-3"><div class="font-bold" style="color:var(--accent);">⚡ 평균 최속</div><div class="font-bold text-sm mt-1">${fastest ? `${esc(fastest.emoji)} ${esc(fastest.name)} (${fastest.avgSec}초)` : '-'}</div></div>
-      <div class="surface-inset rounded-xl p-3"><div class="font-bold" style="color:var(--amber);">🐢 최장 고민</div><div class="font-bold text-sm mt-1">${slowest ? `${esc(slowest.emoji)} ${esc(slowest.name)} (${slowest.avgSec}초)` : '-'}</div></div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+      <div class="surface-inset rounded-xl p-3"><div class="font-bold" style="color:var(--correct);">👑 최다 정답왕</div><div class="font-bold text-sm mt-1 truncate">${an.mostCorrect ? `${esc(an.mostCorrect.emoji)} ${esc(an.mostCorrect.name)}` : '-'}</div><div class="text-[11px] font-mono-kr" style="color:var(--text-muted);">${an.mostCorrect ? `${an.mostCorrect.correctCount}정답 (${an.mostCorrect.accPct}%)` : ''}</div></div>
+      <div class="surface-inset rounded-xl p-3"><div class="font-bold" style="color:var(--accent);">⚡ 평균 최속</div><div class="font-bold text-sm mt-1 truncate">${an.fastestAvg ? `${esc(an.fastestAvg.emoji)} ${esc(an.fastestAvg.name)}` : '-'}</div><div class="text-[11px] font-mono-kr" style="color:var(--text-muted);">${an.fastestAvg ? `평균 ${an.fastestAvg.avgSec}초 (최속 ${an.fastestAvg.minSec ?? '-'}초)` : ''}</div></div>
+      <div class="surface-inset rounded-xl p-3"><div class="font-bold" style="color:var(--amber);">🐢 평균 최저속</div><div class="font-bold text-sm mt-1 truncate">${an.slowestAvg ? `${esc(an.slowestAvg.emoji)} ${esc(an.slowestAvg.name)}` : '-'}</div><div class="text-[11px] font-mono-kr" style="color:var(--text-muted);">${an.slowestAvg ? `평균 ${an.slowestAvg.avgSec}초` : ''}</div></div>
+      <div class="surface-inset rounded-xl p-3"><div class="font-bold" style="color:#FF5E7E;">🔥 최다 연승왕</div><div class="font-bold text-sm mt-1 truncate">${an.streakKing ? `${esc(an.streakKing.emoji)} ${esc(an.streakKing.name)}` : '-'}</div><div class="text-[11px] font-mono-kr" style="color:var(--text-muted);">${an.streakKing ? `최대 ${an.streakKing.maxStreak}연승` : ''}</div></div>
+      <div class="surface-inset rounded-xl p-3"><div class="font-bold" style="color:var(--correct);">${an.hasExactPerfect ? '💯 분야 만점자' : '✨ 분야 에이스'}</div><div class="font-bold text-sm mt-1 truncate">${dp ? `${esc(dp.player.emoji)} ${esc(dp.player.name)}` : '-'}</div><div class="text-[11px] font-mono-kr" style="color:var(--text-muted);">${dp ? `${esc(dp.cat)} ${dp.right}/${dp.total}` : '기록 없음'}</div></div>
+      <div class="surface-inset rounded-xl p-3"><div class="font-bold" style="color:var(--crimson);">💀 분야 빵점자</div><div class="font-bold text-sm mt-1 truncate">${dz ? `${esc(dz.player.emoji)} ${esc(dz.player.name)}` : '-'}</div><div class="text-[11px] font-mono-kr" style="color:var(--text-muted);">${dz ? `${esc(dz.cat)} 0/${dz.total}` : '전원 선방!'}</div></div>
+      <div class="surface-inset rounded-xl p-3"><div class="font-bold" style="color:#B784FF;">⚔️ 고난도 킬러</div><div class="font-bold text-sm mt-1 truncate">${an.hardKiller ? `${esc(an.hardKiller.emoji)} ${esc(an.hardKiller.name)}` : '-'}</div><div class="text-[11px] font-mono-kr" style="color:var(--text-muted);">${an.hardKiller ? `상/어려움 ${an.hardKiller.hardCorrect}회` : ''}</div></div>
+      <div class="surface-inset rounded-xl p-3"><div class="font-bold" style="color:#38BDF8;">🎯 예측의 신</div><div class="font-bold text-sm mt-1 truncate">${an.betKing ? `${esc(an.betKing.emoji)} ${esc(an.betKing.name)}` : '-'}</div><div class="text-[11px] font-mono-kr" style="color:var(--text-muted);">${an.betKing ? `적중 ${an.betKing.betHits}회 (역배 ${an.betKing.upsetBetHits || 0})` : ''}</div></div>
+    </div>
+
+    ${(an.domainPerfects.length || an.domainZeros.length) ? `
+      <div class="flex flex-wrap gap-1.5 text-[11px]">
+        ${an.domainPerfects.map(d => `<span class="px-2 py-0.5 rounded-full font-bold" style="background:var(--correct-soft); color:var(--correct);">💯 ${esc(d.player.name)} · ${esc(d.cat)} ${d.right}/${d.total}</span>`).join('')}
+        ${an.domainZeros.map(d => `<span class="px-2 py-0.5 rounded-full font-bold" style="background:var(--crimson-soft); color:var(--crimson);">💀 ${esc(d.player.name)} · ${esc(d.cat)} 0/${d.total}</span>`).join('')}
+      </div>
+    ` : ''}
+
+    <div class="surface-inset rounded-2xl p-3 overflow-x-auto">
+      <div class="text-xs font-bold mb-2">📊 개인별 전체 기여도 &amp; 상세 통계</div>
+      <table class="w-full text-[11px] sm:text-xs font-mono-kr">
+        <thead>
+          <tr class="text-left border-b" style="color:var(--text-muted); border-color:var(--border);">
+            <th class="py-1.5 pr-2">순위</th><th class="pr-2">이름</th><th class="pr-2">팀</th><th class="text-right pr-2">총기여</th><th class="text-right pr-2">정답</th><th class="text-right pr-2">평균속도</th><th class="text-right pr-2">최속</th><th class="text-right pr-2">연승</th><th class="text-right">예측</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${an.scoreRanking.map((p, i) => `
+            <tr class="border-b" style="border-color:var(--border);">
+              <td class="py-1.5 pr-2 font-bold">${i + 1}</td>
+              <td class="pr-2 font-sans font-bold">${esc(p.emoji)} ${esc(p.name)}</td>
+              <td class="pr-2 font-sans font-bold" style="color:${p.team && TEAM_COLORS[p.team] ? TEAM_COLORS[p.team].hex : 'inherit'};">${p.team ? esc(state.teams[p.team].name) : '-'}</td>
+              <td class="text-right pr-2 font-black">${p.score || 0}</td>
+              <td class="text-right pr-2">${p.correctCount || 0}/${p.totalSubmissions || 0} (${p.accPct}%)</td>
+              <td class="text-right pr-2">${p.avgSec !== null ? `${p.avgSec}s` : '-'}</td>
+              <td class="text-right pr-2">${p.minSec !== null ? `${p.minSec}s` : '-'}</td>
+              <td class="text-right pr-2">${p.maxStreak || 0}</td>
+              <td class="text-right">${p.betHits || 0}${p.upsetBetHits ? `(역${p.upsetBetHits})` : ''}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
     </div>
   `;
   const m = document.getElementById('awards-modal');
@@ -763,16 +957,19 @@ function bindDynamicEvents() {
     });
     root.querySelectorAll('[data-toggle-topic-disabled]').forEach(b => b.onclick = () => toggleTopicQuestionDisabled(b.dataset.toggleTopicDisabled));
 
-    // Bank Filters
-    root.querySelectorAll('[data-bank-tab]').forEach(b => b.onclick = () => { state.bankTab = b.dataset.bankTab; renderAll(); });
+    // Bank Filters & Pagination
+    root.querySelectorAll('[data-bank-tab]').forEach(b => b.onclick = () => { state.bankTab = b.dataset.bankTab; state.bankVisibleCount = 60; renderAll(); });
     const bSearch = document.getElementById('bank-search-input');
-    if (bSearch) bSearch.oninput = () => { state.bankSearch = bSearch.value; renderAll(); const inp = document.getElementById('bank-search-input'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } };
+    if (bSearch) bSearch.oninput = () => { state.bankSearch = bSearch.value; state.bankVisibleCount = 60; renderAll(); const inp = document.getElementById('bank-search-input'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } };
     const bDiff = document.getElementById('bank-diff-select');
-    if (bDiff) bDiff.onchange = () => { state.bankDiff = bDiff.value; renderAll(); };
+    if (bDiff) bDiff.onchange = () => { state.bankDiff = bDiff.value; state.bankVisibleCount = 60; renderAll(); };
     const bDom = document.getElementById('bank-domain-select');
-    if (bDom) bDom.onchange = () => { state.bankDomain = bDom.value; renderAll(); };
+    if (bDom) bDom.onchange = () => { state.bankDomain = bDom.value; state.bankVisibleCount = 60; renderAll(); };
     const bTop = document.getElementById('bank-topic-select');
-    if (bTop) bTop.onchange = () => { state.bankTopicFilter = bTop.value; renderAll(); };
+    if (bTop) bTop.onchange = () => { state.bankTopicFilter = bTop.value; state.bankVisibleCount = 60; renderAll(); };
+    bindClick('btn-bank-load-more', () => { state.bankVisibleCount = (state.bankVisibleCount || 60) + 60; renderAll(); });
+    bindClick('btn-bank-load-all', () => { state.bankVisibleCount = 9999; renderAll(); });
+    bindClick('btn-bank-collapse', () => { state.bankVisibleCount = 60; renderAll(); });
     bindClick('btn-bank-new-topic', () => openNewTopicModal(null));
     bindClick('btn-bank-add-new', () => openEditModal(state.bankTab === 'topic' ? 'topic' : 'random', null));
     root.querySelectorAll('[data-bank-launch]').forEach(b => b.onclick = () => { state.activeTab = 'play'; enterAcePrepOrLaunch(b.dataset.bankLaunch); });
@@ -1011,11 +1208,14 @@ function bindStaticShellEvents() {
       const topicId = foundTopic.id;
       const id = existingId || ('TC-' + Date.now().toString(36).slice(-5).toUpperCase());
       const pickedDiff = document.getElementById('eq-topic-tier').value || '보통';
+      const tTagsEl = document.getElementById('eq-topic-tags');
+      const topicTags = tTagsEl ? tTagsEl.value.split(',').map(s => s.trim().replace(/^#/, '')).filter(Boolean) : [];
       const obj = {
         id, topicId, topic: foundTopic.name,
         diff: pickedDiff,
         tier: pickedDiff === '쉬움' ? 'warm' : 'main',
         sub: document.getElementById('eq-topic-sub').value.trim() || '현장 출제',
+        tags: topicTags,
         q: qText, opts, ansIdx: Number(document.getElementById('eq-topic-ans').value),
         hint, exp, expImg
       };
@@ -1124,6 +1324,63 @@ function bindStaticShellEvents() {
       renderAll();
       showToast(existingId ? `"${name}" 주제를 수정했습니다.` : `"${icon} ${name}" 새 주제를 추가했습니다!`, 'success');
       if (openQ) openEditModal('topic', null, name);
+    };
+  }
+
+  // Mission Preset Editor Modal bindings
+  const closeME = () => closeModal('mission-edit-modal')();
+  const btnCloseME = document.getElementById('btn-close-mission-edit');
+  if (btnCloseME) btnCloseME.onclick = closeME;
+  const btnCancelME = document.getElementById('btn-cancel-me');
+  if (btnCancelME) btnCancelME.onclick = closeME;
+  const btnDelME = document.getElementById('btn-delete-me');
+  if (btnDelME) {
+    btnDelME.onclick = () => {
+      const idx = Number(document.getElementById('me-idx').value);
+      const presets = state.gameConfig.missionPresets || [];
+      if (idx < 0 || !presets[idx]) return;
+      const removed = presets.splice(idx, 1)[0];
+      state.gameConfig.missionPoolIds = (state.gameConfig.missionPoolIds || []).filter(id => id !== removed.id);
+      state.gameConfig.updatedAt = Date.now();
+      if (state.fbUrl && fbConnected) fbWriteGlobal('gameConfig', state.gameConfig);
+      saveState(true);
+      closeME();
+      openMissionModal();
+      showToast(`"${removed.title}" 미션을 삭제했습니다.`, 'info');
+    };
+  }
+  const meForm = document.getElementById('mission-edit-form');
+  if (meForm) {
+    meForm.onsubmit = (e) => {
+      e.preventDefault();
+      const idx = Number(document.getElementById('me-idx').value);
+      const title = document.getElementById('me-title').value.trim();
+      const tag = document.getElementById('me-tag').value.trim() || '현장 미션';
+      const desc = document.getElementById('me-desc').value.trim();
+      const timerSec = Math.max(0, Math.min(600, Number(document.getElementById('me-timer').value) || 0));
+      const digitalType = document.getElementById('me-digital').value || null;
+      const stopwatch = !!document.getElementById('me-stopwatch').checked;
+      if (!title || !desc) { showToast('제목과 설명을 입력해 주세요.', 'error'); return; }
+
+      if (!Array.isArray(state.gameConfig.missionPresets)) {
+        state.gameConfig.missionPresets = JSON.parse(JSON.stringify(DEFAULT_MISSION_PRESETS));
+      }
+      if (idx >= 0 && state.gameConfig.missionPresets[idx]) {
+        const cur = state.gameConfig.missionPresets[idx];
+        state.gameConfig.missionPresets[idx] = { ...cur, title, tag, desc, timerSec, digitalType, stopwatch };
+        showToast(`"${title}" 미션을 수정했습니다!`, 'success');
+      } else {
+        const newId = 'MC-' + Date.now().toString(36).slice(-4).toUpperCase();
+        state.gameConfig.missionPresets.push({ id: newId, title, tag, desc, timerSec, digitalType, stopwatch });
+        if (!Array.isArray(state.gameConfig.missionPoolIds)) state.gameConfig.missionPoolIds = [];
+        state.gameConfig.missionPoolIds.push(newId);
+        showToast(`"${title}" 새 미션을 추가하고 룰렛 후보에 넣었습니다!`, 'success');
+      }
+      state.gameConfig.updatedAt = Date.now();
+      if (state.fbUrl && fbConnected) fbWriteGlobal('gameConfig', state.gameConfig);
+      saveState(true);
+      closeME();
+      openMissionModal();
     };
   }
 

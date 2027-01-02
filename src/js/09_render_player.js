@@ -432,6 +432,7 @@ function renderPlayerTopicView(me) {
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-black" style="${diffBadgeStyle(d)}">${d}</span>
                   </div>
                   <div class="font-black text-lg leading-snug">${esc(c.sub)}</div>
+                  ${(c.tags || []).length ? `<div class="flex flex-wrap gap-1">${(c.tags || []).slice(0, 5).map(tg => `<span class="tag-pill text-[10px]">#${esc(tg)}</span>`).join('')}</div>` : ''}
                   <div class="flex items-center justify-between text-[11px]" style="color:var(--text-muted);">
                     <span>현재 ${voters.length}표</span>
                     ${picked ? `<span class="font-black" style="color:var(--accent);">✓ 내 선택</span>` : `<span>탭하여 투표</span>`}
@@ -450,9 +451,10 @@ function renderPlayerTopicView(me) {
           <h2 class="font-black text-lg">${info.icon} ${esc(info.name)} · 대표 3인 투표 중!</h2>
           <div class="grid grid-cols-2 gap-2 pt-1">
             ${pair.map((c, i) => `
-              <div class="surface-inset rounded-xl p-2.5 space-y-1">
+              <div class="surface-inset rounded-xl p-2.5 space-y-1 text-left">
                 <div class="text-[10px] font-bold" style="color:var(--accent);">후보 ${i === 0 ? 'A' : 'B'} · ${getTopicDiff(c)}</div>
                 <div class="font-bold text-xs">${esc(c.sub)}</div>
+                ${(c.tags || []).length ? `<div class="flex flex-wrap gap-1">${(c.tags || []).slice(0, 3).map(tg => `<span class="tag-pill text-[9px]">#${esc(tg)}</span>`).join('')}</div>` : ''}
               </div>
             `).join('')}
           </div>

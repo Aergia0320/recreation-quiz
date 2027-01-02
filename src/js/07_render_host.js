@@ -519,6 +519,7 @@ function renderHostDraftStage() {
                   <span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="${diffBadgeStyle(c.diff)}">${esc(c.diff)} · ${esc(c.lenCat || calcLenCat(c.q))}</span>
                 </div>
                 <div class="font-bold text-lg leading-snug pt-1">${esc(c.teaser || c.domain)}</div>
+                <div class="flex flex-wrap gap-1">${(c.tags || []).slice(0, 5).map(tg => `<span class="tag-pill text-[10px]">#${esc(tg)}</span>`).join('')}</div>
                 <div class="text-[11px] line-clamp-2" style="color:var(--text-muted);">${esc(c.q)}</div>
               </div>
               <div class="space-y-2 pt-2 border-t" style="border-color:var(--border);">
@@ -903,6 +904,7 @@ function renderHostTopicVoteStage() {
                   <span class="px-2.5 py-0.5 rounded-full text-xs font-black" style="${diffBadgeStyle(d)}">${d}</span>
                 </div>
                 <div class="font-black text-xl leading-snug pt-1">${esc(c.sub)}</div>
+                ${(c.tags || []).length ? `<div class="flex flex-wrap gap-1">${(c.tags || []).slice(0, 5).map(tg => `<span class="tag-pill text-[10px]">#${esc(tg)}</span>`).join('')}</div>` : ''}
                 <div class="text-xs line-clamp-2" style="color:var(--text-muted);">${esc(c.q)}</div>
               </div>
               <div class="space-y-2 pt-2 border-t" style="border-color:var(--border);">
@@ -1134,42 +1136,63 @@ function renderHostBank() {
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-        ${list.slice(0, 60).map(q => {
-          const isUsed = !isTopic && state.usedIds.includes(q.id);
-          const isOff = isTopic && !!q.disabled;
-          const hasImg = !!resolveExpImgSrc(q);
-          const tDiff = isTopic ? getTopicDiff(q) : q.diff;
-          return `
-            <div class="surface-card rounded-2xl p-3.5 space-y-2 ${isUsed || isOff ? 'opacity-55' : ''}">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="font-mono-kr text-xs font-bold" style="color:var(--accent);">${esc(q.id)}</span>
-                  ${isTopic
-                    ? `<span class="tag-pill text-[11px]">${esc(q.topic)} · ${esc(q.sub)}</span>`
-                    : `<span class="tag-pill text-[11px]">${esc(q.domain)}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold" style="${diffBadgeStyle(q.diff)}">${esc(q.diff)}</span>`}
-                  ${hasImg ? `<span class="text-[10px]" title="해설 이미지 포함">🖼️</span>` : ''}
+        ${(() => {
+          const limit = Math.max(60, Number(state.bankVisibleCount) || 60);
+          return list.slice(0, limit).map(q => {
+            const isUsed = !isTopic && state.usedIds.includes(q.id);
+            const isOff = isTopic && !!q.disabled;
+            const hasImg = !!resolveExpImgSrc(q);
+            const tDiff = isTopic ? getTopicDiff(q) : q.diff;
+            const tags = (q.tags || []).slice(0, 6);
+            return `
+              <div class="surface-card rounded-2xl p-3.5 space-y-2 ${isUsed || isOff ? 'opacity-55' : ''}">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-mono-kr text-xs font-bold" style="color:var(--accent);">${esc(q.id)}</span>
+                    ${isTopic
+                      ? `<span class="tag-pill text-[11px]">${esc(q.topic)} · ${esc(q.sub)}</span>`
+                      : `<span class="tag-pill text-[11px]">${esc(q.domain)}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold" style="${diffBadgeStyle(q.diff)}">${esc(q.diff)}</span>`}
+                    ${hasImg ? `<span class="text-[10px]" title="해설 이미지 포함">🖼️</span>` : ''}
+                  </div>
+                  <div class="flex items-center gap-1 flex-wrap">
+                    ${isTopic ? `
+                      <div class="inline-flex rounded-lg p-0.5 surface-inset gap-0.5">
+                        ${['쉬움', '보통', '어려움'].map(lv => `
+                          <button data-set-topic-diff="${esc(q.id)}:${lv}" class="px-1.5 py-0.5 rounded text-[10px] font-bold"
+                            style="${tDiff === lv ? diffBadgeStyle(lv) : 'color:var(--text-muted);'}">${lv}</button>
+                        `).join('')}
+                      </div>
+                      <button data-toggle-topic-disabled="${esc(q.id)}" class="btn-ghost px-2 py-0.5 rounded-lg text-[10px] font-bold"
+                        style="color:${isOff ? 'var(--crimson)' : 'var(--correct)'};">${isOff ? '제외됨' : '탑재중'}</button>
+                    ` : `<button data-bank-launch="${esc(q.id)}" class="btn-ghost px-2 py-1 rounded-lg text-[11px] font-bold" style="color:var(--accent);">출제</button>`}
+                    <button data-bank-edit="${isTopic ? 'topic' : 'random'}:${esc(q.id)}" class="btn-ghost px-2 py-1 rounded-lg text-[11px]">편집</button>
+                  </div>
                 </div>
-                <div class="flex items-center gap-1 flex-wrap">
-                  ${isTopic ? `
-                    <div class="inline-flex rounded-lg p-0.5 surface-inset gap-0.5">
-                      ${['쉬움', '보통', '어려움'].map(lv => `
-                        <button data-set-topic-diff="${esc(q.id)}:${lv}" class="px-1.5 py-0.5 rounded text-[10px] font-bold"
-                          style="${tDiff === lv ? diffBadgeStyle(lv) : 'color:var(--text-muted);'}">${lv}</button>
-                      `).join('')}
-                    </div>
-                    <button data-toggle-topic-disabled="${esc(q.id)}" class="btn-ghost px-2 py-0.5 rounded-lg text-[10px] font-bold"
-                      style="color:${isOff ? 'var(--crimson)' : 'var(--correct)'};">${isOff ? '제외됨' : '탑재중'}</button>
-                  ` : `<button data-bank-launch="${esc(q.id)}" class="btn-ghost px-2 py-1 rounded-lg text-[11px] font-bold" style="color:var(--accent);">출제</button>`}
-                  <button data-bank-edit="${isTopic ? 'topic' : 'random'}:${esc(q.id)}" class="btn-ghost px-2 py-1 rounded-lg text-[11px]">편집</button>
-                </div>
+                <div class="text-xs sm:text-sm font-semibold leading-snug">${esc(q.q)}</div>
+                ${tags.length ? `<div class="flex flex-wrap gap-1">${tags.map(tg => `<span class="tag-pill text-[10px]">#${esc(tg)}</span>`).join('')}</div>` : ''}
+                <div class="text-[11px]" style="color:var(--correct);">정답: ${CIRCLES[q.ansIdx]} ${esc(q.opts[q.ansIdx])}</div>
               </div>
-              <div class="text-xs sm:text-sm font-semibold leading-snug">${esc(q.q)}</div>
-              <div class="text-[11px]" style="color:var(--correct);">정답: ${CIRCLES[q.ansIdx]} ${esc(q.opts[q.ansIdx])}</div>
-            </div>
-          `;
-        }).join('')}
+            `;
+          }).join('');
+        })()}
       </div>
-      ${list.length > 60 ? `<div class="text-center text-xs py-2" style="color:var(--text-muted);">총 ${list.length}건 중 상위 60건 표시 (검색·필터로 좁혀보세요)</div>` : ''}
+      ${(() => {
+        const limit = Math.max(60, Number(state.bankVisibleCount) || 60);
+        const shown = Math.min(limit, list.length);
+        if (list.length <= limit) {
+          return list.length > 60
+            ? `<div class="text-center py-3 flex items-center justify-center gap-2 text-xs" style="color:var(--text-muted);"><span>총 ${list.length}건 전체 표시 중</span><button id="btn-bank-collapse" class="btn-ghost px-3 py-1 rounded-xl text-xs font-bold">상위 60건만 보기</button></div>`
+            : `<div class="text-center text-xs py-2" style="color:var(--text-muted);">총 ${list.length}건 표시</div>`;
+        }
+        const rem = list.length - shown;
+        return `
+          <div class="surface-card rounded-2xl p-3 flex flex-wrap items-center justify-center gap-2.5 text-xs">
+            <span style="color:var(--text-muted);">현재 <strong class="font-mono-kr" style="color:var(--text-primary);">${shown}</strong> / 총 <strong class="font-mono-kr" style="color:var(--text-primary);">${list.length}</strong>건 표시 (${rem}건 더 있음)</span>
+            <button id="btn-bank-load-more" class="btn-accent px-4 py-1.5 rounded-xl text-xs font-bold">+${Math.min(60, rem)}개 더 불러오기</button>
+            <button id="btn-bank-load-all" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs font-bold">전체 보기 (${list.length}건)</button>
+          </div>
+        `;
+      })()}
     </div>
   `;
 }

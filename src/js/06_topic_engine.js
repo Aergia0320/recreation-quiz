@@ -29,7 +29,7 @@ function getTopicVotePairObjs() {
   return (state.topicVotePair || []).map(id => {
     const q = getTopicQuestionById(id);
     if (!q) return null;
-    return { id: q.id, sub: q.sub, diff: getTopicDiff(q), tier: q.tier, topic: q.topic };
+    return { id: q.id, sub: q.sub, diff: getTopicDiff(q), tier: q.tier, topic: q.topic, tags: (q.tags || []).slice(0, 5) };
   }).filter(Boolean);
 }
 
@@ -481,9 +481,29 @@ function revealTopicAnswerAndScore() {
 
     const rep = getPlayerById(e.playerId);
     if (rep) {
+      ensurePlayerStatsFields(rep);
+      const tName = q.topic || String(q.topicId || '주제');
+      if (!rep.topicStats[tName]) rep.topicStats[tName] = { right: 0, total: 0 };
+      rep.topicStats[tName].total++;
+      const respMs = state.topicRoundStartedAt ? Math.max(300, Math.min(180000, (e.ts || Date.now()) - state.topicRoundStartedAt)) : null;
+      if (respMs !== null) {
+        rep.totalResponseMs = (rep.totalResponseMs || 0) + respMs;
+        rep.timedSubmissions = (rep.timedSubmissions || 0) + 1;
+        if (!rep.minResponseMs || respMs < rep.minResponseMs) rep.minResponseMs = respMs;
+        if (!rep.maxResponseMs || respMs > rep.maxResponseMs) rep.maxResponseMs = respMs;
+      }
       rep.score = (rep.score || 0) + pts;
+      rep.topicScore = (rep.topicScore || 0) + pts;
       rep.totalSubmissions = (rep.totalSubmissions || 0) + 1;
-      if (isCorrect) rep.correctCount = (rep.correctCount || 0) + 1;
+      if (isCorrect) {
+        rep.correctCount = (rep.correctCount || 0) + 1;
+        rep.topicStats[tName].right++;
+        rep.currentStreak = (rep.currentStreak || 0) + 1;
+        if (rep.currentStreak > (rep.maxStreak || 0)) rep.maxStreak = rep.currentStreak;
+        if (getTopicDiff(q) === '어려움') rep.hardCorrect = (rep.hardCorrect || 0) + 1;
+      } else {
+        rep.currentStreak = 0;
+      }
       playerChanges.push({ playerId: rep.id, delta: pts, wasCorrect: isCorrect });
     }
   });
@@ -503,9 +523,15 @@ function revealTopicAnswerAndScore() {
   const betHits = [];
   Object.entries(state.topicBets || {}).forEach(([pid, bet]) => {
     if (!bet || !bet.targetTeam || !teamRes[bet.team]) return;
+    const bettor = getPlayerById(pid);
+    if (bettor) {
+      ensurePlayerStatsFields(bettor);
+      bettor.betAttempts = (bettor.betAttempts || 0) + 1;
+    }
     let won = false;
     let pts = 0;
-    if (bet.targetTeam === 'NONE' || bet.pick === 'none') {
+    const isUpset = (bet.targetTeam === 'NONE' || bet.pick === 'none');
+    if (isUpset) {
       won = allRepsMissed;
       pts = betUpsetPts;
     } else {
@@ -518,9 +544,11 @@ function revealTopicAnswerAndScore() {
     if (won) {
       teamRes[bet.team].betPts += pts;
       teamRes[bet.team].total += pts;
-      const pl = getPlayerById(pid);
-      if (pl) {
-        pl.score = (pl.score || 0) + pts;
+      if (bettor) {
+        bettor.score = (bettor.score || 0) + pts;
+        bettor.betScore = (bettor.betScore || 0) + pts;
+        bettor.betHits = (bettor.betHits || 0) + 1;
+        if (isUpset) bettor.upsetBetHits = (bettor.upsetBetHits || 0) + 1;
         playerChanges.push({ playerId: pid, delta: pts, wasCorrect: false });
       }
       betHits.push({ name: bet.name, team: bet.team, pick: bet.pick, targetTeam: bet.targetTeam, pts });

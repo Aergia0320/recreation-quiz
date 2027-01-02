@@ -218,7 +218,8 @@ function createDefaultGameConfig() {
       { key: 'snipe',  enabled: true, weight: 2 },
       { key: 'fifty',  enabled: true, weight: 2 }
     ],
-    missionPresets: JSON.parse(JSON.stringify(DEFAULT_MISSION_PRESETS))
+    missionPresets: JSON.parse(JSON.stringify(DEFAULT_MISSION_PRESETS)),
+    missionPoolIds: DEFAULT_MISSION_PRESETS.slice(0, 6).map(p => p.id)
   };
 }
 
@@ -362,7 +363,10 @@ function createInitialState() {
     bankDiff: 'all',
     bankDomain: 'all',
     bankTopicFilter: 'all',
-    bankStatus: 'all'
+    bankStatus: 'all',
+    bankVisibleCount: 60,
+    tvAwardsPage: 1,
+    activeMissionRoulette: null
   };
 }
 
@@ -403,11 +407,14 @@ function loadState() {
       if (!merged.gameConfig.roulettePool || !merged.gameConfig.roulettePool.length) merged.gameConfig.roulettePool = defCfg.roulettePool;
       if (!merged.gameConfig.underdogPool || !merged.gameConfig.underdogPool.length) merged.gameConfig.underdogPool = defCfg.underdogPool;
       if (!merged.gameConfig.missionPresets || !merged.gameConfig.missionPresets.length) merged.gameConfig.missionPresets = defCfg.missionPresets;
-      // Refresh embedded questions if counts changed from build
-      if (!merged.questions || merged.questions.length < (typeof DEFAULT_QUESTIONS !== 'undefined' ? DEFAULT_QUESTIONS.length : 0)) {
+      if (!Array.isArray(merged.gameConfig.missionPoolIds)) merged.gameConfig.missionPoolIds = defCfg.missionPoolIds;
+      if (!merged.bankVisibleCount || merged.bankVisibleCount < 60) merged.bankVisibleCount = 60;
+      if (!merged.tvAwardsPage) merged.tvAwardsPage = 1;
+      // Refresh embedded questions if counts changed or enriched tags missing from build
+      if (!merged.questions || merged.questions.length < (typeof DEFAULT_QUESTIONS !== 'undefined' ? DEFAULT_QUESTIONS.length : 0) || merged.questions.some(q => !Array.isArray(q.tags) || q.tags.length < 4)) {
         merged.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
       }
-      if (!merged.topicQuestions || merged.topicQuestions.length !== (typeof DEFAULT_TOPIC_QUESTIONS !== 'undefined' ? DEFAULT_TOPIC_QUESTIONS.length : 0) || merged.topicQuestions.some(q => q.topicId === 11 || !q.diff)) {
+      if (!merged.topicQuestions || merged.topicQuestions.length !== (typeof DEFAULT_TOPIC_QUESTIONS !== 'undefined' ? DEFAULT_TOPIC_QUESTIONS.length : 0) || merged.topicQuestions.some(q => q.topicId === 11 || !q.diff || !Array.isArray(q.tags) || !q.tags.length)) {
         merged.topicQuestions = JSON.parse(JSON.stringify(DEFAULT_TOPIC_QUESTIONS));
       }
       if (!merged.acePicks) merged.acePicks = { A: null, B: null, C: null };

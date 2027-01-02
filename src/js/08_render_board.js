@@ -75,6 +75,34 @@ function renderBoardApp() {
         </div>
       </div>
 
+      <!-- LIVE TOP-5 CONTRIBUTION BAR (Gameplay Only, Compact No-Scroll!) -->
+      ${(() => {
+        if (state.tvAwardsActive || state.activeTab === 'lobby' || !(state.players || []).length) return '';
+        const top5 = [...state.players]
+          .filter(p => (p.score || 0) > 0 || (p.correctCount || 0) > 0)
+          .sort((a, b) => (b.score || 0) - (a.score || 0) || (b.correctCount || 0) - (a.correctCount || 0))
+          .slice(0, 5);
+        if (!top5.length) return '';
+        const medals = ['🥇', '🥈', '🥉', '4', '5'];
+        return `
+          <div class="flex items-center justify-center gap-2 px-4 py-1.5 shrink-0 border-b overflow-hidden" style="background:var(--bg-surface); border-color:var(--border);">
+            <span class="font-mono-kr text-[11px] font-black shrink-0" style="color:var(--amber);">🌟 실시간 기여 TOP ${top5.length}</span>
+            <div class="flex items-center gap-2 overflow-hidden">
+              ${top5.map((p, i) => {
+                const tc = p.team && TEAM_COLORS[p.team] ? TEAM_COLORS[p.team] : { hex: 'var(--accent)', badgeBg: 'var(--accent-soft)' };
+                return `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-black shrink-0" style="background:${tc.badgeBg}; border:1px solid ${tc.hex}66;">
+                    <span style="color:${i < 3 ? 'var(--amber)' : 'var(--text-muted)'};">${medals[i]}</span>
+                    <span>${esc(p.emoji)} ${esc(p.name)}</span>
+                    <span class="font-mono-kr" style="color:${tc.hex};">${p.score || 0}pt</span>
+                  </span>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      })()}
+
       <!-- FLEXIBLE 100vh NO-SCROLL STAGE -->
       <div class="tv-stage">
         ${stageHtml}
@@ -219,7 +247,7 @@ function renderBoardRandomStage() {
                   </div>
                   <div class="font-black text-2xl xl:text-3xl leading-snug break-keep pt-2">${esc(c.teaser || c.domain)}</div>
                   <div class="flex flex-wrap gap-1.5 pt-1">
-                    ${(c.tags || []).slice(0, 3).map(tg => `<span class="tag-pill text-xs">#${esc(tg)}</span>`).join('')}
+                    ${(c.tags || []).slice(0, 5).map(tg => `<span class="tag-pill text-xs xl:text-sm font-semibold">#${esc(tg)}</span>`).join('')}
                   </div>
                 </div>
                 <div class="space-y-2 pt-3 border-t" style="border-color:var(--border);">
@@ -515,9 +543,10 @@ function renderBoardTopicStage() {
                   <span class="font-mono-kr font-black text-2xl px-3 py-1 rounded-xl" style="background:var(--accent-soft); color:var(--accent);">후보 ${idx === 0 ? 'A' : 'B'}</span>
                   <span class="px-4 py-1 rounded-full text-xl font-black" style="${diffBadgeStyle(d)}">${d}</span>
                 </div>
-                <div class="py-6">
-                  <div class="text-sm font-bold mb-2" style="color:var(--text-muted);">${info.icon} ${esc(info.name)} 세부 영역</div>
+                <div class="py-5 space-y-3">
+                  <div class="text-sm font-bold" style="color:var(--text-muted);">${info.icon} ${esc(info.name)} 세부 영역</div>
                   <div class="font-black text-4xl xl:text-5xl leading-tight break-keep">${esc(c.sub)}</div>
+                  ${(c.tags || []).length ? `<div class="flex flex-wrap justify-center gap-1.5 pt-1">${(c.tags || []).slice(0, 5).map(tg => `<span class="tag-pill text-xs xl:text-sm font-bold">#${esc(tg)}</span>`).join('')}</div>` : ''}
                 </div>
                 <div class="space-y-2 pt-4 border-t" style="border-color:var(--border);">
                   <div class="font-mono-kr font-black text-3xl" style="color:var(--accent);">${voters.length}표</div>
@@ -638,44 +667,106 @@ function renderBoardTopicStage() {
   `;
 }
 
-// ---- TV BOARD: FULL-SCREEN FINAL AWARDS CEREMONY ----
+// ---- TV BOARD: FULL-SCREEN FINAL AWARDS CEREMONY (2 Pages, 100vh No-Scroll) ----
 function renderBoardAwardsStage(ranked) {
   const prizes = ['🥇 1위 · 우승 상품!', '🥈 2위 · 안전 생존!', '🧹 3위 · 청소 당첨!'];
-  const activePlayers = state.players.filter(p => (p.totalSubmissions || 0) > 0 || p.correctCount > 0);
-  const mostCorrect = [...activePlayers].sort((a, b) => b.correctCount - a.correctCount || b.score - a.score)[0];
-  const leastCorrect = [...activePlayers].sort((a, b) => a.correctCount - b.correctCount || a.score - b.score)[0];
-  const timed = state.players.filter(p => (p.totalSubmissions || 0) > 0).map(p => ({ ...p, avgSec: Number(((p.totalResponseMs || 0) / p.totalSubmissions / 1000).toFixed(1)) }));
-  const fastest = [...timed].sort((a, b) => a.avgSec - b.avgSec)[0];
-  const slowest = [...timed].sort((a, b) => b.avgSec - a.avgSec)[0];
+  const an = computeAwardsAnalytics();
+  const page = state.tvAwardsPage === 2 ? 2 : 1;
+
+  if (page === 2) {
+    return `
+      <div class="h-full flex flex-col justify-between gap-3 overflow-hidden">
+        <div class="flex items-center justify-between px-1 shrink-0">
+          <div>
+            <span class="stamp-badge text-xs" style="color:var(--accent);">📊 PERSONAL ANALYTICS · PAGE 2 / 2</span>
+            <h1 class="font-serif-kr font-black text-3xl mt-0.5">전체 개인 성적표 &amp; 분야 기록</h1>
+          </div>
+          <div class="flex flex-wrap gap-1.5 justify-end max-w-xl">
+            ${an.domainPerfects.slice(0, 3).map(d => `<span class="px-2.5 py-1 rounded-full text-xs font-black" style="background:var(--correct-soft); color:var(--correct); border:1px solid var(--correct-border);">💯 ${esc(d.player.name)} · ${esc(d.cat)} ${d.right}/${d.total}</span>`).join('')}
+            ${an.domainZeros.slice(0, 3).map(d => `<span class="px-2.5 py-1 rounded-full text-xs font-black" style="background:var(--crimson-soft); color:var(--crimson); border:1px solid var(--crimson-border);">💀 ${esc(d.player.name)} · ${esc(d.cat)} 0/${d.total}</span>`).join('')}
+          </div>
+        </div>
+        <div class="surface-card rounded-3xl p-4 flex-1 min-h-0 overflow-hidden flex flex-col">
+          <div class="grid grid-cols-[50px_1.5fr_0.9fr_0.8fr_0.8fr_0.8fr_0.8fr_0.8fr_0.9fr] gap-2 px-3 py-2 text-xs font-black border-b shrink-0" style="color:var(--text-muted); border-color:var(--border);">
+            <span>순위</span><span>참가자</span><span>팀</span><span class="text-right">총 기여</span><span class="text-right">정답/제출</span><span class="text-right">정답률</span><span class="text-right">평균속도</span><span class="text-right">최대연승</span><span class="text-right">주제예측</span>
+          </div>
+          <div class="flex-1 min-h-0 flex flex-col justify-start divide-y overflow-hidden" style="border-color:var(--border);">
+            ${an.scoreRanking.slice(0, 12).map((p, idx) => {
+              const tc = p.team && TEAM_COLORS[p.team] ? TEAM_COLORS[p.team] : { hex: 'var(--text-muted)' };
+              return `
+                <div class="grid grid-cols-[50px_1.5fr_0.9fr_0.8fr_0.8fr_0.8fr_0.8fr_0.8fr_0.9fr] gap-2 px-3 items-center flex-1 text-sm xl:text-base font-bold" style="min-height:0; border-color:var(--border);">
+                  <span class="font-mono-kr font-black" style="color:${idx < 3 ? 'var(--amber)' : 'var(--text-muted)'};">#${idx + 1}</span>
+                  <span class="truncate">${esc(p.emoji)} ${esc(p.name)}</span>
+                  <span class="text-xs font-black truncate" style="color:${tc.hex};">${p.team ? esc(state.teams[p.team].name) : '-'}</span>
+                  <span class="text-right font-mono-kr font-black" style="color:${tc.hex};">${p.score || 0}</span>
+                  <span class="text-right font-mono-kr">${p.correctCount || 0}/${p.totalSubmissions || 0}</span>
+                  <span class="text-right font-mono-kr">${p.accPct}%</span>
+                  <span class="text-right font-mono-kr">${p.avgSec !== null ? `${p.avgSec}초` : '-'}</span>
+                  <span class="text-right font-mono-kr">${p.maxStreak || 0}연승</span>
+                  <span class="text-right font-mono-kr">${p.betHits || 0}회${p.upsetBetHits ? ` (역${p.upsetBetHits})` : ''}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  const dp = an.domainPerfects[0] || null;
+  const dz = an.domainZeros[0] || null;
+  const cards = [
+    { color: 'var(--correct)', title: '👑 최다 정답왕', p: an.mostCorrect, sub: an.mostCorrect ? `${an.mostCorrect.correctCount}정답 (${an.mostCorrect.accPct}%)` : '' },
+    { color: 'var(--accent)', title: '⚡ 평균 최속', p: an.fastestAvg, sub: an.fastestAvg ? `평균 ${an.fastestAvg.avgSec}초 (최속 ${an.fastestAvg.minSec ?? '-'}초)` : '' },
+    { color: 'var(--amber)', title: '🐢 평균 최저속 (고민왕)', p: an.slowestAvg, sub: an.slowestAvg ? `평균 ${an.slowestAvg.avgSec}초` : '' },
+    { color: '#FF5E7E', title: '🔥 최다 연승왕', p: an.streakKing, sub: an.streakKing ? `최대 ${an.streakKing.maxStreak}연속 정답` : '' },
+    { color: 'var(--correct)', title: an.hasExactPerfect ? '💯 분야 만점자' : '✨ 분야 에이스', p: dp ? dp.player : null, sub: dp ? `${dp.cat} ${dp.right}/${dp.total} (100%)` : '기록 대기' },
+    { color: 'var(--crimson)', title: '💀 분야 빵점자', p: dz ? dz.player : null, sub: dz ? `${dz.cat} 0/${dz.total} (0%)` : '전원 선방!' },
+    { color: '#B784FF', title: '⚔️ 고난도 킬러', p: an.hardKiller, sub: an.hardKiller ? `상/어려움 ${an.hardKiller.hardCorrect}정답` : '' },
+    { color: '#38BDF8', title: '🎯 예측의 신', p: an.betKing, sub: an.betKing ? `적중 ${an.betKing.betHits}회${an.betKing.upsetBetHits ? ` · 역배 ${an.betKing.upsetBetHits}` : ''}` : '' }
+  ];
 
   return `
-    <div class="h-full flex flex-col justify-between gap-4 overflow-hidden">
-      <div class="text-center">
-        <span class="stamp-badge text-base" style="color:var(--amber);">🏆 FINAL AWARDS CEREMONY</span>
-        <h1 class="font-serif-kr font-black text-4xl xl:text-5xl mt-1">QUIZ ATELIER 최종 시상식</h1>
+    <div class="h-full flex flex-col justify-between gap-3 overflow-hidden">
+      <div class="flex items-center justify-between px-1 shrink-0">
+        <div>
+          <span class="stamp-badge text-xs" style="color:var(--amber);">🏆 FINAL AWARDS CEREMONY · PAGE 1 / 2</span>
+          <h1 class="font-serif-kr font-black text-3xl xl:text-4xl mt-0.5">QUIZ ATELIER 최종 시상식</h1>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap justify-end">
+          <span class="text-xs font-black mr-1" style="color:var(--amber);">개인 기여 TOP 5:</span>
+          ${an.scoreRanking.slice(0, 5).map((p, i) => {
+            const tc = p.team && TEAM_COLORS[p.team] ? TEAM_COLORS[p.team] : { hex: 'var(--accent)', badgeBg: 'var(--accent-soft)' };
+            return `<span class="px-2.5 py-1 rounded-full text-xs font-black" style="background:${tc.badgeBg}; color:${tc.hex}; border:1px solid ${tc.hex}77;">#${i + 1} ${esc(p.name)} ${p.score || 0}pt</span>`;
+          }).join('')}
+        </div>
       </div>
-      <div class="grid grid-cols-3 gap-5 items-end flex-1 min-h-0">
+
+      <div class="grid grid-cols-3 gap-4 items-end flex-[0.85] min-h-0">
         ${[1, 0, 2].map(idx => {
           const t = ranked[idx];
           if (!t) return '';
-          const hClass = idx === 0 ? 'h-full' : idx === 1 ? 'h-[86%]' : 'h-[74%]';
+          const hClass = idx === 0 ? 'h-full' : idx === 1 ? 'h-[88%]' : 'h-[78%]';
+          const mvp = an.teamMvps.find(x => x.teamKey === t.key);
           return `
-            <div class="surface-card rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-3 ${hClass}" style="border: 3px solid ${t.meta.hex}; background: linear-gradient(180deg, ${t.meta.soft}, var(--bg-surface));">
-              <div class="text-lg font-black" style="color:${t.meta.hex};">${prizes[idx]}</div>
-              <div class="font-black text-3xl xl:text-4xl">${esc(t.name)}</div>
-              <div class="font-mono-kr font-black text-5xl xl:text-6xl" style="color:${t.meta.hex};">${t.score}</div>
-              <div class="flex flex-wrap justify-center gap-1.5 pt-2">
-                ${getTeamMembers(t.key).map(m => `<span class="surface-inset px-2.5 py-1 rounded-full text-xs font-bold">${esc(m.emoji)} ${esc(m.name)} (${m.score}pt)</span>`).join('')}
-              </div>
+            <div class="surface-card rounded-3xl p-4 flex flex-col items-center justify-center text-center gap-1.5 ${hClass}" style="border: 3px solid ${t.meta.hex}; background: linear-gradient(180deg, ${t.meta.soft}, var(--bg-surface));">
+              <div class="text-sm font-black" style="color:${t.meta.hex};">${prizes[idx]}</div>
+              <div class="font-black text-2xl xl:text-3xl">${esc(t.name)}</div>
+              <div class="font-mono-kr font-black text-4xl xl:text-5xl" style="color:${t.meta.hex};">${t.score}</div>
+              ${mvp ? `<div class="text-[11px] font-bold px-2.5 py-0.5 rounded-full surface-inset">🏅 팀 MVP: ${esc(mvp.player.emoji)} ${esc(mvp.player.name)} (${mvp.player.score || 0}pt)</div>` : ''}
             </div>
           `;
         }).join('')}
       </div>
-      <div class="grid grid-cols-4 gap-3 shrink-0">
-        <div class="surface-card rounded-2xl p-3.5 text-center"><div class="text-xs font-bold" style="color:var(--correct);">👑 최다 정답왕</div><div class="font-black text-xl mt-1">${mostCorrect ? `${esc(mostCorrect.emoji)} ${esc(mostCorrect.name)}` : '-'}</div><div class="text-xs font-mono-kr" style="color:var(--text-muted);">${mostCorrect ? `${mostCorrect.correctCount}정답 · ${mostCorrect.score}점` : ''}</div></div>
-        <div class="surface-card rounded-2xl p-3.5 text-center"><div class="text-xs font-bold" style="color:var(--crimson);">🌱 분발상</div><div class="font-black text-xl mt-1">${leastCorrect ? `${esc(leastCorrect.emoji)} ${esc(leastCorrect.name)}` : '-'}</div><div class="text-xs font-mono-kr" style="color:var(--text-muted);">${leastCorrect ? `${leastCorrect.correctCount}정답` : ''}</div></div>
-        <div class="surface-card rounded-2xl p-3.5 text-center"><div class="text-xs font-bold" style="color:var(--accent);">⚡ 평균 최속</div><div class="font-black text-xl mt-1">${fastest ? `${esc(fastest.emoji)} ${esc(fastest.name)}` : '-'}</div><div class="text-xs font-mono-kr" style="color:var(--text-muted);">${fastest ? `평균 ${fastest.avgSec}초` : ''}</div></div>
-        <div class="surface-card rounded-2xl p-3.5 text-center"><div class="text-xs font-bold" style="color:var(--amber);">🐢 최장 고민</div><div class="font-black text-xl mt-1">${slowest ? `${esc(slowest.emoji)} ${esc(slowest.name)}` : '-'}</div><div class="text-xs font-mono-kr" style="color:var(--text-muted);">${slowest ? `평균 ${slowest.avgSec}초` : ''}</div></div>
+
+      <div class="grid grid-cols-4 gap-2.5 shrink-0">
+        ${cards.map(c => `
+          <div class="surface-card rounded-2xl p-3 text-center space-y-0.5">
+            <div class="text-xs font-black" style="color:${c.color};">${c.title}</div>
+            <div class="font-black text-lg truncate">${c.p ? `${esc(c.p.emoji)} ${esc(c.p.name)}` : '-'}</div>
+            <div class="text-[11px] font-mono-kr truncate" style="color:var(--text-muted);">${esc(c.sub)}</div>
+          </div>
+        `).join('')}
       </div>
     </div>
   `;

@@ -181,6 +181,122 @@ function makeCustomTopicId(name) {
 }
 
 // =========================================================================
+// PLAYER & AWARDS ANALYTICS (Live TV Ranking + Final Ceremony)
+// =========================================================================
+function ensurePlayerStatsFields(pl) {
+  if (!pl) return pl;
+  if (typeof pl.score !== 'number') pl.score = 0;
+  if (typeof pl.correctCount !== 'number') pl.correctCount = 0;
+  if (typeof pl.totalSubmissions !== 'number') pl.totalSubmissions = 0;
+  if (typeof pl.totalResponseMs !== 'number') pl.totalResponseMs = 0;
+  if (typeof pl.timedSubmissions !== 'number') pl.timedSubmissions = pl.totalSubmissions || 0;
+  if (typeof pl.currentStreak !== 'number') pl.currentStreak = 0;
+  if (typeof pl.maxStreak !== 'number') pl.maxStreak = 0;
+  if (typeof pl.hardCorrect !== 'number') pl.hardCorrect = 0;
+  if (typeof pl.noHintCorrect !== 'number') pl.noHintCorrect = 0;
+  if (typeof pl.firstSubmitCount !== 'number') pl.firstSubmitCount = 0;
+  if (typeof pl.randomScore !== 'number') pl.randomScore = 0;
+  if (typeof pl.topicScore !== 'number') pl.topicScore = 0;
+  if (typeof pl.betScore !== 'number') pl.betScore = 0;
+  if (typeof pl.betAttempts !== 'number') pl.betAttempts = 0;
+  if (typeof pl.betHits !== 'number') pl.betHits = 0;
+  if (typeof pl.upsetBetHits !== 'number') pl.upsetBetHits = 0;
+  if (!pl.domainStats || typeof pl.domainStats !== 'object') pl.domainStats = {};
+  if (!pl.topicStats || typeof pl.topicStats !== 'object') pl.topicStats = {};
+  return pl;
+}
+
+function computeAwardsAnalytics() {
+  const players = (state.players || []).map(p => {
+    const timedCnt = p.timedSubmissions != null ? p.timedSubmissions : (p.totalSubmissions || 0);
+    const avgSec = timedCnt > 0 ? Number(((p.totalResponseMs || 0) / timedCnt / 1000).toFixed(1)) : null;
+    const minSec = p.minResponseMs > 0 ? Number((p.minResponseMs / 1000).toFixed(1)) : null;
+    const maxSec = p.maxResponseMs > 0 ? Number((p.maxResponseMs / 1000).toFixed(1)) : null;
+    const accPct = (p.totalSubmissions || 0) > 0 ? Math.round(((p.correctCount || 0) / p.totalSubmissions) * 100) : 0;
+    return {
+      ...p,
+      avgSec, minSec, maxSec, accPct,
+      timedCnt
+    };
+  });
+
+  const active = players.filter(p => (p.totalSubmissions || 0) > 0 || (p.correctCount || 0) > 0 || (p.score || 0) > 0);
+  const scoreRanking = [...players].sort((a, b) => (b.score || 0) - (a.score || 0) || (b.correctCount || 0) - (a.correctCount || 0) || (a.avgSec ?? 999) - (b.avgSec ?? 999));
+  const mostCorrect = [...active].sort((a, b) => (b.correctCount || 0) - (a.correctCount || 0) || (b.score || 0) - (a.score || 0))[0] || null;
+  const leastCorrect = [...active].sort((a, b) => (a.correctCount || 0) - (b.correctCount || 0) || (a.score || 0) - (b.score || 0))[0] || null;
+
+  const timed = players.filter(p => p.avgSec !== null);
+  const fastestAvg = [...timed].sort((a, b) => a.avgSec - b.avgSec)[0] || null;
+  const slowestAvg = [...timed].sort((a, b) => b.avgSec - a.avgSec)[0] || null;
+  const fastestSingle = [...players.filter(p => p.minSec !== null)].sort((a, b) => a.minSec - b.minSec)[0] || null;
+
+  const streakKing = [...active].filter(p => (p.maxStreak || 0) > 0).sort((a, b) => (b.maxStreak || 0) - (a.maxStreak || 0) || (b.correctCount || 0) - (a.correctCount || 0))[0] || null;
+  const hardKiller = [...active].filter(p => (p.hardCorrect || 0) > 0).sort((a, b) => (b.hardCorrect || 0) - (a.hardCorrect || 0) || (b.score || 0) - (a.score || 0))[0] || null;
+  const noHintKing = [...active].filter(p => (p.noHintCorrect || 0) > 0).sort((a, b) => (b.noHintCorrect || 0) - (a.noHintCorrect || 0) || (b.score || 0) - (a.score || 0))[0] || null;
+  const betKing = [...players].filter(p => (p.betHits || 0) > 0).sort((a, b) => (b.betHits || 0) - (a.betHits || 0) || (b.upsetBetHits || 0) - (a.upsetBetHits || 0) || (b.betScore || 0) - (a.betScore || 0))[0] || null;
+  const speedBonusKing = [...players].filter(p => (p.firstSubmitCount || 0) > 0).sort((a, b) => (b.firstSubmitCount || 0) - (a.firstSubmitCount || 0))[0] || null;
+
+  // Domain / Topic Perfect (100%, min 2 Qs) & Zero (0%, min 2 Qs)
+  const domainPerfects = [];
+  const domainZeros = [];
+  players.forEach(p => {
+    const mergedCats = [
+      ...Object.entries(p.domainStats || {}).map(([cat, st]) => ({ kind: '상식', cat, ...st })),
+      ...Object.entries(p.topicStats || {}).map(([cat, st]) => ({ kind: '주제', cat, ...st }))
+    ];
+    mergedCats.forEach(entry => {
+      const tot = entry.total || 0;
+      const right = entry.right || 0;
+      if (tot >= 2 && right === tot) {
+        domainPerfects.push({ player: p, kind: entry.kind, cat: entry.cat, right, total: tot });
+      }
+      if (tot >= 2 && right === 0) {
+        domainZeros.push({ player: p, kind: entry.kind, cat: entry.cat, right, total: tot });
+      }
+    });
+  });
+  domainPerfects.sort((a, b) => b.total - a.total || (b.player.score || 0) - (a.player.score || 0));
+  domainZeros.sort((a, b) => b.total - a.total || (a.player.score || 0) - (b.player.score || 0));
+
+  // Best single-domain ace (even if <2 for small games)
+  const domainTopFallback = [];
+  if (!domainPerfects.length) {
+    players.forEach(p => {
+      Object.entries(p.domainStats || {}).forEach(([cat, st]) => {
+        if ((st.right || 0) >= 1 && st.right === st.total) {
+          domainTopFallback.push({ player: p, kind: '상식', cat, right: st.right, total: st.total });
+        }
+      });
+    });
+    domainTopFallback.sort((a, b) => b.total - a.total);
+  }
+
+  const teamMvps = ['A', 'B', 'C'].map(tk => {
+    const members = scoreRanking.filter(p => p.team === tk);
+    return members.length ? { teamKey: tk, player: members[0] } : null;
+  }).filter(Boolean);
+
+  return {
+    players,
+    scoreRanking,
+    mostCorrect,
+    leastCorrect,
+    fastestAvg,
+    slowestAvg,
+    fastestSingle,
+    streakKing,
+    hardKiller,
+    noHintKing,
+    betKing,
+    speedBonusKing,
+    domainPerfects: domainPerfects.length ? domainPerfects : domainTopFallback.slice(0, 3),
+    domainZeros,
+    hasExactPerfect: domainPerfects.length > 0,
+    teamMvps
+  };
+}
+
+// =========================================================================
 // AUDIO SFX SYNTHESIZER (Web Audio API)
 // =========================================================================
 let audioCtx = null;

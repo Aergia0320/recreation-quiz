@@ -180,6 +180,7 @@ function buildPublicMeta() {
     tier: curTopicQ.tier,
     diff: getTopicDiff(curTopicQ),
     sub: curTopicQ.sub,
+    tags: (curTopicQ.tags || []).slice(0, 5),
     q: curTopicQ.q,
     opts: curTopicQ.opts,
     hint: state.topicHintOpened ? curTopicQ.hint : '',
@@ -199,7 +200,7 @@ function buildPublicMeta() {
       diff: q.diff,
       lenCat: q.lenCat || calcLenCat(q.q),
       qtype: q.qtype,
-      tags: (q.tags || []).slice(0, 3)
+      tags: (q.tags || []).slice(0, 5)
     };
   }).filter(Boolean);
 
@@ -208,6 +209,7 @@ function buildPublicMeta() {
     roomCode: state.roomCode,
     activeTab: state.activeTab,
     tvAwardsActive: !!state.tvAwardsActive,
+    tvAwardsPage: state.tvAwardsPage || 1,
     lobbyStage: state.lobbyStage,
     draftOrder: state.draftOrder,
     draftPickIdx: state.draftPickIdx,
@@ -223,6 +225,7 @@ function buildPublicMeta() {
     skillBanner: state.skillBanner,
     activeMission: state.activeMission,
     activeRoulette: state.activeRoulette,
+    activeMissionRoulette: state.activeMissionRoulette || null,
     stopwatch: state.stopwatch,
 
     // Random Quiz state
@@ -357,6 +360,7 @@ function applyRemoteMeta(meta) {
 
   state.activeTab = meta.activeTab || 'lobby';
   state.tvAwardsActive = !!meta.tvAwardsActive;
+  state.tvAwardsPage = meta.tvAwardsPage || 1;
   state.lobbyStage = meta.lobbyStage || 'checkin';
   state.draftOrder = meta.draftOrder || ['A', 'B', 'C'];
   state.draftPickIdx = meta.draftPickIdx || 0;
@@ -372,6 +376,7 @@ function applyRemoteMeta(meta) {
   state.skillBanner = meta.skillBanner || null;
   state.activeMission = meta.activeMission || null;
   state.activeRoulette = meta.activeRoulette || null;
+  state.activeMissionRoulette = meta.activeMissionRoulette || null;
   state.stopwatch = meta.stopwatch || { running: false, startedAt: 0, elapsedMs: 0, laps: [] };
 
   // Random Quiz fields

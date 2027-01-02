@@ -20,7 +20,14 @@
    "https://wiki.warframe.com/w/Condition_Overload",
    "https://namu.wiki/w/Warframe/%EB%AA%A8%EB%93%9C"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "근접",
+   "모딩",
+   "수치·계산",
+   "아이템·빌드",
+   "SF액션"
+  ]
  },
  {
   "id": "T01-W2",
@@ -43,7 +50,13 @@
    "https://wiki.warframe.com/w/Excalibur/Prime",
    "https://wiki.warframe.com/w/Excalibur/Umbra"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "엑스칼리버",
+   "SF액션",
+   "루트슈터",
+   "기초체크"
+  ]
  },
  {
   "id": "T01-W1",
@@ -66,7 +79,14 @@
    "https://namu.wiki/w/Warframe",
    "https://wiki.warframe.com/w/Dark_Sector"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "개발사",
+   "계보",
+   "역사·클래식",
+   "외부·비화",
+   "SF액션"
+  ]
  },
  {
   "id": "T01-W3",
@@ -89,7 +109,14 @@
    "https://wiki.warframe.com/w/Syndicate",
    "https://namu.wiki/w/Warframe/%EC%8B%A0%EB%94%94%EC%BC%80%EC%9D%B4%ED%8A%B8"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "신디케이트",
+   "동맹",
+   "로어·배경",
+   "SF액션",
+   "루트슈터"
+  ]
  },
  {
   "id": "T01-M3",
@@ -113,7 +140,13 @@
    "https://namu.wiki/w/Warframe/%EC%B4%88%EB%B3%B4%EC%9E%90%20%EA%B0%80%EC%9D%B4%EB%93%9C"
   ],
   "note": "피드백 반영: 동반자 모드 대신 익숙한 주·보조·근접 모드 이름→효과!",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "모드",
+   "SF액션",
+   "루트슈터",
+   "핵심실전"
+  ]
  },
  {
   "id": "T01-M2",
@@ -136,7 +169,14 @@
    "https://wiki.warframe.com/w/Helminth",
    "https://namu.wiki/w/Warframe/%ED%97%AC%EB%AF%BC%EC%8A%A4"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "헬민스",
+   "어빌리티",
+   "판정·상성",
+   "시스템·능력",
+   "SF액션"
+  ]
  },
  {
   "id": "T01-M7",
@@ -159,7 +199,14 @@
    "https://wiki.warframe.com/w/Damage",
    "https://www.ggemguide.com/guides/online/5521/"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "속성",
+   "모드",
+   "교차",
+   "조합",
+   "아이템·빌드"
+  ]
  },
  {
   "id": "T01-M1",
@@ -183,7 +230,14 @@
    "https://namu.wiki/w/Warframe/%ED%94%BC%ED%95%B4%20%EC%9C%A0%ED%98%95"
   ],
   "note": "원본 W5 호평 문항 계승 및 한글 용어화.",
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "모딩",
+   "수식",
+   "더블딥",
+   "수치·계산",
+   "아이템·빌드"
+  ]
  },
  {
   "id": "T02-W4",
@@ -207,7 +261,14 @@
    "https://namu.wiki/w/%EB%A6%AC%EA%B7%B8%20%EC%98%A4%EB%B8%8C%20%EB%A0%88%EC%A0%84%EB%93%9C"
   ],
   "note": "피드백 반영: 스킬 이름 문제 추가.",
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "스킬",
+   "주인",
+   "수치·계산",
+   "시스템·능력",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T02-M6",
@@ -230,7 +291,14 @@
    "https://universe.leagueoflegends.com/ko_KR/champion/leblanc/",
    "https://universe.leagueoflegends.com/ko_KR/champion/vladimir/"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "룬테라",
+   "숙적",
+   "동맹",
+   "수치·계산",
+   "로어·배경"
+  ]
  },
  {
   "id": "T02-W1",
@@ -253,7 +321,14 @@
    "https://wiki.leagueoflegends.com/en-us/Energy",
    "https://wiki.leagueoflegends.com/en-us/Shen"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "기력",
+   "챔피언",
+   "계보",
+   "역사·클래식",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T02-W2",
@@ -277,7 +352,14 @@
    "https://namu.wiki/w/%EC%95%BC%EC%8A%A4%EC%98%A4"
   ],
   "note": "검수 통과 원문 계승.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "투사체",
+   "차단",
+   "판정·상성",
+   "시스템·능력",
+   "MOBA"
+  ]
  },
  {
   "id": "T02-M1",
@@ -300,7 +382,14 @@
    "https://wiki.leagueoflegends.com/en-us/Kleptomancy",
    "https://namu.wiki/w/%EB%A6%AC%EA%B7%B8%20%EC%98%A4%EB%B8%8C%20%EB%A0%88%EC%A0%84%EB%93%9C/%EB%A3%AC/%EC%82%AD%EC%A0%9C%EB%90%9C%20%EB%A3%AC"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "도벽",
+   "아이템",
+   "최신변화",
+   "아이템·빌드",
+   "판정·상성"
+  ]
  },
  {
   "id": "T02-M5",
@@ -323,7 +412,14 @@
    "https://wiki.leagueoflegends.com/en-us/V9.23",
    "https://wiki.leagueoflegends.com/en-us/Rift_Herald"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "오브젝트",
+   "도입",
+   "시즌사",
+   "역사·클래식",
+   "맵·공간"
+  ]
  },
  {
   "id": "T02-M2",
@@ -347,7 +443,14 @@
    "https://namu.wiki/w/%EB%A6%AC%EA%B7%B8%20%EC%98%A4%EB%B8%8C%20%EB%A0%88%EC%A0%84%EB%93%9C/%EC%8B%9C%EC%8A%A4%ED%85%9C"
   ],
   "note": "검수 통과 원문 계승.",
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "방어력",
+   "관통",
+   "4단계",
+   "수치·계산",
+   "MOBA"
+  ]
  },
  {
   "id": "T02-M4",
@@ -370,7 +473,14 @@
    "https://wiki.leagueoflegends.com/en-us/Black_Cleaver",
    "https://wiki.leagueoflegends.com/en-us/Zhonya%27s_Hourglass"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "아이템",
+   "세부",
+   "수치·계산",
+   "아이템·빌드",
+   "MOBA"
+  ]
  },
  {
   "id": "T03-W1",
@@ -394,7 +504,14 @@
    "https://playeternalreturn.com/posts/news/1283?hl=ko-KR"
   ],
   "note": "검수 통과 E2 계승.",
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "루트킷",
+   "탈출",
+   "판정·상성",
+   "서바이벌MOBA",
+   "루미아섬"
+  ]
  },
  {
   "id": "T03-W4",
@@ -418,7 +535,14 @@
    "https://namu.wiki/w/%EC%9D%B4%ED%84%B0%EB%84%90%20%EB%A6%AC%ED%84%B4/%ED%8A%B9%EC%84%B1"
   ],
   "note": "피드백 반영: 너무 쉬운 '파괴 특성군 아닌 것' 교체.",
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "특성군",
+   "판정·상성",
+   "맵·공간",
+   "시스템·능력",
+   "서바이벌MOBA"
+  ]
  },
  {
   "id": "T03-W2",
@@ -442,7 +566,14 @@
    "https://en.namu.wiki/w/%EC%9D%B4%ED%84%B0%EB%84%90%20%EB%A6%AC%ED%84%B4/%ED%8A%B9%EC%84%B1"
   ],
   "note": "피드백 반영: E7 메인 → 몸풀이 하향!",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "특성",
+   "트리거",
+   "시스템·능력",
+   "서바이벌MOBA",
+   "루미아섬"
+  ]
  },
  {
   "id": "T03-M1",
@@ -466,7 +597,14 @@
    "https://namu.wiki/w/%EC%9A%94%ED%95%9C(%EC%9D%B4%ED%84%B0%EB%84%90%20%EB%A6%AC%ED%84%B4)"
   ],
   "note": "피드백 반영: 핵심 특성 대신 보조 특성 세부 효과 문항 추가!",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "보조",
+   "특성",
+   "세부",
+   "수치·계산",
+   "시스템·능력"
+  ]
  },
  {
   "id": "T03-M6",
@@ -490,7 +628,14 @@
    "https://namu.wiki/w/%EC%9D%B4%ED%84%B0%EB%84%90%20%EB%A6%AC%ED%84%B4"
   ],
   "note": "피드백 반영: 시즌 13은 몸풀이에서 메인 후보(미선별)로 이동.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "시즌",
+   "루미",
+   "날씨",
+   "최신변화",
+   "서바이벌MOBA"
+  ]
  },
  {
   "id": "T03-M7",
@@ -514,7 +659,14 @@
    "https://namu.wiki/w/%EC%9D%B4%ED%84%B0%EB%84%90%20%EB%A6%AC%ED%84%B4/%EB%AC%B4%EA%B8%B0%20%EC%8A%A4%ED%82%AC"
   ],
   "note": "피드백 반영: 너무 쉬운 키오스크 문제 교체.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "무기",
+   "스킬",
+   "시스템·능력",
+   "서바이벌MOBA",
+   "루미아섬"
+  ]
  },
  {
   "id": "T03-M2",
@@ -538,7 +690,14 @@
    "https://namu.wiki/w/%EC%9D%B4%ED%84%B0%EB%84%90%20%EB%A6%AC%ED%84%B4/%EB%AC%B4%EA%B8%B0%20%EC%8A%A4%ED%82%AC"
   ],
   "note": "검수 통과 E5 계승.",
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "톤파",
+   "방망이",
+   "무기",
+   "스킬",
+   "최신변화"
+  ]
  },
  {
   "id": "T03-M3",
@@ -562,7 +721,14 @@
    "https://namu.wiki/w/%EC%9D%B4%ED%84%B0%EB%84%90%20%EB%A6%AC%ED%84%B4/%EB%AC%B4%EA%B8%B0%20%EC%8A%A4%ED%82%AC"
   ],
   "note": "검수 통과 E6 계승.",
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "실험체",
+   "무기",
+   "스킬",
+   "연계",
+   "최신변화"
+  ]
  },
  {
   "id": "T04-W1",
@@ -586,7 +752,14 @@
    "https://ko.wikipedia.org/wiki/%ED%95%98%EC%B8%A0%EB%84%A4_%EB%AF%B8%EC%BF%A0"
   ],
   "note": "피드백 반영: 보컬로이드 공식 설정 문항 추가.",
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "보컬로이드",
+   "공식",
+   "설정",
+   "수치·계산",
+   "로어·배경"
+  ]
  },
  {
   "id": "T04-W3",
@@ -609,7 +782,14 @@
    "https://namu.wiki/w/VOCALOID/%EC%8B%A0%ED%99%94%EC%9E%85%EC%84%B1",
    "https://vocadb.net/"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "니코니코",
+   "입성",
+   "계급",
+   "역사·클래식",
+   "아이템·빌드"
+  ]
  },
  {
   "id": "T04-W4",
@@ -632,7 +812,14 @@
    "https://namu.wiki/w/%EC%97%B4%EC%9D%B4%EC%83%81",
    "https://vocadb.net/S/449203"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "이요와",
+   "엔진",
+   "분류",
+   "아이템·빌드",
+   "음성합성"
+  ]
  },
  {
   "id": "T04-M1",
@@ -656,7 +843,14 @@
    "https://namu.wiki/w/DECO*27"
   ],
   "note": "피드백 반영: 합작 '아닌 것 고르기' 형식!",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "보카로P",
+   "합작",
+   "판별",
+   "아이템·빌드",
+   "음성합성"
+  ]
  },
  {
   "id": "T04-M2",
@@ -680,7 +874,14 @@
    "https://vocadb.net/"
   ],
   "note": "피드백 반영: V2 몸풀이 → 메인 격상!",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "카사네",
+   "테토",
+   "엔진",
+   "교차",
+   "최신변화"
+  ]
  },
  {
   "id": "T04-M5",
@@ -703,7 +904,14 @@
    "https://namu.wiki/w/magnet",
    "https://namu.wiki/w/%EC%B2%9C%EB%B3%B8%EC%95%B5"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "초기",
+   "전설",
+   "명곡",
+   "작곡가",
+   "역사·클래식"
+  ]
  },
  {
   "id": "T04-M3",
@@ -727,7 +935,14 @@
    "https://namu.wiki/w/The%20VOCALOID%20Collection"
   ],
   "note": "피드백 반영: 보카콜레 TOP100 호평 문항 계승!",
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "보카콜레",
+   "TOP100",
+   "계보",
+   "역사·클래식",
+   "외부·비화"
+  ]
  },
  {
   "id": "T04-M4",
@@ -751,7 +966,14 @@
    "https://vocadb.net/"
   ],
   "note": "피드백 반영: '배계 도플갱어' → '친애하는 도플갱어에게' 수정!",
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "신화입성",
+   "3곡",
+   "역사·클래식",
+   "음성합성",
+   "투고곡씬"
+  ]
  },
  {
   "id": "T05-W1",
@@ -775,7 +997,14 @@
    "https://namu.wiki/w/%EB%B8%94%EB%A6%AC%EC%9E%90%EB%93%9C%20%EC%9B%94%EB%93%9C"
   ],
   "note": "피드백 반영: B12 극찬 문항 계승!",
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "4대",
+   "IP",
+   "무기",
+   "유물",
+   "교차"
+  ]
  },
  {
   "id": "T05-W2",
@@ -799,7 +1028,14 @@
    "https://diablo.fandom.com/wiki/Prime_Evils"
   ],
   "note": "피드백 반영: 디아블로는 세계관 수준으로 유지.",
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "디아블로",
+   "대악마",
+   "세계관",
+   "로어·배경",
+   "블리자드"
+  ]
  },
  {
   "id": "T05-W4",
@@ -822,7 +1058,14 @@
    "https://namu.wiki/w/%EC%95%8C%EB%9D%BC%EB%9D%BC%ED%81%AC",
    "https://namu.wiki/w/%ED%9E%88%EC%96%B4%EB%A1%9C%EC%A6%88%20%EC%98%A4%EB%B8%8C%20%EB%8D%94%20%EC%8A%A4%ED%86%B0"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "IP",
+   "횡단",
+   "캐릭터",
+   "소속",
+   "수치·계산"
+  ]
  },
  {
   "id": "T05-M4",
@@ -846,7 +1089,14 @@
    "https://liquipedia.net/starcraft2/Adept"
   ],
   "note": "검수 통과 B6 계승 및 한글 용어화.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "스타1",
+   "스타2",
+   "계보",
+   "최신변화",
+   "역사·클래식"
+  ]
  },
  {
   "id": "T05-M6",
@@ -869,7 +1119,14 @@
    "https://overwatch.fandom.com/wiki/Mei",
    "https://overwatch.fandom.com/wiki/Role"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "오버워치",
+   "역할군",
+   "변천사",
+   "역사·클래식",
+   "블리자드"
+  ]
  },
  {
   "id": "T05-M8",
@@ -892,7 +1149,14 @@
    "https://diablo.fandom.com/wiki/Sanctuary",
    "https://warcraft.wiki.gg/wiki/Old_Gods"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "3대",
+   "IP",
+   "세계관",
+   "교차",
+   "로어·배경"
+  ]
  },
  {
   "id": "T05-M1",
@@ -916,7 +1180,14 @@
    "https://namu.wiki/w/%EC%9D%BC%EB%A6%AC%EC%95%84%EB%A6%AC"
   ],
   "note": "피드백 반영: 오버워치 난이도 상향!",
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "오버워치",
+   "투사체",
+   "판정·상성",
+   "예외·트릭",
+   "블리자드"
+  ]
  },
  {
   "id": "T05-M2",
@@ -939,7 +1210,14 @@
    "https://heroesofthestorm.fandom.com/wiki/Abathur",
    "https://heroesofthestorm.fandom.com/wiki/Deathwing"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "히오스",
+   "특수",
+   "판정·상성",
+   "유닛·로스터",
+   "블리자드"
+  ]
  },
  {
   "id": "T06-W4",
@@ -962,7 +1240,14 @@
    "https://namu.wiki/w/RADWIMPS",
    "https://namu.wiki/w/King%20Gnu"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "유명",
+   "밴드",
+   "메인보컬",
+   "일본음악",
+   "차트·라이브"
+  ]
  },
  {
   "id": "T06-M3",
@@ -985,7 +1270,14 @@
    "https://namu.wiki/w/YOASOBI",
    "https://en.wikipedia.org/wiki/Yoasobi"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "YOASOBI",
+   "애니",
+   "타이업",
+   "외부·비화",
+   "일본음악"
+  ]
  },
  {
   "id": "T06-W1",
@@ -1009,7 +1301,14 @@
    "https://namu.wiki/w/%EC%9A%94%EB%84%A4%EC%A6%88%20%EC%BC%84%EC%8B%9C"
   ],
   "note": "검수 통과 J2 계승.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "빌보드",
+   "연간",
+   "1위",
+   "계보",
+   "최신변화"
+  ]
  },
  {
   "id": "T06-W2",
@@ -1032,7 +1331,14 @@
    "https://namu.wiki/w/King%20Gnu",
    "https://en.wikipedia.org/wiki/King_Gnu"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "King",
+   "Gnu",
+   "타이업",
+   "교차",
+   "외부·비화"
+  ]
  },
  {
   "id": "T06-M2",
@@ -1055,7 +1361,14 @@
    "https://namu.wiki/w/%EC%9A%94%EB%84%A4%EC%A6%88%20%EC%BC%84%EC%8B%9C",
    "https://en.wikipedia.org/wiki/Kenshi_Yonezu"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "요네즈",
+   "켄시",
+   "타이업",
+   "교차",
+   "외부·비화"
+  ]
  },
  {
   "id": "T06-M6",
@@ -1078,7 +1391,14 @@
    "https://namu.wiki/w/%EC%9E%94%EA%B8%B0(%EB%85%B8%EB%9E%98)",
    "https://namu.wiki/w/SPY%C3%97FAMILY/%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "애니",
+   "주제가",
+   "아티스트",
+   "교차",
+   "일본음악"
+  ]
  },
  {
   "id": "T06-M1",
@@ -1101,7 +1421,14 @@
    "https://namu.wiki/w/%EC%9A%94%EB%A3%A8%EC%8B%9C%EC%B9%B4",
    "https://en.wikipedia.org/wiki/Yorushika"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "요루시카",
+   "콘셉트",
+   "앨범",
+   "외부·비화",
+   "일본음악"
+  ]
  },
  {
   "id": "T06-M4",
@@ -1125,7 +1452,14 @@
    "https://en.wikipedia.org/wiki/Show_(Ado_song)"
   ],
   "note": "검수 통과 J4 계승.",
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "Ado",
+   "제공",
+   "프로듀서",
+   "교차",
+   "외부·비화"
+  ]
  },
  {
   "id": "T07-W4",
@@ -1148,7 +1482,14 @@
    "https://namu.wiki/w/%EC%97%90%ED%85%8C%EB%A5%B4%EB%84%AC%20%EC%84%B8%ED%8A%B8",
    "https://namu.wiki/w/%EC%95%84%EC%BC%80%EC%9D%B8%EC%85%B0%EC%9D%B4%EB%93%9C%20%EC%84%B8%ED%8A%B8"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "최상위",
+   "장비",
+   "세트",
+   "계보",
+   "역사·클래식"
+  ]
  },
  {
   "id": "T07-W2",
@@ -1171,7 +1512,14 @@
    "https://namu.wiki/w/%EC%B9%A0%ED%9D%91%EC%9D%98%20%EB%B3%B4%EC%8A%A4%20%EC%84%B8%ED%8A%B8",
    "https://maplestory.nexon.com/"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "칠흑",
+   "세트",
+   "드롭",
+   "보스",
+   "아이템·빌드"
+  ]
  },
  {
   "id": "T07-W1",
@@ -1194,7 +1542,14 @@
    "https://namu.wiki/w/%EC%95%84%EC%BC%80%EC%9D%B8%ED%8F%AC%EC%8A%A4",
    "https://namu.wiki/w/%EC%96%B4%EC%84%BC%ED%8B%B1%ED%8F%AC%EC%8A%A4"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "아케인",
+   "어센틱",
+   "포스",
+   "배율",
+   "수치·계산"
+  ]
  },
  {
   "id": "T07-W3",
@@ -1217,7 +1572,14 @@
    "https://namu.wiki/w/%EB%A9%94%EC%9D%B4%ED%94%8C%EC%8A%A4%ED%86%A0%EB%A6%AC/%EC%95%84%EC%9D%B4%ED%85%9C/%ED%8A%B9%EC%88%98%20%EC%8A%A4%ED%82%AC%20%EB%B0%98%EC%A7%80",
    "https://maplestory.nexon.com/"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "시드링",
+   "특수",
+   "반지",
+   "구분",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T07-M6",
@@ -1240,7 +1602,14 @@
    "https://namu.wiki/w/%EB%A9%94%EC%9D%B4%ED%94%8C%EC%8A%A4%ED%86%A0%EB%A6%AC/%EC%8A%A4%ED%83%80%ED%8F%AC%EC%8A%A4%20%EA%B0%95%ED%99%94",
    "https://www.inven.co.kr/board/maple/2304/43522"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "스타포스",
+   "파괴",
+   "개편",
+   "최신변화",
+   "판정·상성"
+  ]
  },
  {
   "id": "T07-M7",
@@ -1263,7 +1632,14 @@
    "https://namu.wiki/w/%EB%A9%94%EC%9D%B4%ED%94%8C%20%EC%9C%A0%EB%8B%88%EC%98%A8",
    "https://maplestory.nexon.com/"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "유니온",
+   "링크",
+   "직업",
+   "시스템·능력",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T07-M1",
@@ -1286,7 +1662,14 @@
    "https://namu.wiki/w/%EB%A9%94%EC%9D%B4%ED%94%8C%EC%8A%A4%ED%86%A0%EB%A6%AC/%EA%B3%B5%EC%8B%9D",
    "https://maplestory.nexon.com/"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "데미지",
+   "방무",
+   "공식",
+   "수치·계산",
+   "로어·배경"
+  ]
  },
  {
   "id": "T07-M2",
@@ -1309,7 +1692,14 @@
    "https://namu.wiki/w/%EA%B2%80%EC%9D%80%20%EB%A7%88%EB%B2%95%EC%82%AC(%EB%A9%94%EC%9D%B4%ED%94%8C%EC%8A%A4%ED%86%A0%EB%A6%AC)/%EB%B3%B4%EC%8A%A4%20%EB%AA%AC%EC%8A%A4%ED%84%B0",
    "https://maplestory.nexon.com/"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "검은",
+   "마법사",
+   "저주",
+   "기믹",
+   "판정·상성"
+  ]
  },
  {
   "id": "T08-W1",
@@ -1332,7 +1722,14 @@
    "https://en.wikipedia.org/wiki/Dinosaur",
    "https://namu.wiki/w/%EA%B3%B5%EB%A3%A1"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "공룡",
+   "상목",
+   "계통",
+   "고생물학",
+   "중생대"
+  ]
  },
  {
   "id": "T08-W2",
@@ -1355,7 +1752,14 @@
    "https://en.wikipedia.org/wiki/Stegosaurus",
    "https://en.wikipedia.org/wiki/Tyrannosaurus"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "지질시대",
+   "간격",
+   "예외·트릭",
+   "고생물학",
+   "중생대"
+  ]
  },
  {
   "id": "T08-W3",
@@ -1378,7 +1782,14 @@
    "https://en.wikipedia.org/wiki/Deinonychus",
    "https://en.wikipedia.org/wiki/Velociraptor"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "영화",
+   "고증",
+   "고생물학",
+   "중생대",
+   "핵심실전"
+  ]
  },
  {
   "id": "T08-M1",
@@ -1401,7 +1812,14 @@
    "https://en.wikipedia.org/wiki/Spinosaurus",
    "https://www.nature.com/articles/s41586-020-2190-3"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "스피노사우루스",
+   "최신",
+   "복원",
+   "고생물학",
+   "중생대"
+  ]
  },
  {
   "id": "T08-M4",
@@ -1424,7 +1842,14 @@
    "https://en.wikipedia.org/wiki/Tyrannosaurus",
    "https://namu.wiki/w/%ED%8B%B0%EB%9D%BC%EB%85%B8%EC%82%AC%EC%9A%B0%EB%A3%A8%EC%8A%A4"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "티라노사우루스",
+   "생체역학",
+   "고생물학",
+   "중생대",
+   "핵심실전"
+  ]
  },
  {
   "id": "T08-M7",
@@ -1447,7 +1872,13 @@
    "https://en.wikipedia.org/wiki/Parasaurolophus",
    "https://namu.wiki/w/%ED%8C%8C%EB%9D%BC%EC%82%AC%EC%9A%B0%EB%A1%A4%EB%A1%9C%ED%91%B8%EC%8A%A4"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "하드로사우루스과",
+   "고생물학",
+   "중생대",
+   "핵심실전"
+  ]
  },
  {
   "id": "T08-M2",
@@ -1470,7 +1901,14 @@
    "https://en.wikipedia.org/wiki/Saurischia",
    "https://en.wikipedia.org/wiki/Ornithischia"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "조반목",
+   "예외·트릭",
+   "고생물학",
+   "중생대",
+   "고인물컷"
+  ]
  },
  {
   "id": "T08-M3",
@@ -1493,7 +1931,14 @@
    "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event",
    "https://en.wikipedia.org/wiki/Ichthyosaur"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "K-Pg",
+   "대멸종",
+   "고생물학",
+   "중생대",
+   "고인물컷"
+  ]
  },
  {
   "id": "T09-W1",
@@ -1518,7 +1963,14 @@
   ],
   "selected": true,
   "note": "육·해·공·해병대 병 복무기간(18/20/21/18개월)과 ROTC 의무복무(육군 28개월, 해군·해병대 24개월, 공군 비조종 36개월) 교차검증 완료.",
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "군별",
+   "복무",
+   "임관",
+   "제도",
+   "국방·병영"
+  ]
  },
  {
   "id": "T09-W3",
@@ -1543,7 +1995,14 @@
   ],
   "selected": true,
   "note": "2024년 8월 국방부 발표 및 9월 1일 시행 정책(일반 병사 일과 후 유지, 훈련병 주말·공휴일 1시간, 군병원 입원자 08:30~21:00) KTV·매경·SBS 교차검증 완료.",
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "병영",
+   "규정",
+   "휴대전화",
+   "최신변화",
+   "국방·병영"
+  ]
  },
  {
   "id": "T09-W2",
@@ -1568,7 +2027,14 @@
   ],
   "selected": true,
   "note": "K1A(가스직동식·제식 기관단총), K2(롱스트로크 가스피스톤), K3/K15(탄띠+30발 STANAG 탄창 겸용) 위키백과·나무위키 교차검증 완료.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "개인화기",
+   "작동",
+   "탄약",
+   "국방·병영",
+   "복무상식"
+  ]
  },
  {
   "id": "T09-W4",
@@ -1592,7 +2058,14 @@
   ],
   "selected": true,
   "note": "K-5 방독면 단안식 렌즈·양측 원터치 정화통·좌우 구분 폐지 및 KM-24/KM-25 통합 대체 여부 교차검증 완료.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "화생방",
+   "개인장구류",
+   "맵·공간",
+   "국방·병영",
+   "복무상식"
+  ]
  },
  {
   "id": "T09-M1",
@@ -1617,7 +2090,14 @@
   ],
   "selected": true,
   "note": "군인사법 제13조(대통령·국방부장관·참모총장 임용권)와 2026년 11월 대법원 판결, 준위/소위 색상 및 하사관 개칭(2001) 교차검증 완료.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "계급",
+   "임관",
+   "계급장",
+   "복무상식",
+   "핵심실전"
+  ]
  },
  {
   "id": "T09-M8",
@@ -1642,7 +2122,14 @@
   ],
   "selected": true,
   "note": "해군·해병대 전원 부사관 DI 훈육, 한국군 전투식량 1형(레토르트→3형 통합)·2형(동결건조)·3형(발열팩 즉각취식형) 교차검증 완료.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "군별",
+   "신병훈련",
+   "보급",
+   "국방·병영",
+   "복무상식"
+  ]
  },
  {
   "id": "T09-M2",
@@ -1667,7 +2154,14 @@
   ],
   "selected": true,
   "note": "2024년 10월 1일 전략사령부 창설(초대 사령관 진영승 공군 중장), L-SAM(상층 40~60km, 2024 개발 완료), 현무-5(KMPR 벙커버스터) 교차검증 완료.",
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "최신변화",
+   "아이템·빌드",
+   "국방·병영",
+   "복무상식",
+   "고인물컷"
+  ]
  },
  {
   "id": "T09-M4",
@@ -1692,7 +2186,14 @@
   ],
   "selected": true,
   "note": "2022년 7월 개정 군사법원법(고등군사법원 폐지→서울고법 2심, 3대 범죄 1심부터 민간 이관) 및 2020년 8월 영창 폐지→군기교육(전역일 연장) 교차검증 완료.",
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "군사법",
+   "징계",
+   "제도",
+   "국방·병영",
+   "복무상식"
+  ]
  },
  {
   "id": "T10-W2",
@@ -1715,7 +2216,14 @@
    "https://namu.wiki/w/VSS(PUBG:%20BATTLEGROUNDS)",
    "https://namu.wiki/w/P90(PUBG:%20BATTLEGROUNDS)"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "특수",
+   "탄종",
+   "무기",
+   "분류",
+   "배틀로얄"
+  ]
  },
  {
   "id": "T10-W4",
@@ -1738,7 +2246,14 @@
    "https://pubg.fandom.com/wiki/Boost",
    "https://namu.wiki/w/PUBG:%20BATTLEGROUNDS/%EC%95%84%EC%9D%B4%ED%85%9C"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "부스트",
+   "게이지",
+   "4단계",
+   "배틀로얄",
+   "전술FPS"
+  ]
  },
  {
   "id": "T10-W1",
@@ -1761,7 +2276,14 @@
    "https://www.ggemguide.com/guides/online/5456/",
    "https://namu.wiki/w/PUBG:%20BATTLEGROUNDS/%EC%95%84%EC%9D%B4%ED%85%9C"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "방어구",
+   "피해",
+   "감소율",
+   "수치·계산",
+   "아이템·빌드"
+  ]
  },
  {
   "id": "T10-M1",
@@ -1784,7 +2306,14 @@
    "https://namu.wiki/w/PUBG:%20BATTLEGROUNDS/%EC%B4%9D%EA%B8%B0%20%EB%B6%80%EC%B0%A9%EB%AC%BC",
    "https://pubg.fandom.com/wiki/Attachments"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "손잡이",
+   "부착물",
+   "세부",
+   "성능",
+   "배틀로얄"
+  ]
  },
  {
   "id": "T10-M3",
@@ -1807,7 +2336,14 @@
    "https://namu.wiki/w/%EB%A7%81%EC%8A%A4%20AMR(PUBG:%20BATTLEGROUNDS)",
    "https://namu.wiki/w/MG3(PUBG:%20BATTLEGROUNDS)"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "보급",
+   "총기",
+   "기믹",
+   "아이템·빌드",
+   "판정·상성"
+  ]
  },
  {
   "id": "T10-M8",
@@ -1830,7 +2366,14 @@
    "https://pubg.fandom.com/wiki/Flare_Gun",
    "https://namu.wiki/w/%ED%94%8C%EB%A0%88%EC%96%B4%20%EA%B1%B4(PUBG:%20BATTLEGROUNDS)"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "플레어",
+   "보조무기",
+   "배틀로얄",
+   "전술FPS",
+   "핵심실전"
+  ]
  },
  {
   "id": "T10-M2",
@@ -1853,7 +2396,14 @@
    "https://namu.wiki/w/%EB%93%9C%EB%9D%BC%EA%B5%AC%EB%85%B8%ED%94%84(PUBG:%20BATTLEGROUNDS)",
    "https://pubg.fandom.com/wiki/Weapon_Stats"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "총기",
+   "헤드샷",
+   "배율",
+   "수치·계산",
+   "아이템·빌드"
+  ]
  },
  {
   "id": "T10-M6",
@@ -1876,7 +2426,14 @@
    "https://pubg.fandom.com/wiki/Stun_Grenade",
    "https://pubg.fandom.com/wiki/Molotov_Cocktail"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "투척물",
+   "상호작용",
+   "판정·상성",
+   "배틀로얄",
+   "전술FPS"
+  ]
  },
  {
   "id": "T12-W1",
@@ -1899,7 +2456,14 @@
    "https://namu.wiki/w/%EB%8D%98%EC%A0%84%EC%97%90%EC%84%9C%20%EB%A7%8C%EB%82%A8%EC%9D%84%20%EC%B6%94%EA%B5%AC%ED%95%98%EB%A9%B4%20%EC%95%88%20%EB%90%98%EB%8A%94%20%EA%B1%B8%EA%B9%8C",
    "https://namu.wiki/w/%EC%9D%B4%EC%84%B8%EA%B3%84%EB%AC%BC"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "이세계물",
+   "정통",
+   "판타지",
+   "애니메이션",
+   "제작·연출"
+  ]
  },
  {
   "id": "T12-W2",
@@ -1922,7 +2486,14 @@
    "https://namu.wiki/w/%EA%B5%90%ED%86%A0%20%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98",
    "https://en.wikipedia.org/wiki/Kyoto_Animation"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "교토",
+   "애니메이션",
+   "대표작",
+   "아이템·빌드",
+   "외부·비화"
+  ]
  },
  {
   "id": "T12-W3",
@@ -1945,7 +2516,14 @@
    "https://namu.wiki/w/%EC%A7%B1%EA%B5%AC%EB%8A%94%20%EB%AA%BB%EB%A7%90%EB%A0%A4%20%EA%B7%B9%EC%9E%A5%ED%8C%90",
    "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "짱구",
+   "극장판",
+   "근본",
+   "명작",
+   "애니메이션"
+  ]
  },
  {
   "id": "T12-M2",
@@ -1968,7 +2546,14 @@
    "https://namu.wiki/w/%EC%B0%B8%EC%9B%94",
    "https://namu.wiki/w/%EB%AA%BD%ED%82%A4%20D.%20%EB%A3%A8%ED%94%BC"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "소년만화",
+   "4대장",
+   "교차",
+   "로어·배경",
+   "애니메이션"
+  ]
  },
  {
   "id": "T12-M3",
@@ -1991,7 +2576,14 @@
    "https://namu.wiki/w/%EB%B0%94%EC%BF%A0%EA%B3%A0%20%EC%B9%B4%EC%B8%A0%ED%82%A4",
    "https://namu.wiki/w/%ED%86%A0%EB%8F%84%EB%A1%9C%ED%82%A4%20%EC%87%BC%ED%86%A0"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "이능력자",
+   "능력",
+   "유닛·로스터",
+   "애니메이션",
+   "제작·연출"
+  ]
  },
  {
   "id": "T12-M4",
@@ -2014,7 +2606,14 @@
    "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=20484",
    "https://namu.wiki/w/%EC%97%AC%EC%B9%9C%2C%20%EB%B9%8C%EB%A6%AC%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4/%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "장수",
+   "시즌",
+   "현황",
+   "최신변화",
+   "아이템·빌드"
+  ]
  },
  {
   "id": "T12-M1",
@@ -2037,7 +2636,14 @@
    "https://en.wikipedia.org/wiki/Evan_Call",
    "https://namu.wiki/w/%EC%97%90%EB%B0%98%20%EC%BD%9C"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "작곡가",
+   "에반",
+   "작품",
+   "외부·비화",
+   "애니메이션"
+  ]
  },
  {
   "id": "T12-M6",
@@ -2060,7 +2666,14 @@
    "https://namu.wiki/w/%EB%A9%9C%EB%A6%AC%EC%98%A4%EB%8B%A4%EC%8A%A4",
    "https://namu.wiki/w/%EC%95%BC%EB%A7%88%EB%AA%A8%ED%86%A0%20%EA%B2%90%EB%A5%98%EC%82%AC%EC%9D%B4%20%EC%8B%9C%EA%B2%8C%EC%BF%A0%EB%8B%88"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "캐릭터",
+   "공식",
+   "연령",
+   "수치·계산",
+   "로어·배경"
+  ]
  },
  {
   "id": "T13-W2",
@@ -2083,7 +2696,14 @@
    "https://namu.wiki/w/%EC%9A%B0%EB%A7%88%EB%AC%B4%EC%8A%A4%EB%A9%94%20%ED%94%84%EB%A6%AC%ED%8B%B0%20%EB%8D%94%EB%B9%84",
    "https://namu.wiki/w/%EB%AA%85%EC%A1%B0:%20%EC%9B%8C%EB%8D%94%EB%A7%81%20%EC%9B%A8%EC%9D%B4%EB%B8%8C"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "서브컬처",
+   "주인공",
+   "호칭",
+   "수치·계산",
+   "수집형RPG"
+  ]
  },
  {
   "id": "T13-W1",
@@ -2106,7 +2726,14 @@
    "https://namu.wiki/w/%EB%B8%94%EB%A3%A8%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EC%8B%9C%EC%8A%A4%ED%85%9C",
    "https://bluearchive.wiki/wiki/Gameplay"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "블루",
+   "아카이브",
+   "상성",
+   "장갑",
+   "판정·상성"
+  ]
  },
  {
   "id": "T13-W3",
@@ -2129,7 +2756,14 @@
    "https://namu.wiki/w/%EC%9B%90%EC%8B%A0/%EC%9B%90%EC%86%8C%20%EB%B0%98%EC%9D%91",
    "https://genshin-impact.fandom.com/wiki/Elemental_Reaction"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "원신",
+   "원소",
+   "수집형RPG",
+   "서브컬처",
+   "핵심실전"
+  ]
  },
  {
   "id": "T13-M1",
@@ -2152,7 +2786,14 @@
    "https://namu.wiki/w/%EB%B8%94%EB%A3%A8%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EC%B4%9D%EB%A0%A5%EC%A0%84",
    "https://namu.wiki/w/%EB%B8%94%EB%A3%A8%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EC%A0%9C%EC%95%BD%ED%95%B4%EC%A0%9C%EA%B2%B0%EC%A0%84"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "블루",
+   "아카이브",
+   "총력전",
+   "전투",
+   "판정·상성"
+  ]
  },
  {
   "id": "T13-M3",
@@ -2175,7 +2816,14 @@
    "https://namu.wiki/w/%EC%A0%A0%EB%A0%88%EC%8A%A4%20%EC%A1%B4%20%EC%A0%9C%EB%A1%9C/%EC%8B%9C%EC%8A%A4%ED%85%9C",
    "https://zenless-zone-zero.fandom.com/wiki/Combat"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "젠레스",
+   "제로",
+   "속성",
+   "판정·상성",
+   "시스템·능력"
+  ]
  },
  {
   "id": "T13-M4",
@@ -2198,7 +2846,14 @@
    "https://namu.wiki/w/%EC%8A%B9%EB%A6%AC%EC%9D%98%20%EC%97%AC%EC%8B%A0:%20%EB%8B%88%EC%BC%80",
    "https://namu.wiki/w/%EB%A6%BC%EB%B2%84%EC%8A%A4%20%EC%BB%B4%ED%8D%BC%EB%8B%88/%EC%A0%84%ED%88%AC%20%EC%8B%9C%EC%8A%A4%ED%85%9C"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "서브컬처",
+   "고유",
+   "전투",
+   "기믹",
+   "판정·상성"
+  ]
  },
  {
   "id": "T13-M2",
@@ -2221,7 +2876,14 @@
    "https://genshin-impact.fandom.com/wiki/Vaporize",
    "https://genshin-impact.fandom.com/wiki/Melt"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "원신",
+   "증폭",
+   "반응",
+   "판정·상성",
+   "수집형RPG"
+  ]
  },
  {
   "id": "T13-M8",
@@ -2244,7 +2906,14 @@
    "https://namu.wiki/w/%EB%B8%94%EB%A3%A8%20%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/%EB%AA%A8%EC%A7%91",
    "https://namu.wiki/w/%EB%AA%85%EC%A1%B0:%20%EC%9B%8C%EB%8D%94%EB%A7%81%20%EC%9B%A8%EC%9D%B4%EB%B8%8C/%ED%8A%9C%EB%8B%9D"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "가챠",
+   "천장",
+   "맵·공간",
+   "유닛·로스터",
+   "수집형RPG"
+  ]
  },
  {
   "id": "T14-W3",
@@ -2267,7 +2936,14 @@
    "https://minecraft.fandom.com/wiki/Respawn_Anchor",
    "https://minecraft.fandom.com/wiki/Bed"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "차원별",
+   "정박기",
+   "판정·상성",
+   "샌드박스",
+   "생존·건축"
+  ]
  },
  {
   "id": "T14-W4",
@@ -2290,7 +2966,14 @@
    "https://minecraft.fandom.com/wiki/Nether_portal",
    "https://namu.wiki/w/%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8/%EC%B0%A8%EC%9B%90"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "네더",
+   "포털",
+   "좌표",
+   "변환",
+   "판정·상성"
+  ]
  },
  {
   "id": "T14-W1",
@@ -2313,7 +2996,14 @@
    "https://minecraft.fandom.com/wiki/Hay_Bale",
    "https://minecraft.fandom.com/wiki/Wolf"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "숨겨진",
+   "판정·상성",
+   "샌드박스",
+   "생존·건축",
+   "핵심실전"
+  ]
  },
  {
   "id": "T14-W2",
@@ -2336,7 +3026,14 @@
    "https://minecraft.fandom.com/wiki/Hunger",
    "https://minecraft.fandom.com/wiki/Golden_Carrot"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "포만감",
+   "허기",
+   "수치·계산",
+   "샌드박스",
+   "생존·건축"
+  ]
  },
  {
   "id": "T14-M4",
@@ -2359,7 +3056,14 @@
    "https://minecraft.fandom.com/wiki/Enchanting",
    "https://namu.wiki/w/%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8/%EB%A7%88%EB%B2%95%20%EB%B6%80%EC%97%AC"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "마법",
+   "부여",
+   "배타",
+   "아이템·빌드",
+   "판정·상성"
+  ]
  },
  {
   "id": "T14-M6",
@@ -2382,7 +3086,14 @@
    "https://minecraft.fandom.com/wiki/Villager",
    "https://namu.wiki/w/%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8/%EB%AA%B9/%EC%A3%BC%EB%AF%BC"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "주민",
+   "직업",
+   "블록",
+   "시스템·능력",
+   "샌드박스"
+  ]
  },
  {
   "id": "T14-M1",
@@ -2405,7 +3116,14 @@
    "https://minecraft.fandom.com/wiki/Difficulty#Regional_difficulty",
    "https://namu.wiki/w/%EB%A7%88%EC%9D%B8%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8/%EB%82%9C%EC%9D%B4%EB%8F%84"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "지역",
+   "난이도",
+   "판정·상성",
+   "샌드박스",
+   "생존·건축"
+  ]
  },
  {
   "id": "T14-M2",
@@ -2428,7 +3146,14 @@
    "https://minecraft.fandom.com/wiki/Lodestone",
    "https://minecraft.fandom.com/wiki/Redstone_Comparator"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "희귀",
+   "블록",
+   "조합법",
+   "교차",
+   "아이템·빌드"
+  ]
  },
  {
   "id": "T15-W1",
@@ -2452,7 +3177,14 @@
    "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%83%81%ED%83%9C%20%EC%9D%B4%EC%83%81"
   ],
   "note": "Fextralife Frostbite 및 나무위키 상태 이상 문서 교차 확인.",
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "상태",
+   "이상",
+   "수치·계산",
+   "판정·상성",
+   "소울라이크"
+  ]
  },
  {
   "id": "T15-W3",
@@ -2476,7 +3208,14 @@
    "https://namu.wiki/w/%EB%B3%84%20%EB%B6%80%EC%88%98%EB%8A%94%20%EB%9D%BC%EB%8B%A8"
   ],
   "note": "Fextralife 및 나무위키 라단 공략 조건 확인.",
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "데미갓",
+   "보스",
+   "유닛·로스터",
+   "소울라이크",
+   "프롬소프트"
+  ]
  },
  {
   "id": "T15-W2",
@@ -2500,7 +3239,14 @@
    "https://www.ign.com/articles/psa-shadow-of-the-erdtrees-scadutree-blessings-are-the-answer-to-elden-ring-dlcs-difficulty"
   ],
   "note": "Fextralife Scadutree Fragment 및 IGN 패치 1.12.2 분석 확인.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "DLC",
+   "가호",
+   "수치·계산",
+   "소울라이크",
+   "프롬소프트"
+  ]
  },
  {
   "id": "T15-M2",
@@ -2524,7 +3270,14 @@
    "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EB%8A%A5%EB%A0%A5%EC%B9%98"
   ],
   "note": "Fextralife Strength 문서의 양손 잡기 1.5배 공식 확인.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "스탯",
+   "보정",
+   "수치·계산",
+   "소울라이크",
+   "프롬소프트"
+  ]
  },
  {
   "id": "T15-M4",
@@ -2548,7 +3301,14 @@
    "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EB%8A%A5%EB%A0%A5%EC%B9%98"
   ],
   "note": "Fextralife Equip Load 구간표(30%/70%/100%) 확인.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "장비",
+   "회피",
+   "수치·계산",
+   "아이템·빌드",
+   "판정·상성"
+  ]
  },
  {
   "id": "T15-M7",
@@ -2572,7 +3332,14 @@
    "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%97%94%EB%94%A9"
   ],
   "note": "Fextralife Endings 및 미친 불 해제 조건 확인.",
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "엔딩",
+   "분기",
+   "로어·배경",
+   "소울라이크",
+   "프롬소프트"
+  ]
  },
  {
   "id": "T15-M3",
@@ -2596,7 +3363,14 @@
    "https://namu.wiki/w/%EC%97%98%EB%93%A0%20%EB%A7%81/%EC%84%A4%EC%A0%95"
   ],
   "note": "Fextralife Lore 및 나무위키 설정 문서 대조.",
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "로어",
+   "외신",
+   "로어·배경",
+   "소울라이크",
+   "프롬소프트"
+  ]
  },
  {
   "id": "T15-M1",
@@ -2620,7 +3394,14 @@
    "https://www.bandainamcoent.com/news/elden-ring-nightreign-how-to-unlock-the-dlc-content"
   ],
   "note": "반다이남코 공식 사이트 Nightreign 출시일 및 2025년 12월 DLC 공지 확인.",
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "파생작",
+   "업데이트",
+   "최신변화",
+   "역사·클래식",
+   "아이템·빌드"
+  ]
  },
  {
   "id": "T16-W1",
@@ -2643,7 +3424,14 @@
    "https://pzwiki.net/wiki/Vehicles",
    "https://namu.wiki/w/Project%20Zomboid/%EC%B0%A8%EB%9F%89"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "차량",
+   "직결",
+   "스킬",
+   "아이템·빌드",
+   "시스템·능력"
+  ]
  },
  {
   "id": "T16-W3",
@@ -2666,7 +3454,14 @@
    "https://pzwiki.net/wiki/Life_and_Living_TV",
    "https://namu.wiki/w/Project%20Zomboid/%EB%B0%A9%EC%86%A1"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "초반",
+   "TV",
+   "스킬",
+   "방송",
+   "수치·계산"
+  ]
  },
  {
   "id": "T16-W2",
@@ -2689,7 +3484,14 @@
    "https://pzwiki.net/wiki/Knox_Infection",
    "https://namu.wiki/w/Project%20Zomboid/%EA%B1%B4%EA%B0%95"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "좀비",
+   "상처",
+   "감염",
+   "확률",
+   "수치·계산"
+  ]
  },
  {
   "id": "T16-W4",
@@ -2712,7 +3514,14 @@
    "https://pzwiki.net/wiki/Plumbing",
    "https://namu.wiki/w/Project%20Zomboid/%EA%B1%B4%EC%B6%95"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "단수",
+   "배관",
+   "좀비생존",
+   "시뮬레이션",
+   "핵심실전"
+  ]
  },
  {
   "id": "T16-M1",
@@ -2735,7 +3544,14 @@
    "https://pzwiki.net/wiki/Generator",
    "https://namu.wiki/w/Project%20Zomboid/%EA%B0%80%EA%B5%AC"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "발전기",
+   "폭발",
+   "아이템·빌드",
+   "판정·상성",
+   "좀비생존"
+  ]
  },
  {
   "id": "T16-M4",
@@ -2758,7 +3574,14 @@
    "https://pzwiki.net/wiki/Knox_Country",
    "https://pzwiki.net/wiki/Louisville,_KY"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "켄터키",
+   "도시",
+   "랜드마크",
+   "아이템·빌드",
+   "로어·배경"
+  ]
  },
  {
   "id": "T16-M2",
@@ -2781,7 +3604,14 @@
    "https://pzwiki.net/wiki/Moodles",
    "https://namu.wiki/w/Project%20Zomboid/%EC%83%81%ED%83%9C%20%EC%9D%B4%EC%83%81"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "무들",
+   "전투",
+   "페널티",
+   "수치·계산",
+   "아이템·빌드"
+  ]
  },
  {
   "id": "T16-M3",
@@ -2804,7 +3634,14 @@
    "https://pzwiki.net/wiki/Traits",
    "https://namu.wiki/w/Project%20Zomboid/%ED%8A%B9%EC%84%B1"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "특성",
+   "Traits",
+   "아이템·빌드",
+   "시스템·능력",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T17-W1",
@@ -2827,7 +3664,14 @@
    "https://www.ign.com/wikis/slay-the-spire-2/Characters",
    "https://namu.wiki/w/Slay%20the%20Spire%202"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "슬더스",
+   "캐릭터",
+   "로스터",
+   "최신변화",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T17-W3",
@@ -2850,7 +3694,14 @@
    "https://slaythespire-2.com/",
    "https://namu.wiki/w/Slay%20the%20Spire%202"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "취약",
+   "약화",
+   "중독",
+   "수치·계산",
+   "판정·상성"
+  ]
  },
  {
   "id": "T17-W2",
@@ -2873,7 +3724,14 @@
    "https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/SlayTheSpireII",
    "https://namu.wiki/w/Slay%20the%20Spire%202/%EC%9D%B4%EB%B2%A4%ED%8A%B8"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "슬더스",
+   "멀티플레이",
+   "최신변화",
+   "역사·클래식",
+   "판정·상성"
+  ]
  },
  {
   "id": "T17-W4",
@@ -2896,7 +3754,13 @@
    "https://namu.wiki/w/Slay%20the%20Spire%202/%EA%B3%A0%EB%8C%80%EC%9D%98%20%EC%A1%B4%EC%9E%AC",
    "https://slaythespire2.net/"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "덱빌딩",
+   "슬더스2",
+   "핵심실전",
+   "지식대결"
+  ]
  },
  {
   "id": "T17-M2",
@@ -2919,7 +3783,14 @@
    "https://namu.wiki/w/Slay%20the%20Spire%202/%EB%A6%AC%EC%A0%A0%ED%8A%B8",
    "https://slaythespire-2.com/"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "리젠트",
+   "최신변화",
+   "판정·상성",
+   "유닛·로스터",
+   "덱빌딩"
+  ]
  },
  {
   "id": "T17-M3",
@@ -2942,7 +3813,14 @@
    "https://namu.wiki/w/Slay%20the%20Spire%202/%EC%9C%A0%EB%AC%BC",
    "https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/SlayTheSpireII"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "인챈트",
+   "퀘스트",
+   "신규",
+   "최신변화",
+   "덱빌딩"
+  ]
  },
  {
   "id": "T17-M1",
@@ -2965,7 +3843,14 @@
    "https://www.ign.com/wikis/slay-the-spire-2/Characters",
    "https://namu.wiki/w/Slay%20the%20Spire%202/%EB%84%A4%ED%81%AC%EB%A1%9C%EB%B0%94%EC%9D%B8%EB%8D%94"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "네크로바인더",
+   "파멸",
+   "최신변화",
+   "판정·상성",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T17-M4",
@@ -2988,7 +3873,14 @@
    "https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/SlayTheSpireII",
    "https://slaythespire-2.com/"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "슬더스",
+   "최신변화",
+   "덱빌딩",
+   "슬더스2",
+   "고인물컷"
+  ]
  },
  {
   "id": "T18-W1",
@@ -3011,7 +3903,14 @@
    "https://rainbowsix.fandom.com/wiki/Bandit",
    "https://rainbowsix.fandom.com/wiki/Kaid"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "전류",
+   "하드브리칭",
+   "상성",
+   "판정·상성",
+   "택티컬FPS"
+  ]
  },
  {
   "id": "T18-W3",
@@ -3034,7 +3933,14 @@
    "https://rainbowsix.fandom.com/wiki/707th_SMB",
    "https://rainbowsix.fandom.com/wiki/BOSG.12.2"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "한국",
+   "707특임단",
+   "총기",
+   "아이템·빌드",
+   "택티컬FPS"
+  ]
  },
  {
   "id": "T18-W2",
@@ -3057,7 +3963,14 @@
    "https://rainbowsix.fandom.com/wiki/FBI_SWAT",
    "https://rainbowsix.fandom.com/wiki/Valkyrie"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "오리지널",
+   "CTU",
+   "국적",
+   "역사·클래식",
+   "로어·배경"
+  ]
  },
  {
   "id": "T18-M1",
@@ -3080,7 +3993,14 @@
    "https://rainbowsix.fandom.com/wiki/Chalet",
    "https://rainbowsix.fandom.com/wiki/Coastline"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "수직",
+   "지하층",
+   "맵·공간",
+   "택티컬FPS",
+   "공방전술"
+  ]
  },
  {
   "id": "T18-M2",
@@ -3103,7 +4023,14 @@
    "https://rainbowsix.fandom.com/wiki/Kafe_Dostoyevsky",
    "https://rainbowsix.fandom.com/wiki/Consulate"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "전장",
+   "국가",
+   "역사·클래식",
+   "수치·계산",
+   "맵·공간"
+  ]
  },
  {
   "id": "T18-M5",
@@ -3126,7 +4053,14 @@
    "https://rainbowsix.fandom.com/wiki/AK-12",
    "https://rainbowsix.fandom.com/wiki/R4-C"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "시그니처",
+   "총기",
+   "오퍼",
+   "아이템·빌드",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T18-M3",
@@ -3149,7 +4083,14 @@
    "https://rainbowsix.fandom.com/wiki/Mute",
    "https://rainbowsix.fandom.com/wiki/Maverick"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "뮤트",
+   "재머",
+   "판정·상성",
+   "택티컬FPS",
+   "공방전술"
+  ]
  },
  {
   "id": "T18-M4",
@@ -3172,7 +4113,14 @@
    "https://rainbowsix.fandom.com/wiki/Wamai",
    "https://rainbowsix.fandom.com/wiki/J%C3%A4ger"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "와마이",
+   "투사체",
+   "판정·상성",
+   "유닛·로스터",
+   "택티컬FPS"
+  ]
  },
  {
   "id": "T19-W4",
@@ -3195,7 +4143,14 @@
    "https://wiki.leagueoflegends.com/en-us/TFT:Shared_Draft",
    "https://namu.wiki/w/%EC%A0%84%EB%9E%B5%EC%A0%81%20%ED%8C%80%20%EC%A0%84%ED%88%AC"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "공동",
+   "선택",
+   "초밥집",
+   "판정·상성",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T19-W1",
@@ -3218,7 +4173,14 @@
    "https://wiki.leagueoflegends.com/en-us/TFT:Champion_pool",
    "https://namu.wiki/w/%EC%A0%84%EB%9E%B5%EC%A0%81%20%ED%8C%80%20%EC%A0%84%ED%88%AC"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "기물",
+   "총량",
+   "사이즈",
+   "수치·계산",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T19-W2",
@@ -3241,7 +4203,14 @@
    "https://namu.wiki/w/%EC%A0%84%EB%9E%B5%EC%A0%81%20%ED%8C%80%20%EC%A0%84%ED%88%AC/%EC%82%AD%EC%A0%9C%EB%90%9C%20%EC%95%84%EC%9D%B4%ED%85%9C/%EC%84%B8%ED%8A%B8%207~14",
    "https://lolchess.gg/items/set1/guide?type=normal"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "삭제된",
+   "추억의",
+   "아이템",
+   "역사·클래식",
+   "아이템·빌드"
+  ]
  },
  {
   "id": "T19-M1",
@@ -3264,7 +4233,14 @@
    "https://namu.wiki/w/%EC%A0%84%EB%9E%B5%EC%A0%81%20%ED%8C%80%20%EC%A0%84%ED%88%AC/%EC%84%B8%ED%8A%B8%201",
    "https://lolchess.gg/synergies/set1"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "세트",
+   "근본",
+   "시너지",
+   "역사·클래식",
+   "시스템·능력"
+  ]
  },
  {
   "id": "T19-M4",
@@ -3287,7 +4263,14 @@
    "https://wiki.leagueoflegends.com/en-us/TFT:Augments",
    "https://namu.wiki/w/%EC%A0%84%EB%9E%B5%EC%A0%81%20%ED%8C%80%20%EC%A0%84%ED%88%AC/%EC%A6%9D%EA%B0%95"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "클래식",
+   "증강체",
+   "역사·클래식",
+   "시스템·능력",
+   "오토배틀러"
+  ]
  },
  {
   "id": "T19-M5",
@@ -3310,7 +4293,14 @@
    "https://namu.wiki/w/%EC%A0%84%EB%9E%B5%EC%A0%81%20%ED%8C%80%20%EC%A0%84%ED%88%AC",
    "https://lolchess.gg/"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "챔피언",
+   "시너지",
+   "역사·클래식",
+   "시스템·능력",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T19-M2",
@@ -3333,7 +4323,14 @@
    "https://wiki.leagueoflegends.com/en-us/TFT:Champion_pool",
    "https://namu.wiki/w/%EC%A0%84%EB%9E%B5%EC%A0%81%20%ED%8C%80%20%EC%A0%84%ED%88%AC"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "5코스트",
+   "견제",
+   "수학",
+   "수치·계산",
+   "오토배틀러"
+  ]
  },
  {
   "id": "T19-M3",
@@ -3356,7 +4353,14 @@
    "https://wiki.leagueoflegends.com/en-us/TFT:Champion_Duplicator",
    "https://wiki.leagueoflegends.com/en-us/TFT:Gold"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "판매",
+   "환급",
+   "판정·상성",
+   "유닛·로스터",
+   "오토배틀러"
+  ]
  },
  {
   "id": "T20-W4",
@@ -3379,7 +4383,14 @@
    "https://pokemon.fandom.com/ko/wiki/%ED%83%80%EC%9E%85_%EC%83%81%EC%84%B1%ED%91%9C",
    "https://bulbapedia.bulbagarden.net/wiki/Normal_(type)"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "복합",
+   "타입",
+   "0배",
+   "무효화",
+   "판정·상성"
+  ]
  },
  {
   "id": "T20-M6",
@@ -3402,7 +4413,14 @@
    "https://namu.wiki/w/600%EC%A1%B1",
    "https://bulbapedia.bulbagarden.net/wiki/Pseudo-legendary_Pok%C3%A9mon"
   ],
-  "diff": "쉬움"
+  "diff": "쉬움",
+  "tags": [
+   "1~6세대",
+   "600족",
+   "계보",
+   "역사·클래식",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T20-W1",
@@ -3425,7 +4443,14 @@
    "https://namu.wiki/w/%ED%8F%AC%EC%BC%93%EB%AA%AC%EC%8A%A4%ED%84%B0(%ED%8F%AC%EC%BC%93%EB%AA%AC%EC%8A%A4%ED%84%B0)/%EB%8A%A5%EB%A0%A5%EC%B9%98",
    "https://pokemon.fandom.com/ko/wiki/%EC%97%90%EC%8A%A4%ED%8D%BC_(%ED%83%80%EC%9E%85)"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "버그",
+   "단일",
+   "특수",
+   "스탯",
+   "역사·클래식"
+  ]
  },
  {
   "id": "T20-W2",
@@ -3448,7 +4473,14 @@
    "https://en.wikipedia.org/wiki/Rhydon",
    "https://en.wikipedia.org/wiki/Mew_(Pok%C3%A9mon)"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "포켓몬",
+   "개발사",
+   "역사·클래식",
+   "외부·비화",
+   "유닛·로스터"
+  ]
  },
  {
   "id": "T20-M3",
@@ -3471,7 +4503,14 @@
    "https://bulbapedia.bulbagarden.net/wiki/Priority",
    "https://namu.wiki/w/%EC%9A%B0%EC%84%A0%EB%8F%84"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "선공기",
+   "우선도",
+   "유닛·로스터",
+   "턴제RPG",
+   "배틀·상성"
+  ]
  },
  {
   "id": "T20-M4",
@@ -3494,7 +4533,14 @@
    "https://namu.wiki/w/%EC%84%B1%EA%B2%A9(%ED%8F%AC%EC%BC%93%EB%AA%AC%EC%8A%A4%ED%84%B0)",
    "https://bulbapedia.bulbagarden.net/wiki/Sandstorm_(weather_condition)"
   ],
-  "diff": "보통"
+  "diff": "보통",
+  "tags": [
+   "성격",
+   "개체",
+   "노력치",
+   "날씨",
+   "수치·계산"
+  ]
  },
  {
   "id": "T20-M1",
@@ -3517,7 +4563,14 @@
    "https://namu.wiki/w/%ED%8F%AC%EC%BC%93%EB%AA%AC%EC%8A%A4%ED%84%B0/%ED%83%80%EC%9E%85",
    "https://bulbapedia.bulbagarden.net/wiki/Damage_category"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "3세대",
+   "4세대",
+   "물특",
+   "분화",
+   "턴제RPG"
+  ]
  },
  {
   "id": "T20-M2",
@@ -3540,6 +4593,13 @@
    "https://bulbapedia.bulbagarden.net/wiki/Stealth_Rock_(move)",
    "https://namu.wiki/w/%EC%8A%A4%ED%85%94%EC%8A%A4%EB%A1%9D"
   ],
-  "diff": "어려움"
+  "diff": "어려움",
+  "tags": [
+   "스텔스록",
+   "장판",
+   "데미지",
+   "수치·계산",
+   "턴제RPG"
+  ]
  }
 ]
