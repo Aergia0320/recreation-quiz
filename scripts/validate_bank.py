@@ -175,7 +175,7 @@ def check_random(questions, label='random'):
             warn(label, 'ansIdx 분포가 고르지 않음 %s' % dict(idx_counter))
 
 
-def check_topic(questions, label='topic', expect_per_topic=8):
+def check_topic(questions, label='topic', expect_per_topic=14):
     ids = Counter(q.get('id') for q in questions)
     for i, c in ids.items():
         if c > 1:
@@ -208,7 +208,11 @@ def check_topic(questions, label='topic', expect_per_topic=8):
         tag = 'T%s %s' % (tid, name)
         if len(qs) != expect_per_topic:
             err(tag, '문항 수 %d (기대 %d)' % (len(qs), expect_per_topic))
-        if expect_per_topic == 8:
+        if expect_per_topic == 14:
+            dc = Counter(q.get('diff') for q in qs)
+            if (dc.get('쉬움', 0), dc.get('보통', 0), dc.get('어려움', 0)) != (4, 6, 4):
+                err(tag, '난이도 구성 쉬움%d/보통%d/어려움%d (기대 4/6/4)' % (dc.get('쉬움', 0), dc.get('보통', 0), dc.get('어려움', 0)))
+        elif expect_per_topic == 8:
             dc = Counter(q.get('diff') for q in qs)
             if (dc.get('쉬움', 0), dc.get('보통', 0), dc.get('어려움', 0)) != (2, 4, 2):
                 err(tag, '난이도 구성 쉬움%d/보통%d/어려움%d (기대 2/4/2)' % (dc.get('쉬움', 0), dc.get('보통', 0), dc.get('어려움', 0)))
@@ -216,7 +220,8 @@ def check_topic(questions, label='topic', expect_per_topic=8):
         if len(set(subs)) != len(subs):
             err(tag, '세부 영역(sub) 중복: %s' % subs)
         idc = Counter(q.get('ansIdx') for q in qs)
-        if idc and max(idc.values()) > 3:
+        max_allowed = 4 if expect_per_topic >= 12 else 3
+        if idc and max(idc.values()) > max_allowed:
             err(tag, 'ansIdx 쏠림 %s' % dict(idc))
         if len(qs) >= 6 and len(idc) < 4:
             warn(tag, 'ansIdx가 4가지 모두 나오지 않음 %s' % dict(idc))
@@ -229,11 +234,11 @@ def check_candidates(files):
     for f in files:
         data = json.load(open(f, encoding='utf-8'))
         name = os.path.basename(f)
-        if len(data) != 12:
-            err(name, '후보 수 %d (기대 12)' % len(data))
+        if len(data) != 14:
+            err(name, '후보 수 %d (기대 14)' % len(data))
         sel = [q for q in data if q.get('selected')]
-        if len(sel) != 8:
-            err(name, 'selected 수 %d (기대 8)' % len(sel))
+        if len(sel) != 14:
+            err(name, 'selected 수 %d (기대 14)' % len(sel))
         # 후보 전체 기본 검사 (선택분만 엄격한 구조 검사)
         for q in data:
             qid = q.get('id', '?')
@@ -252,7 +257,7 @@ def check_candidates(files):
                     warn(qid, 'sources(출처 URL) 2개 미만')
         allsel.extend(sel)
     if allsel:
-        check_topic(allsel, 'candidates-selected', expect_per_topic=8)
+        check_topic(allsel, 'candidates-selected', expect_per_topic=14)
 
 
 def main():

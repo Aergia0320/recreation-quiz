@@ -956,6 +956,7 @@ function bindDynamicEvents() {
       setTopicQuestionDifficulty(qid, lv);
     });
     root.querySelectorAll('[data-toggle-topic-disabled]').forEach(b => b.onclick = () => toggleTopicQuestionDisabled(b.dataset.toggleTopicDisabled));
+    bindClick('btn-reshuffle-topic-pool', () => reshuffleTopicPool());
 
     // Bank Filters & Pagination
     root.querySelectorAll('[data-bank-tab]').forEach(b => b.onclick = () => { state.bankTab = b.dataset.bankTab; state.bankVisibleCount = 60; renderAll(); });

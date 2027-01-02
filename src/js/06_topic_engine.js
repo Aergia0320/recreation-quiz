@@ -33,6 +33,58 @@ function getTopicVotePairObjs() {
   }).filter(Boolean);
 }
 
+// Sample a balanced 8-question session pool (2 쉬움 + 4 보통 + 2 어려움) from active topic bank
+function buildBalancedTopicSessionPool(topicId) {
+  const active = getActiveQuestionsForTopic(topicId);
+  if (active.length <= 8) return active.map(q => q.id);
+
+  const shuffle = arr => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const byDiff = { '쉬움': [], '보통': [], '어려움': [] };
+  active.forEach(q => {
+    const d = getTopicDiff(q);
+    (byDiff[d] || byDiff['보통']).push(q);
+  });
+
+  const picked = [];
+  const used = new Set();
+  const take = (list, count) => {
+    for (const q of shuffle(list)) {
+      if (picked.length >= 8 || count <= 0) break;
+      if (!used.has(q.id)) {
+        used.add(q.id);
+        picked.push(q);
+        count--;
+      }
+    }
+  };
+  take(byDiff['쉬움'], 2);
+  take(byDiff['보통'], 4);
+  take(byDiff['어려움'], 2);
+  // Graceful fallback if custom topic has fewer questions in any tier
+  if (picked.length < 8) {
+    take(active, 8 - picked.length);
+  }
+  const rank = { '쉬움': 0, '보통': 1, '어려움': 2 };
+  picked.sort((a, b) => (rank[getTopicDiff(a)] ?? 1) - (rank[getTopicDiff(b)] ?? 1));
+  return picked.map(q => q.id);
+}
+
+function reshuffleTopicPool() {
+  if (state.topicActiveId == null || state.topicPhase !== 'setup' || (state.topicPlayedCount || 0) > 0) return;
+  state.topicPool = buildBalancedTopicSessionPool(state.topicActiveId);
+  playSfx('click');
+  showToast('🎲 세션 8문항 풀(쉬움2·보통4·어려움2)을 다시 뽑았습니다!', 'info');
+  saveState(true);
+  renderSmart();
+}
+
 // Host 1-click inline difficulty / active pool management
 function setTopicQuestionDifficulty(qId, newDiff) {
   if (!['쉬움', '보통', '어려움'].includes(newDiff)) return;
@@ -44,7 +96,7 @@ function setTopicQuestionDifficulty(qId, newDiff) {
   if (state.fbUrl && fbConnected) fbWriteGlobal(`topicOverrides/${q.id}`, state.topicOverrides[q.id]);
   // Refresh active topicPool ordering if currently in setup of this topic
   if (state.topicActiveId != null && String(q.topicId) === String(state.topicActiveId) && state.topicPhase === 'setup' && (state.topicPlayedCount || 0) === 0) {
-    state.topicPool = getActiveQuestionsForTopic(state.topicActiveId).slice(0, 8).map(x => x.id);
+    state.topicPool = buildBalancedTopicSessionPool(state.topicActiveId);
   }
   playSfx('click');
   saveState(true);
@@ -58,7 +110,7 @@ function toggleTopicQuestionDisabled(qId) {
   state.topicOverrides[q.id] = Object.assign({}, state.topicOverrides[q.id] || {}, q);
   if (state.fbUrl && fbConnected) fbWriteGlobal(`topicOverrides/${q.id}`, state.topicOverrides[q.id]);
   if (state.topicActiveId != null && String(q.topicId) === String(state.topicActiveId) && state.topicPhase === 'setup' && (state.topicPlayedCount || 0) === 0) {
-    state.topicPool = getActiveQuestionsForTopic(state.topicActiveId).slice(0, 8).map(x => x.id);
+    state.topicPool = buildBalancedTopicSessionPool(state.topicActiveId);
   }
   playSfx('click');
   saveState(true);
@@ -87,7 +139,7 @@ function selectTopicToPlay(topicId) {
     if (typeof openEditModal === 'function') openEditModal('topic', null, info.name);
     return;
   }
-  const pool = qs.slice(0, 8).map(q => q.id);
+  const pool = buildBalancedTopicSessionPool(topicId);
   const maxRounds = Math.min(4, Math.max(1, Math.floor(pool.length / 2) || pool.length));
 
   state.topicActiveId = topicId;

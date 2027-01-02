@@ -825,9 +825,14 @@ function renderHostTopicConsole() {
 
             <!-- Inline 8-Question Pool Preview & Quick Difficulty Override -->
             <div class="surface-inset rounded-2xl p-3 space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold">📚 이 주제 탑재 풀 (${(state.topicPool || []).length}문항 · 난이도 즉시 변경 가능)</span>
-                <span class="text-[11px]" style="color:var(--text-muted);">쉬움→보통→어려움 순으로 2장씩 투표</span>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold">📚 이번 세션 추출 풀 (${(state.topicPool || []).length}장 / 전체 ${getActiveQuestionsForTopic(state.topicActiveId).length}문항)</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px]" style="color:var(--text-muted);">쉬움2·보통4·어려움2 순으로 2장씩 투표</span>
+                  ${(state.topicPlayedCount || 0) === 0 && getActiveQuestionsForTopic(state.topicActiveId).length > 8 ? `
+                    <button id="btn-reshuffle-topic-pool" class="btn-secondary px-2 py-0.5 rounded-lg text-[11px] font-bold">🎲 8장 다시 뽑기</button>
+                  ` : ''}
+                </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 ${(state.topicPool || []).map(qid => {
@@ -934,7 +939,7 @@ function renderHostTopicGrid() {
     <div class="space-y-4 animate-enter">
       <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="stamp-badge" style="color: var(--accent);">TOPIC ARENA · ${topics.length} TOPICS · 8문항 중 4라운드 투표</span>
+          <span class="stamp-badge" style="color: var(--accent);">TOPIC ARENA · ${topics.length} TOPICS · 14문항 중 8장 추출 → 4라운드 투표</span>
           <h2 class="font-serif-kr font-bold text-xl mt-1">고인물 주제 퀴즈 보드 (완료 ${completed.size} / ${topics.length})</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">

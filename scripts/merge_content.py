@@ -57,14 +57,14 @@ def merge_topics():
     n_cands_total = sum(len(json.load(open(f, encoding='utf-8'))) for f in files)
     n_active_total = sum(sum(1 for q in json.load(open(f, encoding='utf-8')) if q.get('selected')) for f in files)
     report_lines = [
-        f'# QUIZ ATELIER v27 — {n_topics}개 주제 퀴즈 전체 후보 리포트 ({n_cands_total}문항 → 탑재 {n_active_total}문항)',
+        f'# QUIZ ATELIER v27 — {n_topics}개 주제 퀴즈 전체 리포트 ({n_cands_total}문항 / 전 문항 탑재 {n_active_total}문항)',
         '',
-        '> 각 주제별 **탑재 8문항(쉬움 2 · 보통 4 · 어려움 2)**에서 **라운드당 2장 중 1장을 출전 대표 3인이 투표**해 총 **4라운드**를 진행합니다. (나머지 4문항은 예비 후보)',
+        '> 각 주제별 **탑재 14문항(쉬움 4 · 보통 6 · 어려움 4)** 중 매 세션 **균형 8문항 풀(쉬움 2 · 보통 4 · 어려움 2)**을 무작위 추출하고, **라운드당 2장 중 1장을 출전 대표 3인이 투표**해 총 **4라운드**를 진행합니다.',
         '> 모든 문항은 순수 4지선다(ㄱ·ㄴ·ㄷ·표 금지), 웹 2출처 이상 교차 검증을 거쳤습니다. (주제 퀴즈 전 문항 힌트 없음)',
         '',
         '## 요약 목차',
         '',
-        '| No | 주제 | 후보 수 | 탑재 8문항 (쉬움 2 · 보통 4 · 어려움 2) | 세부 영역 분산 |',
+        '| No | 주제 | 문항 수 | 탑재 14문항 (쉬움 4 · 보통 6 · 어려움 4) | 세부 영역 분산 |',
         '| :-: | :--- | :-: | :--- | :--- |',
     ]
 

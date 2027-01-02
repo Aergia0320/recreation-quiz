@@ -275,7 +275,7 @@
    "https://adulting.gwanho.com/guides/military/reserve-forces",
    "https://namu.wiki/w/%EC%98%88%EB%B9%84%EA%B5%B0/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD/%ED%9B%88%EB%A0%A8/%EA%B8%B0%EA%B0%84"
   ],
-  "selected": false,
+  "selected": true,
   "note": "예비군 교육훈련 훈령 기준 5~6년차 기본 8h+작계 12h=20h, 보충역 동원지정 제외, 5급 전시근로역 예비군 면제·민방위 편성 교차검증 완료.",
   "diff": "쉬움",
   "tags": [
@@ -307,7 +307,7 @@
    "https://ko.wikipedia.org/wiki/K2_%ED%9D%91%ED%91%9C",
    "https://www.korea.kr/news/policyNewsView.do?newsId=148974973"
   ],
-  "selected": false,
+  "selected": true,
   "note": "장보고-III Batch-II(장영실함·2026 서희함, 3600톤급·VLS 10셀), K2(55구경장·3명), K9(5명), KF-21 양산 1호기(2026 공군 인도) 교차검증 완료.",
   "diff": "보통",
   "tags": [
@@ -339,7 +339,7 @@
    "https://www.munhwa.com/article/11515636",
    "https://namu.wiki/w/%ED%95%B4%EA%B5%B0%20%ED%95%B4%EB%82%9C%EA%B5%AC%EC%A1%B0%EC%A0%84%EB%8C%80"
   ],
-  "selected": false,
+  "selected": true,
   "note": "2025년 7월 1일 해병대 특수수색여단 창설(대령 지휘·사령부 직할), SSU 해군특수전전단 예하, 공군 SART vs CCT 구분 교차검증 완료.",
   "diff": "보통",
   "tags": [
@@ -371,7 +371,7 @@
    "https://www.newspim.com/news/view/20251202000682",
    "https://namu.wiki/w/%EA%B5%AD%EB%B0%A9%EA%B0%9C%ED%98%81%202.0"
   ],
-  "selected": false,
+  "selected": true,
   "note": "2020.12.1 보병연대→보병여단(대령 지휘·포병대 개편) 및 2025.12.1 제28보병사단 공식 해체 이데일리·뉴스핌·나무위키 교차검증 완료.",
   "diff": "어려움",
   "tags": [
@@ -380,6 +380,66 @@
    "국방개혁",
    "최신변화",
    "국방·병영"
+  ]
+ },
+ {
+  "id": "T09-M9",
+  "topicId": 9,
+  "tier": "warm",
+  "diff": "쉬움",
+  "selected": true,
+  "sub": "병역판정 신체등급 기준",
+  "q": "병무청 병역판정검사 신체등급(1~7급)과 기본 병역처분 기준의 연결이 올바르지 않은 것은?",
+  "opts": [
+   "1~3급 — 현역병 입영 대상",
+   "4급 — 보충역 (사회복무요원 등)",
+   "5급 — 전시근로역 (평시 입영 면제·전시 근로 소집)",
+   "7급 — 완전 병역면제 (영구 소집 제외)"
+  ],
+  "ansIdx": 3,
+  "hint": "",
+  "exp": "완전 병역면제는 '6급'이며, '7급'은 치료 기간이 필요해 당장 판정하기 어려운 경우 내리는 '재신체검사 대상' 등급이다. 1~3급 현역, 4급 보충역, 5급 전시근로역은 모두 현행 병역법 기준과 일치한다.",
+  "sources": [
+   "https://www.mma.go.kr/contents.do?mc=mma0000728",
+   "https://namu.wiki/w/%EB%B3%91%EC%97%AD%ED%8C%90%EC%A0%95%EA%B2%80%EC%82%AC"
+  ],
+  "topic": "한국 군대",
+  "tags": [
+   "병역판정",
+   "신체등급",
+   "기준",
+   "판정·상성",
+   "국방·병영"
+  ]
+ },
+ {
+  "id": "T09-M10",
+  "topicId": 9,
+  "tier": "main",
+  "diff": "어려움",
+  "selected": true,
+  "sub": "진돗개·데프콘·워치콘",
+  "q": "한반도 안보 위기 시 발령되는 3대 경보 체계(진돗개·데프콘·워치콘)의 단계·의미 설명 중 틀린 것은?",
+  "opts": [
+   "진돗개는 국지도발·대간첩 대비태세로 셋→둘→하나 순으로 격상",
+   "진돗개 하나가 발령되면 평시 일상 근무로 복귀하는 해제 단계다",
+   "워치콘(WATCHCON)은 대북 정보감시태세로 5→1단계로 격상된다",
+   "데프콘(DEFCON)은 숫자가 낮을수록 위급하며 1단계가 전시다"
+  ],
+  "ansIdx": 1,
+  "hint": "",
+  "exp": "진돗개는 평시 '셋' → 침투 예상·발생 시 '둘' → 실제 교전·전면 출동 최고 경계 단계인 '하나' 순으로 숫자가 작아질수록 위급해진다. 데프콘(전투준비태세)과 워치콘(정보감시태세) 역시 숫자가 낮을수록 위험도가 높다.",
+  "sources": [
+   "https://namu.wiki/w/%EC%A7%84%EB%8F%97%EA%B0%9C",
+   "https://namu.wiki/w/%EB%8D%B0%ED%94%84%EC%BD%98"
+  ],
+  "topic": "한국 군대",
+  "tags": [
+   "데프콘",
+   "워치콘",
+   "국방·병영",
+   "복무상식",
+   "고인물컷"
   ]
  }
 ]

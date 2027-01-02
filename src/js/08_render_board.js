@@ -458,7 +458,7 @@ function renderBoardTopicStage() {
       <div class="h-full flex flex-col gap-3 overflow-hidden">
         <div class="flex items-center justify-between gap-4 px-2">
           <div>
-            <span class="stamp-badge text-sm" style="color:var(--accent);">🔥 고인물 주제 퀴즈 · ${topics.length}개 분야 · 8문항 중 4라운드</span>
+            <span class="stamp-badge text-sm" style="color:var(--accent);">🔥 고인물 주제 퀴즈 · ${topics.length}개 분야 · 14문항 중 8장 추출 → 4라운드</span>
             <h1 class="font-black text-3xl xl:text-4xl mt-0.5">도전할 주제를 선택하세요!</h1>
           </div>
           <div class="surface-card rounded-2xl px-5 py-2.5 text-center shrink-0" style="border: 2.5px solid ${TEAM_COLORS[pickTeam].hex};">

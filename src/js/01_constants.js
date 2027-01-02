@@ -414,7 +414,7 @@ function loadState() {
       if (!merged.questions || merged.questions.length < (typeof DEFAULT_QUESTIONS !== 'undefined' ? DEFAULT_QUESTIONS.length : 0) || merged.questions.some(q => !Array.isArray(q.tags) || q.tags.length < 4)) {
         merged.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
       }
-      if (!merged.topicQuestions || merged.topicQuestions.length !== (typeof DEFAULT_TOPIC_QUESTIONS !== 'undefined' ? DEFAULT_TOPIC_QUESTIONS.length : 0) || merged.topicQuestions.some(q => q.topicId === 11 || !q.diff || !Array.isArray(q.tags) || !q.tags.length)) {
+      if (!merged.topicQuestions || merged.topicQuestions.length < (typeof DEFAULT_TOPIC_QUESTIONS !== 'undefined' ? DEFAULT_TOPIC_QUESTIONS.length : 0) || merged.topicQuestions.some(q => q.topicId === 11 || !q.diff || !Array.isArray(q.tags) || !q.tags.length)) {
         merged.topicQuestions = JSON.parse(JSON.stringify(DEFAULT_TOPIC_QUESTIONS));
       }
       if (!merged.acePicks) merged.acePicks = { A: null, B: null, C: null };

@@ -247,7 +247,7 @@
   "topic": "J-POP",
   "tier": "warm",
   "sub": "일본 레코드 대상 4연패",
-  "selected": false,
+  "selected": true,
   "q": "2023~2026년 일본 레코드 대상에서 사상 첫 4연패를 달성한 Mrs. GREEN APPLE의 연도별 수상곡 중 틀린 것은?",
   "opts": [
    "2023년: 〈케세라세라〉",
@@ -277,14 +277,14 @@
   "topicId": 6,
   "topic": "J-POP",
   "tier": "main",
-  "selected": false,
+  "selected": true,
   "sub": "요네즈 켄시 멀티 창작사",
   "q": "보카로P '하치' 시절을 포함한 요네즈 켄시의 음악·창작 이력 설명 중 틀린 것은?",
   "opts": [
    "보카로P '하치' 명의로 〈마트료시카〉·〈모래의 행성〉을 남겼다",
    "〈Lemon〉은 〈언내추럴〉 주제가로 빌보드 재팬 2년 연속 1위다",
    "정규 음반 재킷 일러스트는 데뷔부터 모두 전문 외주 화가에게 맡겼다",
-   "정규 5집 〈STRAY SHEEP〉으로 오리콘·빌보드 밀리언셀러를 달성했다"
+   "정규 5집 〈STRAY SHEEP〉으로 오리콘·빌보드 밀리언 달성"
   ],
   "ansIdx": 2,
   "hint": "",
@@ -308,7 +308,7 @@
   "topic": "J-POP",
   "tier": "main",
   "sub": "King Gnu 대표곡·별칭",
-  "selected": false,
+  "selected": true,
   "q": "King Gnu의 대표곡 〈一途(이치즈)〉, 〈逆夢(사카유메)〉, 〈飛行艇(히코테이)〉 중 드라마·광고 등 애니메이션 타이업이 아닌 곡은?",
   "opts": [
    "〈一途〉",
@@ -339,13 +339,13 @@
   "topic": "J-POP",
   "tier": "main",
   "sub": "글로벌 스트리밍 차트",
-  "selected": false,
+  "selected": true,
   "q": "빌보드 재팬 해외 차트(Japan Songs)와 글로벌 스트리밍 기록 설명 중 옳은 것은?",
   "opts": [
-   "2025년 연간 해외 랭킹에서 〈Bling-Bang〉이 〈오토노케〉를 제쳤다",
-   "imase 〈NIGHT DANCER〉는 해외 일본곡 차트 1위 기록이 없다",
-   "tuki. 〈만찬가〉는 2024년 빌보드 재팬 연간 Hot 100 1위였다",
-   "Creepy Nuts 〈오토노케〉가 2025년 글로벌 차트 5개국 1위를 했다"
+   "2025년 연간 해외 차트에서 〈Bling-Bang〉이 〈오토노케〉 제압",
+   "imase 〈NIGHT DANCER〉는 해외 일본곡 차트 1위 기록 없음",
+   "tuki. 〈만찬가〉는 2024년 빌보드 재팬 연간 Hot 100 1위",
+   "Creepy Nuts 〈오토노케〉가 2025년 글로벌 차트 5개국 1위"
   ],
   "ansIdx": 3,
   "hint": "",
@@ -358,9 +358,70 @@
   "diff": "어려움",
   "tags": [
    "스트리밍",
+   "차트",
    "외부·비화",
    "일본음악",
-   "고인물컷"
+   "차트·라이브"
+  ]
+ },
+ {
+  "id": "T06-M9",
+  "topicId": 6,
+  "tier": "warm",
+  "diff": "쉬움",
+  "selected": true,
+  "sub": "유튜브 역대 조회수 TOP5",
+  "q": "2026년 말 기준 유튜브 J-POP 공식 MV 조회수 1~4위가 〈Lemon〉·〈쏘아올린 불꽃〉·〈아이돌〉·〈Pretender〉일 때, 5위 곡은?",
+  "opts": [
+   "King Gnu — 〈白日(백일)〉",
+   "Vaundy — 〈괴수의 꽃노래〉",
+   "즛토마요 — 〈초침을 깨물다〉",
+   "Mrs. GREEN APPLE — 〈인페르노〉"
+  ],
+  "ansIdx": 0,
+  "hint": "",
+  "exp": "2026년 말 기준 유튜브 J-POP 공식 MV 1~5위는 요네즈 켄시 〈Lemon〉(10억), DAOKO×요네즈 〈쏘아올린 불꽃〉(7.5억), YOASOBI 〈아이돌〉(7.0억), Official髭男dism 〈Pretender〉(6.6억)에 이어 King Gnu 〈白日(백일)〉(5.6억)이 5위를 지키고 있다.",
+  "sources": [
+   "https://namu.wiki/w/%E6%80%AA%E7%8D%A3%E3%81%AE%E8%8A%B1%E5%94%84",
+   "https://namu.wiki/w/%EB%A9%94%EC%8A%A4%EB%A8%B8%EB%9D%BC%EC%9D%B4%EC%A0%80"
+  ],
+  "topic": "J-POP",
+  "tags": [
+   "유튜브",
+   "역대",
+   "조회수",
+   "TOP5",
+   "최신변화"
+  ]
+ },
+ {
+  "id": "T06-M10",
+  "topicId": 6,
+  "tier": "main",
+  "diff": "어려움",
+  "selected": true,
+  "sub": "타이업 vs 단독 오리지널",
+  "q": "다음 일본 메가 히트곡 중 드라마·영화·애니메이션의 주제곡(타이업)으로 제작된 것이 아닌 단독 데뷔·오리지널 곡은?",
+  "opts": [
+   "Official髭男dism — 〈Pretender〉",
+   "King Gnu — 〈白日(백일)〉",
+   "즛토마요 — 〈초침을 깨물다(秒針を噛む)〉",
+   "요네즈 켄시 — 〈Lemon〉"
+  ],
+  "ansIdx": 2,
+  "hint": "",
+  "exp": "즛토마요(계속 한밤중이면 좋을 텐데.)의 〈초침을 깨물다〉는 별도 드라마·영화·애니 타이업 없이 유튜브 단독 MV로 데뷔해 대히트한 오리지널 곡이다. 반면 〈Pretender〉(영화 컨피던스맨 JP), 〈白日〉(드라마 이노센스), 〈Lemon〉(드라마 언내추럴)은 모두 영상 작품 주제곡이다.",
+  "sources": [
+   "https://namu.wiki/w/%EA%B3%84%EC%86%8D%20%ED%95%9C%EB%B0%A4%EC%A4%91%EC%9D%B4%EB%A9%B4%20%EC%A2%8B%EC%9D%84%20%ED%85%90%EB%8D%B0.",
+   "https://prtimes.jp/main/html/rd/p/000000340.000034485.html"
+  ],
+  "topic": "J-POP",
+  "tags": [
+   "타이업",
+   "단독",
+   "오리지널",
+   "역사·클래식",
+   "아이템·빌드"
   ]
  }
 ]
