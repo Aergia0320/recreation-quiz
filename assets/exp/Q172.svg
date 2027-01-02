@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">타이어 옆면 숫자 암호 해독 (205/55 R 17)</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <rect x="75" y="132" width="650" height="106" rx="22" fill="#2E2A25" stroke="#463F37" stroke-width="3"/>
+      <text x="200" y="200" fill="#38BDF8" font-size="48" font-weight="900" text-anchor="middle">205</text>
+      <text x="285" y="200" fill="#8E867B" font-size="44" text-anchor="middle">/</text>
+      <text x="365" y="200" fill="#FBBF24" font-size="48" font-weight="900" text-anchor="middle">55</text>
+      <text x="480" y="200" fill="#B784FF" font-size="48" font-weight="900" text-anchor="middle">R</text>
+      <text x="600" y="200" fill="#34D399" font-size="48" font-weight="900" text-anchor="middle">17</text>
+      <text x="200" y="286" fill="#38BDF8" font-size="21" font-weight="800" text-anchor="middle">단면폭 (mm)</text>
+      <text x="365" y="286" fill="#FBBF24" font-size="21" font-weight="800" text-anchor="middle">편평비 (%)</text>
+      <text x="480" y="286" fill="#B784FF" font-size="21" font-weight="800" text-anchor="middle">래디얼 구조</text>
+      <text x="600" y="286" fill="#34D399" font-size="22" font-weight="900" text-anchor="middle">휠 지름 (인치) ✓</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">단면폭 205mm · 편평비 55% · 래디얼(R) · 휠 지름 17인치</text>
+</svg>

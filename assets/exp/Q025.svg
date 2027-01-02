@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">과속방지턱 국토부 표준 규격 (3.6m × 10cm)</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <line x1="60" y1="286" x2="740" y2="286" stroke="#8E867B" stroke-width="4"/>
+      <path d="M190 286 Q400 186 610 286 Z" fill="#FBBF24" fill-opacity="0.35" stroke="#FBBF24" stroke-width="5"/>
+      <!-- Car wheels spanning over bump -->
+      <rect x="260" y="168" width="280" height="46" rx="16" fill="#38BDF8" fill-opacity="0.85"/>
+      <rect x="315" y="138" width="160" height="36" rx="12" fill="#38BDF8" fill-opacity="0.6"/>
+      <circle cx="305" cy="222" r="24" fill="#191816" stroke="#F6F1E9" stroke-width="6"/>
+      <circle cx="495" cy="222" r="24" fill="#191816" stroke="#F6F1E9" stroke-width="6"/>
+      <line x1="305" y1="112" x2="495" y2="112" stroke="#38BDF8" stroke-width="3"/>
+      <text x="400" y="104" fill="#38BDF8" font-size="20" font-weight="800" text-anchor="middle">중형차 축간거리 ≈ 2.8m</text>
+      <line x1="190" y1="322" x2="610" y2="322" stroke="#FBBF24" stroke-width="4"/>
+      <line x1="190" y1="310" x2="190" y2="334" stroke="#FBBF24" stroke-width="4"/>
+      <line x1="610" y1="310" x2="610" y2="334" stroke="#FBBF24" stroke-width="4"/>
+      <text x="400" y="356" fill="#FBBF24" font-size="24" font-weight="800" text-anchor="middle">표준 길이(폭) = 3.6m</text>
+      <line x1="665" y1="236" x2="665" y2="286" stroke="#34D399" stroke-width="4"/>
+      <text x="680" y="268" fill="#34D399" font-size="20" font-weight="800">높이 10cm</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">중형차 축간거리 2.8m보다 길어 하부 긁힘 방지</text>
+</svg>

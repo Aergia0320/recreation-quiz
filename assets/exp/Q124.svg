@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">태양빛이 지구까지 도달하는 시간 = 8분 20초</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <circle cx="135" cy="222" r="56" fill="#FBBF24"/>
+      <text x="135" y="230" fill="#0D0C0B" font-size="22" font-weight="900" text-anchor="middle">태양</text>
+      <circle cx="665" cy="222" r="34" fill="#38BDF8"/>
+      <text x="665" y="229" fill="#0D0C0B" font-size="18" font-weight="900" text-anchor="middle">지구</text>
+      <line x1="205" y1="222" x2="615" y2="222" stroke="#FBBF24" stroke-width="6" stroke-dasharray="12 8"/>
+      <polygon points="622,222 602,211 602,233" fill="#FBBF24"/>
+      <text x="410" y="182" fill="#F6F1E9" font-size="24" font-weight="800" text-anchor="middle">거리 약 1억 5,000만 km (1 AU)</text>
+      <text x="410" y="276" fill="#34D399" font-size="30" font-weight="900" text-anchor="middle">500초 = 8분 20초</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">약 1억 5,000만 km ÷ 초속 30만 km = 500초</text>
+</svg>

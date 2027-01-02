@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">대한민국 5자리 우편번호 방향 규칙 (01 → 63)</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <line x1="160" y1="120" x2="160" y2="335" stroke="#D97757" stroke-width="6"/>
+      <polygon points="160,352 146,326 174,326" fill="#D97757"/>
+      <text x="115" y="235" fill="#D97757" font-size="20" font-weight="800" text-anchor="end">북→남</text>
+      <circle cx="160" cy="126" r="11" fill="#38BDF8"/><rect x="210" y="104" width="460" height="44" rx="12" fill="#2E2A25" stroke="#38BDF8" stroke-width="2"/><text x="234" y="134" fill="#38BDF8" font-size="22" font-weight="900">01 ~ 08</text><text x="360" y="134" fill="#F6F1E9" font-size="21" font-weight="700">서울특별시 (북부 출발)</text><circle cx="160" cy="180" r="11" fill="#34D399"/><rect x="210" y="158" width="460" height="44" rx="12" fill="#2E2A25" stroke="#34D399" stroke-width="2"/><text x="234" y="188" fill="#34D399" font-size="22" font-weight="900">10 ~ 26</text><text x="360" y="188" fill="#F6F1E9" font-size="21" font-weight="700">경기 · 인천 · 강원</text><circle cx="160" cy="234" r="11" fill="#FBBF24"/><rect x="210" y="212" width="460" height="44" rx="12" fill="#2E2A25" stroke="#FBBF24" stroke-width="2"/><text x="234" y="242" fill="#FBBF24" font-size="22" font-weight="900">27 ~ 35</text><text x="360" y="242" fill="#F6F1E9" font-size="21" font-weight="700">충청북·남도 · 세종 · 대전</text><circle cx="160" cy="288" r="11" fill="#D97757"/><rect x="210" y="266" width="460" height="44" rx="12" fill="#2E2A25" stroke="#D97757" stroke-width="2"/><text x="234" y="296" fill="#D97757" font-size="22" font-weight="900">36 ~ 62</text><text x="360" y="296" fill="#F6F1E9" font-size="21" font-weight="700">경상권 · 전라권</text><circle cx="160" cy="342" r="11" fill="#FF5E7E"/><rect x="210" y="320" width="460" height="44" rx="12" fill="#2E2A25" stroke="#FF5E7E" stroke-width="2"/><text x="234" y="350" fill="#FF5E7E" font-size="22" font-weight="900">63</text><text x="360" y="350" fill="#F6F1E9" font-size="21" font-weight="700">제주특별자치도 (최남단)</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">서울(01~08)에서 출발해 남쪽 제주(63)까지 증가</text>
+</svg>

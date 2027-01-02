@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">환태평양 조산대 · 불의 고리 (Ring of Fire)</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <ellipse cx="400" cy="240" rx="220" ry="118" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="2.5"/>
+      <path d="M225 320 Q150 220 245 140 Q400 84 555 140 Q650 220 575 320" fill="none" stroke="#D97757" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 8"/>
+      <text x="400" y="252" fill="#38BDF8" font-size="38" font-weight="900" text-anchor="middle">태평양</text>
+      <text x="200" y="346" fill="#F6F1E9" font-size="18" font-weight="700" text-anchor="middle">뉴질랜드·인니</text>
+      <text x="160" y="206" fill="#F6F1E9" font-size="18" font-weight="700" text-anchor="middle">일본·필리핀</text>
+      <text x="400" y="114" fill="#FBBF24" font-size="19" font-weight="800" text-anchor="middle">알래스카</text>
+      <text x="645" y="206" fill="#F6F1E9" font-size="18" font-weight="700" text-anchor="middle">미국 서부</text>
+      <text x="600" y="346" fill="#F6F1E9" font-size="18" font-weight="700" text-anchor="middle">칠레·안데스</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">지구 지진 약 90%, 활화산 약 75%가 태평양 가장자리에 집중</text>
+</svg>

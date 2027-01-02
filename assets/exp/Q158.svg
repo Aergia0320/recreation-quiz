@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">사람과 기린의 목뼈 개수는 똑같이 7개!</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <g transform="translate(175,112)">
+        <text x="60" y="16" fill="#38BDF8" font-size="23" font-weight="900" text-anchor="middle">사람 (목뼈 7개)</text>
+        <rect x="42" y="120" width="36" height="16" rx="6" fill="#38BDF8"/><rect x="42" y="142" width="36" height="16" rx="6" fill="#38BDF8"/><rect x="42" y="164" width="36" height="16" rx="6" fill="#38BDF8"/><rect x="42" y="186" width="36" height="16" rx="6" fill="#38BDF8"/><rect x="42" y="208" width="36" height="16" rx="6" fill="#38BDF8"/><rect x="42" y="230" width="36" height="16" rx="6" fill="#38BDF8"/><rect x="42" y="252" width="36" height="16" rx="6" fill="#38BDF8"/>
+        <text x="60" y="308" fill="#C4BCB0" font-size="18" text-anchor="middle">작고 짧은 뼈</text>
+      </g>
+      <text x="400" y="232" fill="#FBBF24" font-size="38" font-weight="900" text-anchor="middle">=</text>
+      <g transform="translate(500,112)">
+        <text x="60" y="16" fill="#34D399" font-size="23" font-weight="900" text-anchor="middle">기린 (목뼈 7개)</text>
+        <rect x="34" y="36" width="52" height="28" rx="8" fill="#34D399"/><rect x="34" y="70" width="52" height="28" rx="8" fill="#34D399"/><rect x="34" y="104" width="52" height="28" rx="8" fill="#34D399"/><rect x="34" y="138" width="52" height="28" rx="8" fill="#34D399"/><rect x="34" y="172" width="52" height="28" rx="8" fill="#34D399"/><rect x="34" y="206" width="52" height="28" rx="8" fill="#34D399"/><rect x="34" y="240" width="52" height="28" rx="8" fill="#34D399"/>
+        <text x="60" y="308" fill="#C4BCB0" font-size="18" text-anchor="middle">한 개가 최대 25cm!</text>
+      </g>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">포유류 대부분은 목 길이와 무관하게 경추 7개 유지</text>
+</svg>

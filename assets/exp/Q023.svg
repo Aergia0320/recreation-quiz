@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">전자레인지 문 그물망의 파장 필터 원리</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <rect x="378" y="104" width="18" height="248" rx="4" fill="#8E867B"/>
+      <circle cx="387" cy="148" r="7" fill="#191816"/><circle cx="387" cy="186" r="7" fill="#191816"/>
+      <circle cx="387" cy="224" r="7" fill="#191816"/><circle cx="387" cy="262" r="7" fill="#191816"/><circle cx="387" cy="300" r="7" fill="#191816"/>
+      <text x="387" y="374" fill="#C4BCB0" font-size="18" font-weight="700" text-anchor="middle">구멍 1~2mm</text>
+      <path d="M80 180 Q130 100 180 180 T280 180 T355 180" fill="none" stroke="#FF5E7E" stroke-width="6"/>
+      <line x1="360" y1="150" x2="360" y2="210" stroke="#FF5E7E" stroke-width="5"/>
+      <text x="200" y="124" fill="#FF5E7E" font-size="22" font-weight="800" text-anchor="middle">마이크로파 (파장 약 12cm)</text>
+      <text x="200" y="226" fill="#FF5E7E" font-size="20" font-weight="700" text-anchor="middle">구멍보다 훨씬 커서 반사!</text>
+      <path d="M80 288 Q92 276 104 288 T128 288 T152 288 T176 288 T200 288 T224 288 T248 288 T272 288 T296 288 T320 288 T344 288 T368 288 T420 288 T470 288 T520 288 T570 288 T620 288 T670 288" fill="none" stroke="#FBBF24" stroke-width="3.5"/>
+      <polygon points="695,288 675,278 675,298" fill="#FBBF24"/>
+      <text x="580" y="256" fill="#34D399" font-size="22" font-weight="800" text-anchor="middle">가시광선 (380~750nm)</text>
+      <text x="580" y="330" fill="#34D399" font-size="20" font-weight="700" text-anchor="middle">구멍을 그대로 통과 → 내부 확인</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">파장 12cm 마이크로파는 차단, 빛만 통과</text>
+</svg>

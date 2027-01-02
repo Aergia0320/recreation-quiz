@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">지구 대기(건조 공기)의 실제 구성 비율</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <rect x="80" y="150" width="500" height="72" rx="10" fill="#38BDF8"/>
+      <rect x="584" y="150" width="134" height="72" rx="10" fill="#34D399"/>
+      <rect x="722" y="150" width="14" height="72" rx="4" fill="#FBBF24"/>
+      <text x="330" y="195" fill="#0D0C0B" font-size="30" font-weight="900" text-anchor="middle">질소 (N₂) · 78%</text>
+      <text x="651" y="195" fill="#0D0C0B" font-size="23" font-weight="900" text-anchor="middle">산소 21%</text>
+      <text x="330" y="276" fill="#38BDF8" font-size="22" font-weight="700" text-anchor="middle">생물 단백질·DNA의 필수 원소</text>
+      <text x="651" y="276" fill="#34D399" font-size="20" font-weight="700" text-anchor="middle">호흡·연소</text>
+      <text x="729" y="252" fill="#FBBF24" font-size="16" font-weight="800" text-anchor="end">아르곤·CO₂ 등 1%</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">산소는 21%뿐, 가장 많은 기체는 질소(78%)</text>
+</svg>

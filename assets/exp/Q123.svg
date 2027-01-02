@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">무지개의 실제 모양은 완전한 원(동그라미)</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <g transform="translate(260,224)">
+        <circle r="118" fill="none" stroke="#FF5E7E" stroke-width="9"/>
+        <circle r="108" fill="none" stroke="#FBBF24" stroke-width="9"/>
+        <circle r="98" fill="none" stroke="#34D399" stroke-width="9"/>
+        <circle r="88" fill="none" stroke="#38BDF8" stroke-width="9"/>
+        <circle r="78" fill="none" stroke="#B784FF" stroke-width="9"/>
+        <line x1="-155" y1="12" x2="155" y2="12" stroke="#F6F1E9" stroke-width="3" stroke-dasharray="8 5"/>
+        <rect x="-155" y="12" width="310" height="122" fill="#191816" fill-opacity="0.72"/>
+        <text x="0" y="68" fill="#8E867B" font-size="20" font-weight="800" text-anchor="middle">지평선 아래 가려진 부분</text>
+        <text x="0" y="-128" fill="#F6F1E9" font-size="19" font-weight="800" text-anchor="middle">지상에서 보이는 아치</text>
+      </g>
+      <g transform="translate(470,152)">
+        <text x="0" y="24" fill="#FBBF24" font-size="24" font-weight="800">실제 = 360° 원형</text>
+        <text x="0" y="68" fill="#C4BCB0" font-size="20">• 비행기 창문·높은 산에서</text>
+        <text x="0" y="98" fill="#C4BCB0" font-size="20">  원형 무지개 관측 가능</text>
+        <text x="0" y="142" fill="#34D399" font-size="20" font-weight="700">반사각: 약 40° ~ 42°</text>
+      </g>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">지평선이 아래쪽을 가려 반원 아치처럼 보일 뿐</text>
+</svg>

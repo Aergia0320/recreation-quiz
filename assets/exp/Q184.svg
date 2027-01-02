@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">프리즘 통과 시 빛의 굴절 순서</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <line x1="70" y1="242" x2="310" y2="218" stroke="#F6F1E9" stroke-width="8"/>
+      <text x="155" y="204" fill="#F6F1E9" font-size="21" font-weight="800" text-anchor="middle">백색광</text>
+      <polygon points="385,108 265,332 505,332" fill="#2E2A25" fill-opacity="0.7" stroke="#F6F1E9" stroke-width="4"/>
+      <line x1="310" y1="218" x2="435" y2="205" stroke="#FF5E7E" stroke-width="4"/>
+      <line x1="310" y1="218" x2="452" y2="236" stroke="#34D399" stroke-width="4"/>
+      <line x1="310" y1="218" x2="468" y2="266" stroke="#B784FF" stroke-width="4"/>
+      <line x1="435" y1="205" x2="670" y2="175" stroke="#FF5E7E" stroke-width="6"/>
+      <line x1="452" y1="236" x2="670" y2="245" stroke="#34D399" stroke-width="6"/>
+      <line x1="468" y1="266" x2="670" y2="318" stroke="#B784FF" stroke-width="6"/>
+      <text x="685" y="182" fill="#FF5E7E" font-size="22" font-weight="800">빨강 (최소)</text>
+      <text x="685" y="252" fill="#34D399" font-size="20" font-weight="700">초록</text>
+      <text x="685" y="325" fill="#B784FF" font-size="23" font-weight="900">보라 (최대) ✓</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">파장이 긴 빨간빛은 덜 꺾이고, 짧은 보라빛은 가장 많이 꺾임</text>
+</svg>

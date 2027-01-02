@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">번개와 천둥 3초 시차 = 약 1km 거리</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <text x="115" y="232" fill="#FBBF24" font-size="68" text-anchor="middle">⚡</text>
+      <text x="685" y="232" fill="#38BDF8" font-size="56" text-anchor="middle">👂</text>
+      <line x1="175" y1="168" x2="625" y2="168" stroke="#FBBF24" stroke-width="5"/>
+      <text x="400" y="150" fill="#FBBF24" font-size="22" font-weight="800" text-anchor="middle">빛 (초속 30만 km) → 거의 0초 도달</text>
+      <path d="M175 268 Q220 242 265 268 T355 268 T445 268 T535 268 T625 268" fill="none" stroke="#38BDF8" stroke-width="5"/>
+      <text x="400" y="314" fill="#38BDF8" font-size="23" font-weight="800" text-anchor="middle">소리 (초속 340m) × 3초 = 1,020m ≈ 1km</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">빛은 즉시 도달, 소리는 1초에 약 340m 이동</text>
+</svg>

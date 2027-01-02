@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">낙타 등 위 혹의 실제 성분</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <rect x="90" y="116" width="280" height="220" rx="20" fill="#2E2A25" stroke="#FF5E7E" stroke-width="3"/>
+      <text x="230" y="176" fill="#FF5E7E" font-size="28" font-weight="900" text-anchor="middle">흔한 오해 ✕</text>
+      <text x="230" y="232" fill="#F6F1E9" font-size="36" font-weight="900" text-anchor="middle">💧 물탱크</text>
+      <text x="230" y="290" fill="#C4BCB0" font-size="19" text-anchor="middle">액체 물이 차 있지 않다</text>
+      <rect x="430" y="116" width="280" height="220" rx="20" fill="#2E2A25" stroke="#34D399" stroke-width="3"/>
+      <text x="570" y="176" fill="#34D399" font-size="28" font-weight="900" text-anchor="middle">실제 사실 ✓</text>
+      <text x="570" y="232" fill="#FBBF24" font-size="36" font-weight="900" text-anchor="middle">지방 조직</text>
+      <text x="570" y="290" fill="#C4BCB0" font-size="19" text-anchor="middle">등에 모아 체열 방출 유리</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">물이 아니라 에너지원인 지방 조직이 농축된 구조</text>
+</svg>

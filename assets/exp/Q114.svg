@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">복리 투자 72의 법칙 수학적 유래</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <rect x="65" y="122" width="300" height="210" rx="18" fill="#2E2A25" stroke="#38BDF8" stroke-width="2.5"/>
+      <text x="215" y="172" fill="#38BDF8" font-size="22" font-weight="800" text-anchor="middle">정확한 수식</text>
+      <text x="215" y="228" fill="#F6F1E9" font-size="30" font-weight="900" text-anchor="middle">ln(2) × 100</text>
+      <text x="215" y="280" fill="#FBBF24" font-size="34" font-weight="900" text-anchor="middle">≈ 69.3</text>
+      <text x="400" y="236" fill="#D97757" font-size="40" font-weight="900" text-anchor="middle">→</text>
+      <rect x="435" y="122" width="300" height="210" rx="18" fill="#2E2A25" stroke="#34D399" stroke-width="2.5"/>
+      <text x="585" y="172" fill="#34D399" font-size="22" font-weight="800" text-anchor="middle">암산 편의 보정</text>
+      <text x="585" y="238" fill="#34D399" font-size="48" font-weight="900" text-anchor="middle">72</text>
+      <text x="585" y="290" fill="#C4BCB0" font-size="18" text-anchor="middle">약수 12개 (2·3·4·6·8·9·12...)</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">ln(2)×100 ≈ 69.3을 약수가 많은 72로 보정</text>
+</svg>

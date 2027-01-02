@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">시계 광고의 표준 시각 10시 10분</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <g transform="translate(215,226)">
+        <circle r="126" fill="#2E2A25" stroke="#FBBF24" stroke-width="6"/>
+        <circle r="112" fill="none" stroke="#463F37" stroke-width="2" stroke-dasharray="3 11"/>
+        <text x="0" y="-42" fill="#F6F1E9" font-size="20" font-weight="900" text-anchor="middle" letter-spacing="2">BRAND</text>
+        <text x="0" y="-22" fill="#D97757" font-size="14" font-weight="700" text-anchor="middle">12시 로고 명당</text>
+        <line x1="0" y1="0" x2="-66" y2="-38" stroke="#34D399" stroke-width="10" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="78" y2="-45" stroke="#34D399" stroke-width="7" stroke-linecap="round"/>
+        <circle r="9" fill="#FBBF24"/>
+        <path d="M-50 40 Q0 80 50 40" fill="none" stroke="#34D399" stroke-width="4" stroke-dasharray="6 5"/>
+      </g>
+      <g transform="translate(430,130)">
+        <text x="0" y="28" fill="#34D399" font-size="25" font-weight="800">10시 10분 (V자 구도)</text>
+        <text x="0" y="68" fill="#C4BCB0" font-size="20">• 12시 브랜드 로고 노출 완벽</text>
+        <text x="0" y="102" fill="#C4BCB0" font-size="20">• 좌우 대칭의 안정적 균형</text>
+        <text x="0" y="136" fill="#C4BCB0" font-size="20">• 웃는 입꼬리처럼 긍정적 인상</text>
+        <text x="0" y="190" fill="#FF5E7E" font-size="20" font-weight="700">반대: 8시 20분 (처진 ㅅ자)</text>
+      </g>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">로고 가림 없이 대칭·미소 형태를 만드는 배치</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">마리아나 해구(10.9km) vs 에베레스트(8.8km)</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <rect x="110" y="112" width="580" height="236" rx="12" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="2.5"/>
+      <line x1="110" y1="112" x2="690" y2="112" stroke="#38BDF8" stroke-width="5"/>
+      <text x="128" y="138" fill="#38BDF8" font-size="18" font-weight="800">해수면 0m</text>
+      <!-- Everest submerged from trench bottom (y=348) up ~190px -->
+      <polygon points="180,348 310,158 440,348" fill="#D97757" fill-opacity="0.85"/>
+      <text x="310" y="280" fill="#F6F1E9" font-size="22" font-weight="900" text-anchor="middle">에베레스트</text>
+      <text x="310" y="308" fill="#F6F1E9" font-size="20" font-weight="700" text-anchor="middle">8,849m</text>
+      <!-- Remaining water > 2km -->
+      <line x1="485" y1="112" x2="485" y2="158" stroke="#FBBF24" stroke-width="5"/>
+      <text x="502" y="142" fill="#FBBF24" font-size="22" font-weight="900">+2km 이상 남음!</text>
+      <text x="580" y="328" fill="#34D399" font-size="21" font-weight="900" text-anchor="middle">챌린저 해연</text>
+      <text x="580" y="352" fill="#34D399" font-size="19" font-weight="700" text-anchor="middle">약 10,900m</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">최고봉을 통째로 넣어도 위로 2km 넘게 물이 남음</text>
+</svg>

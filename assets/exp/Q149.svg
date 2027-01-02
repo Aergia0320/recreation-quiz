@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">대한민국 고속도로 노선 번호 규칙</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <g transform="translate(100,116)">
+        <rect width="270" height="224" rx="18" fill="#2E2A25" stroke="#38BDF8" stroke-width="3"/>
+        <line x1="135" y1="36" x2="135" y2="152" stroke="#38BDF8" stroke-width="8"/>
+        <polygon points="135,20 121,44 149,44" fill="#38BDF8"/>
+        <polygon points="135,166 121,142 149,142" fill="#38BDF8"/>
+        <text x="135" y="198" fill="#38BDF8" font-size="26" font-weight="900" text-anchor="middle">홀수 = 남북 축</text>
+        <text x="135" y="218" fill="#C4BCB0" font-size="16" text-anchor="middle">1번 경부 · 15번 서해안</text>
+      </g>
+      <g transform="translate(430,116)">
+        <rect width="270" height="224" rx="18" fill="#2E2A25" stroke="#34D399" stroke-width="3"/>
+        <line x1="56" y1="96" x2="214" y2="96" stroke="#34D399" stroke-width="8"/>
+        <polygon points="40,96 64,82 64,110" fill="#34D399"/>
+        <polygon points="230,96 206,82 206,110" fill="#34D399"/>
+        <text x="135" y="198" fill="#34D399" font-size="26" font-weight="900" text-anchor="middle">짝수 = 동서 축</text>
+        <text x="135" y="218" fill="#C4BCB0" font-size="16" text-anchor="middle">10번 남해 · 50번 영동</text>
+      </g>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">남북 방향 = 홀수(1번 경부), 동서 방향 = 짝수(10번 남해)</text>
+</svg>

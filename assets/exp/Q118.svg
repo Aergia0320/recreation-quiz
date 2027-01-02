@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">세계지도 경도 착시: 뉴욕 vs 산티아고</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <line x1="360" y1="96" x2="360" y2="360" stroke="#FF5E7E" stroke-width="3" stroke-dasharray="7 5"/>
+      <line x1="450" y1="96" x2="450" y2="360" stroke="#34D399" stroke-width="3" stroke-dasharray="7 5"/>
+      <circle cx="360" cy="148" r="14" fill="#38BDF8"/>
+      <text x="336" y="155" fill="#38BDF8" font-size="22" font-weight="800" text-anchor="end">뉴욕 (서경 74°)</text>
+      <circle cx="450" cy="306" r="14" fill="#34D399"/>
+      <text x="476" y="313" fill="#34D399" font-size="22" font-weight="800">산티아고 (서경 70°)</text>
+      <path d="M360 228 L450 228" stroke="#FBBF24" stroke-width="4"/>
+      <polygon points="450,228 434,219 434,237" fill="#FBBF24"/>
+      <text x="405" y="214" fill="#FBBF24" font-size="18" font-weight="800" text-anchor="middle">동쪽으로 4°!</text>
+      <text x="150" y="306" fill="#8E867B" font-size="20" font-weight="700" text-anchor="middle">서쪽 (태평양)</text>
+      <text x="670" y="155" fill="#8E867B" font-size="20" font-weight="700" text-anchor="middle">동쪽 (대서양)</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">남미는 생각보다 훨씬 동쪽에 위치 (산티아고 70°W)</text>
+</svg>

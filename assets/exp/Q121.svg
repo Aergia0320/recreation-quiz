@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">물이 얼음으로 얼면 부피가 약 9% 증가</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <rect x="120" y="148" width="180" height="190" rx="14" fill="#38BDF8" fill-opacity="0.65" stroke="#F6F1E9" stroke-width="3"/>
+      <text x="210" y="250" fill="#0D0C0B" font-size="28" font-weight="900" text-anchor="middle">물 100%</text>
+      <text x="210" y="128" fill="#38BDF8" font-size="22" font-weight="800" text-anchor="middle">액체 (조밀한 배열)</text>
+      <text x="400" y="246" fill="#FBBF24" font-size="44" font-weight="900" text-anchor="middle">→</text>
+      <rect x="500" y="131" width="180" height="207" rx="14" fill="#A5F3FC" fill-opacity="0.65" stroke="#34D399" stroke-width="4"/>
+      <rect x="500" y="131" width="180" height="17" rx="4" fill="#FBBF24"/>
+      <text x="590" y="246" fill="#0D0C0B" font-size="28" font-weight="900" text-anchor="middle">얼음 109%</text>
+      <text x="590" y="114" fill="#34D399" font-size="22" font-weight="800" text-anchor="middle">고체 (+약 9% 팽창)</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">육각형 빈 공간(결정 구조) 때문에 밀도 감소·부피 팽창</text>
+</svg>

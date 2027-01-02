@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <rect width="800" height="450" rx="20" fill="#191816"/>
+  <rect x="16" y="16" width="768" height="418" rx="16" fill="#24211E" stroke="#463F37" stroke-width="2"/>
+  <rect x="40" y="34" width="6" height="28" rx="3" fill="#D97757"/>
+  <text x="58" y="57" fill="#F6F1E9" font-size="24" font-weight="800">저녁 노을이 붉게 보이는 이유 (레일리 산란)</text>
+  <line x1="40" y1="74" x2="760" y2="74" stroke="#463F37" stroke-width="1.5"/>
+  
+      <circle cx="110" cy="230" r="46" fill="#FBBF24"/>
+      <text x="110" y="238" fill="#0D0C0B" font-size="20" font-weight="900" text-anchor="middle">태양</text>
+      <rect x="210" y="122" width="380" height="216" rx="18" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="2" stroke-dasharray="8 6"/>
+      <text x="400" y="152" fill="#38BDF8" font-size="19" font-weight="800" text-anchor="middle">두꺼운 대기층 (긴 이동 경로)</text>
+      <path d="M160 220 L310 198 L290 162 M310 198 L360 264 M310 198 L390 176" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="5 4"/>
+      <text x="330" y="294" fill="#38BDF8" font-size="18" font-weight="700" text-anchor="middle">파란빛: 사방으로 산란</text>
+      <line x1="160" y1="234" x2="640" y2="234" stroke="#FF5E7E" stroke-width="7"/>
+      <polygon points="650,234 630,222 630,246" fill="#FF5E7E"/>
+      <text x="698" y="242" fill="#FF5E7E" font-size="24" font-weight="900" text-anchor="middle">붉은빛</text>
+  <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
+  <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">대기층을 길게 통과하며 짧은 파란빛은 모두 흩어짐</text>
+</svg>
