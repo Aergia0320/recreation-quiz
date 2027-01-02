@@ -68,6 +68,7 @@ function movePlayerTeam(pid, newTeam) {
   if (!p) return;
   const oldTeam = p.team;
   if (oldTeam && state.teams[oldTeam].leaderId === pid) state.teams[oldTeam].leaderId = null;
+  if (oldTeam && state.acePicks && state.acePicks[oldTeam] === pid) state.acePicks[oldTeam] = null;
   p.team = newTeam || null;
   if (newTeam && !state.teams[newTeam].leaderId) state.teams[newTeam].leaderId = pid;
   saveState(true);
@@ -78,6 +79,7 @@ function autoBalanceTeams() {
   if (state.players.length === 0) { showToast('입장한 참가자가 없습니다.', 'error'); return; }
   const shuffled = [...state.players].sort(() => Math.random() - 0.5);
   ['A', 'B', 'C'].forEach(tk => { state.teams[tk].leaderId = null; });
+  state.acePicks = { A: null, B: null, C: null };
   shuffled.forEach((p, i) => {
     const tk = ['A', 'B', 'C'][i % 3];
     p.team = tk;

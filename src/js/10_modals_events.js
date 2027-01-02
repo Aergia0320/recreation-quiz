@@ -1078,18 +1078,12 @@ setInterval(() => {
   // 4. Mission Countdown & Stopwatch Live Readout
   if (state.activeMission && state.activeMission.active) {
     if (state.activeMission.endsAt) {
-      const mPill = document.getElementById('mission-timer-pill');
-      if (mPill) {
-        const s = Math.max(0, Math.ceil((state.activeMission.endsAt - now) / 1000));
-        mPill.textContent = `⏱ ${s}초`;
-      }
+      const s = Math.max(0, Math.ceil((state.activeMission.endsAt - now) / 1000));
+      document.querySelectorAll('#mission-timer-pill').forEach(el => { el.textContent = `⏱ ${s}초`; });
     }
     if (state.stopwatch && state.stopwatch.running) {
       const curSec = ((state.stopwatch.elapsedMs + (now - state.stopwatch.startedAt)) / 1000).toFixed(2) + 's';
-      const hSw = document.getElementById('host-stopwatch-readout');
-      const bSw = document.getElementById('board-stopwatch-readout');
-      if (hSw) hSw.textContent = curSec;
-      if (bSw) bSw.textContent = curSec;
+      document.querySelectorAll('#host-stopwatch-readout, #board-stopwatch-readout').forEach(el => { el.textContent = curSec; });
     }
   }
 
