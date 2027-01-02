@@ -146,20 +146,38 @@ function getTopicInfo(topicId) {
   const numId = Number(topicId);
   const found = TOPIC_CATALOG.find(t => t.id === numId || String(t.id) === String(topicId));
   if (found) return found;
+  const ct = (state.customTopics || {})[String(topicId)];
+  if (ct && !ct._deleted) return { ...ct, isCustom: true };
   const anyQ = (state.topicQuestions || []).find(q => String(q.topicId) === String(topicId));
-  return { id: topicId, slug: String(topicId), name: anyQ ? anyQ.topic : String(topicId), icon: '🧩', cat: '현장 추가' };
+  return { id: topicId, slug: String(topicId), name: anyQ ? anyQ.topic : String(topicId), icon: '🧩', cat: '현장 추가', isCustom: true };
 }
 
 function getAllTopicsList() {
   const map = new Map();
   TOPIC_CATALOG.forEach(t => map.set(String(t.id), { ...t }));
+  Object.entries(state.customTopics || {}).forEach(([k, ct]) => {
+    if (!ct || ct._deleted) return;
+    map.set(String(k), {
+      id: ct.id || k,
+      slug: ct.slug || String(k),
+      name: ct.name || k,
+      icon: ct.icon || '🧩',
+      cat: ct.cat || '현장 추가',
+      isCustom: true
+    });
+  });
   (state.topicQuestions || []).forEach(q => {
     const k = String(q.topicId);
     if (!map.has(k)) {
-      map.set(k, { id: q.topicId, slug: k, name: q.topic || k, icon: '🧩', cat: '현장 추가' });
+      map.set(k, { id: q.topicId, slug: k, name: q.topic || k, icon: '🧩', cat: '현장 추가', isCustom: true });
     }
   });
   return Array.from(map.values());
+}
+
+function makeCustomTopicId(name) {
+  const slug = String(name || '').trim().toLowerCase().replace(/[^a-z0-9가-힣]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 12) || 'topic';
+  return `custom_${slug}_${Date.now().toString(36).slice(-4)}`;
 }
 
 // =========================================================================

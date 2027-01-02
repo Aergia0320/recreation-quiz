@@ -430,7 +430,7 @@ function renderBoardTopicStage() {
       <div class="h-full flex flex-col gap-3 overflow-hidden">
         <div class="flex items-center justify-between gap-4 px-2">
           <div>
-            <span class="stamp-badge text-sm" style="color:var(--accent);">🔥 고인물 주제 퀴즈 · ${TOPIC_CATALOG.length}개 분야 · 8문항 중 4라운드</span>
+            <span class="stamp-badge text-sm" style="color:var(--accent);">🔥 고인물 주제 퀴즈 · ${topics.length}개 분야 · 8문항 중 4라운드</span>
             <h1 class="font-black text-3xl xl:text-4xl mt-0.5">도전할 주제를 선택하세요!</h1>
           </div>
           <div class="surface-card rounded-2xl px-5 py-2.5 text-center shrink-0" style="border: 2.5px solid ${TEAM_COLORS[pickTeam].hex};">
@@ -438,8 +438,8 @@ function renderBoardTopicStage() {
             <div class="font-black text-2xl xl:text-3xl" style="color:${TEAM_COLORS[pickTeam].hex};">${esc(state.teams[pickTeam].name)}</div>
           </div>
         </div>
-        <div class="grid grid-cols-5 grid-rows-4 gap-3 flex-1 min-h-0">
-          ${topics.slice(0, 20).map(t => {
+        <div class="grid grid-cols-5 ${topics.length > 20 ? 'grid-rows-5' : 'grid-rows-4'} gap-3 flex-1 min-h-0">
+          ${topics.slice(0, 25).map(t => {
             const isDone = done.has(String(t.id));
             return `
               <div class="surface-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 ${isDone ? 'opacity-45' : ''}" style="border-color:${isDone ? 'var(--correct-border)' : 'var(--border-strong)'};">

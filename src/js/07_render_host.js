@@ -740,7 +740,7 @@ function renderHostTopicConsole() {
   else if (tp === 'question') primaryBtn = `<button id="btn-topic-reveal-sel" class="btn-accent px-5 py-3 rounded-xl text-sm font-black">👀 대표 선택 공개 ▶</button>`;
   else if (tp === 'selector_reveal') primaryBtn = `<button id="btn-topic-score" class="btn-correct px-5 py-3 rounded-xl text-sm font-black">✨ 정답·예측 일괄 채점 ▶</button>`;
   else if (tp === 'answer_reveal') primaryBtn = `<button id="btn-topic-next-q" class="btn-accent px-5 py-3 rounded-xl text-sm font-black">${(state.topicPlayedCount || 0) + 1 < maxRounds ? `다음 ${roundNum + 1}라운드 준비 ▶` : '🏆 4라운드 완료 · 다음 팀 턴 ▶'}</button>`;
-  else primaryBtn = `<button id="btn-topic-back-grid" class="btn-accent px-5 py-3 rounded-xl text-sm font-black">📋 ${TOPIC_CATALOG.length}개 주제 보드로 돌아가기</button>`;
+  else primaryBtn = `<button id="btn-topic-back-grid" class="btn-accent px-5 py-3 rounded-xl text-sm font-black">📋 ${getAllTopicsList().length}개 주제 보드로 돌아가기</button>`;
 
   return `
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] xl:grid-cols-[minmax(0,1fr)_415px] gap-4 animate-enter">
@@ -932,7 +932,7 @@ function renderHostTopicGrid() {
     <div class="space-y-4 animate-enter">
       <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="stamp-badge" style="color: var(--accent);">TOPIC ARENA · ${TOPIC_CATALOG.length} TOPICS · 8문항 중 4라운드 투표</span>
+          <span class="stamp-badge" style="color: var(--accent);">TOPIC ARENA · ${topics.length} TOPICS · 8문항 중 4라운드 투표</span>
           <h2 class="font-serif-kr font-bold text-xl mt-1">고인물 주제 퀴즈 보드 (완료 ${completed.size} / ${topics.length})</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -945,7 +945,8 @@ function renderHostTopicGrid() {
               </button>
             `).join('')}
           </div>
-          <button id="btn-add-topic-q" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold">+ 현장 주제·문항 추가</button>
+          <button id="btn-new-topic" class="btn-accent px-3 py-1.5 rounded-xl text-xs font-bold">+ 새 주제 만들기</button>
+          <button id="btn-add-topic-q" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold">+ 문항 추가</button>
           ${completed.size ? `<button id="btn-reset-topic-done" class="btn-ghost px-3 py-1.5 rounded-xl text-xs" style="color:var(--crimson);">완료 초기화</button>` : ''}
         </div>
       </div>
@@ -955,16 +956,22 @@ function renderHostTopicGrid() {
           const qs = getActiveQuestionsForTopic(t.id);
           const isDone = completed.has(String(t.id));
           return `
-            <button data-select-topic="${esc(t.id)}" class="surface-card rounded-2xl p-4 text-left space-y-2 hover:border-[var(--accent)] transition relative overflow-hidden ${isDone ? 'opacity-65' : ''}">
-              <div class="flex items-center justify-between">
-                <span class="text-2xl">${t.icon}</span>
-                <span class="font-mono-kr text-[10px] px-1.5 py-0.5 rounded-full" style="background:${isDone ? 'var(--correct-soft)' : 'var(--bg-surface-2)'}; color:${isDone ? 'var(--correct)' : 'var(--text-muted)'};">
-                  ${isDone ? '✓ 완료' : `${qs.length}문항`}
-                </span>
-              </div>
-              <div class="font-bold text-sm leading-tight">${esc(t.name)}</div>
-              <div class="text-[11px]" style="color:var(--text-muted);">${esc(t.cat)}</div>
-            </button>
+            <div class="surface-card rounded-2xl p-4 text-left space-y-2 hover:border-[var(--accent)] transition relative overflow-hidden ${isDone ? 'opacity-65' : ''}">
+              <button data-select-topic="${esc(t.id)}" class="w-full text-left space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-2xl">${t.icon}</span>
+                  <span class="font-mono-kr text-[10px] px-1.5 py-0.5 rounded-full" style="background:${isDone ? 'var(--correct-soft)' : (qs.length === 0 ? 'var(--crimson-soft)' : 'var(--bg-surface-2)')}; color:${isDone ? 'var(--correct)' : (qs.length === 0 ? 'var(--crimson)' : 'var(--text-muted)')};">
+                    ${isDone ? '✓ 완료' : `${qs.length}문항`}
+                  </span>
+                </div>
+                <div class="font-bold text-sm leading-tight">${esc(t.name)}</div>
+                <div class="text-[11px] flex items-center gap-1" style="color:var(--text-muted);">
+                  <span>${esc(t.cat)}</span>
+                  ${t.isCustom ? `<span class="px-1 py-0 rounded text-[9px] font-bold" style="background:var(--accent-soft); color:var(--accent);">커스텀</span>` : ''}
+                </div>
+              </button>
+              ${t.isCustom ? `<button type="button" data-edit-custom-topic="${esc(t.id)}" title="주제 편집/삭제" class="btn-ghost px-1.5 py-0.5 rounded-lg text-[10px] absolute bottom-2 right-2">✏️</button>` : ''}
+            </div>
           `;
         }).join('')}
       </div>
@@ -1116,9 +1123,11 @@ function renderHostBank() {
             </select>
           ` : `
             <select id="bank-topic-select" class="input-analog w-auto text-xs py-1.5">
-              <option value="all">전체 ${TOPIC_CATALOG.length}개 주제</option>
-              ${getAllTopicsList().map(t => `<option value="${esc(t.id)}" ${String(state.bankTopicFilter) === String(t.id) ? 'selected' : ''}>${t.icon} ${esc(t.name)}</option>`).join('')}
+              <option value="all">전체 ${getAllTopicsList().length}개 주제</option>
+              ${getAllTopicsList().map(t => `<option value="${esc(t.id)}" ${String(state.bankTopicFilter) === String(t.id) ? 'selected' : ''}>${t.icon} ${esc(t.name)}${t.isCustom ? ' [커스텀]' : ''}</option>`).join('')}
             </select>
+            <button id="btn-bank-new-topic" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold">+ 새 주제</button>
+            ${state.bankTopicFilter !== 'all' && getTopicInfo(state.bankTopicFilter).isCustom ? `<button id="btn-bank-edit-topic" data-edit-custom-topic="${esc(state.bankTopicFilter)}" class="btn-ghost px-2.5 py-1.5 rounded-xl text-xs">✏️ 주제 편집</button>` : ''}
           `}
           <button id="btn-bank-add-new" class="btn-accent px-3.5 py-1.5 rounded-xl text-xs font-bold">+ 새 문제 추가</button>
         </div>

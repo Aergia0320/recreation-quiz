@@ -513,7 +513,7 @@ function openTuningModal() {
   };
 }
 
-function openEditModal(kind = 'random', qId = null) {
+function openEditModal(kind = 'random', qId = null, presetTopicName = '') {
   const isTopic = kind === 'topic';
   document.getElementById('eq-kind').value = kind;
   document.getElementById('eq-random-meta').classList.toggle('hidden', isTopic);
@@ -526,7 +526,12 @@ function openEditModal(kind = 'random', qId = null) {
   document.getElementById('eq-id').value = q ? q.id : '';
 
   if (isTopic) {
-    document.getElementById('eq-topic-name').value = q ? q.topic : '';
+    const dl = document.getElementById('eq-topic-datalist');
+    if (dl) {
+      dl.innerHTML = getAllTopicsList().map(t => `<option value="${esc(t.name)}">${esc(t.icon)} ${esc(t.cat)}</option>`).join('');
+    }
+    const defaultName = presetTopicName || (state.bankTab === 'topic' && state.bankTopicFilter && state.bankTopicFilter !== 'all' ? getTopicInfo(state.bankTopicFilter).name : '');
+    document.getElementById('eq-topic-name').value = q ? q.topic : defaultName;
     document.getElementById('eq-topic-tier').value = q ? getTopicDiff(q) : '보통';
     document.getElementById('eq-topic-sub').value = q ? (q.sub || '') : '';
     document.getElementById('eq-topic-ans').value = q ? String(q.ansIdx) : '0';
@@ -549,6 +554,23 @@ function openEditModal(kind = 'random', qId = null) {
 
   const m = document.getElementById('edit-modal');
   m.classList.remove('hidden'); m.classList.add('flex');
+}
+
+function openNewTopicModal(topicId = null) {
+  const m = document.getElementById('new-topic-modal');
+  if (!m) return;
+  const ct = topicId ? getTopicInfo(topicId) : null;
+  const isEdit = !!(ct && ct.isCustom);
+  document.getElementById('new-topic-modal-title').textContent = isEdit ? `주제 편집 (${ct.name})` : '+ 새 주제 만들기';
+  document.getElementById('nt-id').value = isEdit ? String(ct.id) : '';
+  document.getElementById('nt-name').value = isEdit ? (ct.name || '') : '';
+  document.getElementById('nt-cat').value = isEdit ? (ct.cat || '현장 추가') : '현장 추가';
+  document.getElementById('nt-icon').value = isEdit ? (ct.icon || '🧩') : '🧩';
+  document.getElementById('nt-open-q-wrap').classList.toggle('hidden', isEdit);
+  document.getElementById('nt-open-q').checked = !isEdit;
+  document.getElementById('btn-delete-nt').classList.toggle('hidden', !isEdit);
+  m.classList.remove('hidden'); m.classList.add('flex');
+  setTimeout(() => { const el = document.getElementById('nt-name'); if (el) el.focus(); }, 30);
 }
 
 function updateEditImgPreview() {
@@ -712,6 +734,8 @@ function bindDynamicEvents() {
     // Topic Quiz Director Actions
     root.querySelectorAll('[data-topic-pick-turn]').forEach(b => b.onclick = () => setTopicPickTurn(b.dataset.topicPickTurn));
     root.querySelectorAll('[data-select-topic]').forEach(b => b.onclick = () => selectTopicToPlay(b.dataset.selectTopic));
+    root.querySelectorAll('[data-edit-custom-topic]').forEach(b => b.onclick = (e) => { e.stopPropagation(); openNewTopicModal(b.dataset.editCustomTopic); });
+    bindClick('btn-new-topic', () => openNewTopicModal(null));
     bindClick('btn-add-topic-q', () => openEditModal('topic', null));
     bindClick('btn-reset-topic-done', () => resetTopicCompleted(null));
     bindClick('btn-topic-back-grid', backToTopicGrid);
@@ -749,6 +773,7 @@ function bindDynamicEvents() {
     if (bDom) bDom.onchange = () => { state.bankDomain = bDom.value; renderAll(); };
     const bTop = document.getElementById('bank-topic-select');
     if (bTop) bTop.onchange = () => { state.bankTopicFilter = bTop.value; renderAll(); };
+    bindClick('btn-bank-new-topic', () => openNewTopicModal(null));
     bindClick('btn-bank-add-new', () => openEditModal(state.bankTab === 'topic' ? 'topic' : 'random', null));
     root.querySelectorAll('[data-bank-launch]').forEach(b => b.onclick = () => { state.activeTab = 'play'; enterAcePrepOrLaunch(b.dataset.bankLaunch); });
     root.querySelectorAll('[data-bank-edit]').forEach(b => b.onclick = () => { const [k, id] = b.dataset.bankEdit.split(':'); openEditModal(k, id); });
@@ -974,12 +999,20 @@ function bindStaticShellEvents() {
 
     if (kind === 'topic') {
       const topicName = document.getElementById('eq-topic-name').value.trim() || '현장 추가 주제';
-      const foundTopic = getAllTopicsList().find(t => t.name === topicName);
-      const topicId = foundTopic ? foundTopic.id : ('custom_' + topicName.slice(0, 10));
-      const id = existingId || ('TC-' + Date.now().toString().slice(-4));
+      let foundTopic = getAllTopicsList().find(t => t.name === topicName);
+      if (!foundTopic) {
+        const newTid = makeCustomTopicId(topicName);
+        const newTopic = { id: newTid, slug: newTid, name: topicName, icon: '🧩', cat: '현장 추가', isCustom: true, createdAt: Date.now() };
+        if (!state.customTopics) state.customTopics = {};
+        state.customTopics[newTid] = newTopic;
+        if (state.fbUrl && fbConnected) fbWriteGlobal(`customTopics/${newTid}`, newTopic);
+        foundTopic = newTopic;
+      }
+      const topicId = foundTopic.id;
+      const id = existingId || ('TC-' + Date.now().toString(36).slice(-5).toUpperCase());
       const pickedDiff = document.getElementById('eq-topic-tier').value || '보통';
       const obj = {
-        id, topicId, topic: topicName,
+        id, topicId, topic: foundTopic.name,
         diff: pickedDiff,
         tier: pickedDiff === '쉬움' ? 'warm' : 'main',
         sub: document.getElementById('eq-topic-sub').value.trim() || '현장 출제',
@@ -1015,6 +1048,84 @@ function bindStaticShellEvents() {
     renderAll();
     showToast('문제를 저장하고 전 기기에 동기화했습니다!', 'success');
   };
+
+  // New / Edit Custom Topic Modal bindings
+  const closeNT = () => closeModal('new-topic-modal')();
+  const btnCloseNT = document.getElementById('btn-close-new-topic');
+  if (btnCloseNT) btnCloseNT.onclick = closeNT;
+  const btnCancelNT = document.getElementById('btn-cancel-nt');
+  if (btnCancelNT) btnCancelNT.onclick = closeNT;
+  document.querySelectorAll('[data-nt-icon]').forEach(b => {
+    b.onclick = () => { const inp = document.getElementById('nt-icon'); if (inp) inp.value = b.dataset.ntIcon; };
+  });
+  const btnDelNT = document.getElementById('btn-delete-nt');
+  if (btnDelNT) {
+    btnDelNT.onclick = () => {
+      const id = document.getElementById('nt-id').value.trim();
+      if (!id) return;
+      const info = getTopicInfo(id);
+      const qCount = state.topicQuestions.filter(q => String(q.topicId) === String(id)).length;
+      if (!confirm(`"${info.name}" 주제를 삭제할까요?${qCount ? `\n(이 주제에 속한 ${qCount}개 문항도 함께 삭제됩니다.)` : ''}`)) return;
+      if (!state.customTopics) state.customTopics = {};
+      state.customTopics[id] = { _deleted: true };
+      if (state.fbUrl && fbConnected) fbWriteGlobal(`customTopics/${id}`, { _deleted: true });
+      state.topicQuestions.filter(q => String(q.topicId) === String(id)).forEach(q => {
+        state.topicOverrides[q.id] = { _deleted: true };
+        if (state.fbUrl && fbConnected) fbWriteGlobal(`topicOverrides/${q.id}`, { _deleted: true });
+      });
+      state.topicQuestions = state.topicQuestions.filter(q => String(q.topicId) !== String(id));
+      state.topicCompletedIds = (state.topicCompletedIds || []).filter(cid => String(cid) !== String(id));
+      if (String(state.bankTopicFilter) === String(id)) state.bankTopicFilter = 'all';
+      if (String(state.topicActiveId) === String(id)) state.topicPhase = 'grid';
+      saveState(true);
+      closeNT();
+      renderAll();
+      showToast(`"${info.name}" 주제를 삭제했습니다.`, 'info');
+    };
+  }
+  const ntForm = document.getElementById('new-topic-form');
+  if (ntForm) {
+    ntForm.onsubmit = (e) => {
+      e.preventDefault();
+      const existingId = document.getElementById('nt-id').value.trim();
+      const name = document.getElementById('nt-name').value.trim();
+      if (!name) { showToast('주제명을 입력해 주세요.', 'error'); return; }
+      const cat = document.getElementById('nt-cat').value.trim() || '현장 추가';
+      const icon = document.getElementById('nt-icon').value.trim() || '🧩';
+      const openQ = !existingId && document.getElementById('nt-open-q').checked;
+
+      // Prevent duplicate name collision against another topic
+      const dup = getAllTopicsList().find(t => t.name === name && String(t.id) !== String(existingId));
+      if (dup) { showToast(`이미 "${name}" 주제가 있습니다!`, 'error'); return; }
+
+      const id = existingId || makeCustomTopicId(name);
+      const topicObj = {
+        id, slug: id, name, icon, cat, isCustom: true,
+        createdAt: existingId && state.customTopics[id] ? (state.customTopics[id].createdAt || Date.now()) : Date.now()
+      };
+      if (!state.customTopics) state.customTopics = {};
+      state.customTopics[id] = topicObj;
+      if (state.fbUrl && fbConnected) fbWriteGlobal(`customTopics/${id}`, topicObj);
+
+      // Rename topic label on all existing questions inside this custom topic
+      if (existingId) {
+        state.topicQuestions.forEach(q => {
+          if (String(q.topicId) === String(id)) {
+            q.topic = name;
+            state.topicOverrides[q.id] = Object.assign({}, state.topicOverrides[q.id] || {}, q);
+            if (state.fbUrl && fbConnected) fbWriteGlobal(`topicOverrides/${q.id}`, state.topicOverrides[q.id]);
+          }
+        });
+      }
+
+      if (state.bankTab === 'topic') state.bankTopicFilter = id;
+      saveState(true);
+      closeNT();
+      renderAll();
+      showToast(existingId ? `"${name}" 주제를 수정했습니다.` : `"${icon} ${name}" 새 주제를 추가했습니다!`, 'success');
+      if (openQ) openEditModal('topic', null, name);
+    };
+  }
 
   // Host keyboard shortcuts
   window.addEventListener('keydown', (e) => {

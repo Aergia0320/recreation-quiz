@@ -806,8 +806,9 @@ body.player-mode #app-root {
         <!-- Topic-specific metadata -->
         <div id="eq-topic-meta" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div>
-            <label class="block text-[11px] mb-0.5" style="color: var(--text-secondary);">주제명 (자유 입력 가능)</label>
-            <input id="eq-topic-name" type="text" class="input-analog text-xs sm:text-sm py-1.5" placeholder="예: 워프레임 / 현장 추가 주제" />
+            <label class="block text-[11px] mb-0.5" style="color: var(--text-secondary);">주제명 (선택 또는 새 이름 입력)</label>
+            <input id="eq-topic-name" type="text" list="eq-topic-datalist" class="input-analog text-xs sm:text-sm py-1.5" placeholder="예: 영화·드라마 / 현장 추가 주제" />
+            <datalist id="eq-topic-datalist"></datalist>
           </div>
           <div>
             <label class="block text-[11px] mb-0.5" style="color: var(--text-secondary);">난이도</label>
@@ -879,6 +880,56 @@ body.player-mode #app-root {
           <button type="button" id="btn-delete-eq" class="text-xs px-3 py-2 rounded-lg hidden" style="color: var(--crimson); background-color: var(--crimson-soft);">이 문제 삭제</button>
           <div class="flex items-center gap-2 ml-auto">
             <button type="button" id="btn-cancel-edit" class="btn-ghost px-4 py-2 rounded-xl text-sm">취소</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-sm font-semibold">저장하기</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- New / Edit Custom Topic Modal -->
+  <div id="new-topic-modal" class="fixed inset-0 z-[76] hidden items-center justify-center p-4" style="background: rgba(15, 13, 11, 0.72); backdrop-filter: blur(5px);">
+    <div class="surface-card rounded-2xl w-full max-w-md p-5 sm:p-6 animate-enter space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="new-topic-modal-title" class="font-serif-kr font-bold text-lg">+ 새 주제 만들기</h3>
+        <button type="button" id="btn-close-new-topic" class="btn-ghost p-1.5 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="new-topic-form" class="space-y-3">
+        <input type="hidden" id="nt-id" value="" />
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">주제명 <span style="color: var(--crimson);">*</span></label>
+          <input id="nt-name" type="text" class="input-analog text-sm py-2" placeholder="예: 영화·드라마, 프로야구, 아이돌, 보드게임" maxlength="24" required />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">분류 태그</label>
+          <input id="nt-cat" type="text" class="input-analog text-sm py-2" placeholder="예: 현장 추가, 게임, 예능·문화, 스포츠" maxlength="16" value="현장 추가" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">아이콘 (이모지)</label>
+          <div class="flex items-center gap-2">
+            <input id="nt-icon" type="text" class="input-analog w-16 text-center text-xl py-1.5" maxlength="4" value="🧩" />
+            <div id="nt-icon-picks" class="flex flex-wrap gap-1">
+              <button type="button" data-nt-icon="🧩" class="btn-ghost px-2 py-1 rounded-lg text-base">🧩</button>
+              <button type="button" data-nt-icon="🎮" class="btn-ghost px-2 py-1 rounded-lg text-base">🎮</button>
+              <button type="button" data-nt-icon="🎬" class="btn-ghost px-2 py-1 rounded-lg text-base">🎬</button>
+              <button type="button" data-nt-icon="🎵" class="btn-ghost px-2 py-1 rounded-lg text-base">🎵</button>
+              <button type="button" data-nt-icon="⚽" class="btn-ghost px-2 py-1 rounded-lg text-base">⚽</button>
+              <button type="button" data-nt-icon="🍜" class="btn-ghost px-2 py-1 rounded-lg text-base">🍜</button>
+              <button type="button" data-nt-icon="✈️" class="btn-ghost px-2 py-1 rounded-lg text-base">✈️</button>
+              <button type="button" data-nt-icon="📚" class="btn-ghost px-2 py-1 rounded-lg text-base">📚</button>
+              <button type="button" data-nt-icon="🔥" class="btn-ghost px-2 py-1 rounded-lg text-base">🔥</button>
+              <button type="button" data-nt-icon="🏆" class="btn-ghost px-2 py-1 rounded-lg text-base">🏆</button>
+            </div>
+          </div>
+        </div>
+        <label id="nt-open-q-wrap" class="flex items-center gap-2 text-xs cursor-pointer pt-1" style="color: var(--text-secondary);">
+          <input id="nt-open-q" type="checkbox" checked class="accent-[var(--accent)]" />
+          <span>주제 저장 후 바로 첫 문제 추가 창 열기</span>
+        </label>
+        <div class="flex items-center justify-between pt-3 border-t" style="border-color: var(--border);">
+          <button type="button" id="btn-delete-nt" class="text-xs px-3 py-2 rounded-lg hidden" style="color: var(--crimson); background-color: var(--crimson-soft);">이 주제 삭제</button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" id="btn-cancel-nt" class="btn-ghost px-4 py-2 rounded-xl text-sm">취소</button>
             <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-sm font-semibold">저장하기</button>
           </div>
         </div>
@@ -1178,6 +1229,7 @@ function createInitialState() {
     gameConfig: createDefaultGameConfig(),
     questionOverrides: {},
     topicOverrides: {},
+    customTopics: {},
 
     // Live dramatic overlays & events
     tieBreak: null,              // { active, leaders, winnerId, startedAt }
@@ -1495,20 +1547,38 @@ function getTopicInfo(topicId) {
   const numId = Number(topicId);
   const found = TOPIC_CATALOG.find(t => t.id === numId || String(t.id) === String(topicId));
   if (found) return found;
+  const ct = (state.customTopics || {})[String(topicId)];
+  if (ct && !ct._deleted) return { ...ct, isCustom: true };
   const anyQ = (state.topicQuestions || []).find(q => String(q.topicId) === String(topicId));
-  return { id: topicId, slug: String(topicId), name: anyQ ? anyQ.topic : String(topicId), icon: '🧩', cat: '현장 추가' };
+  return { id: topicId, slug: String(topicId), name: anyQ ? anyQ.topic : String(topicId), icon: '🧩', cat: '현장 추가', isCustom: true };
 }
 
 function getAllTopicsList() {
   const map = new Map();
   TOPIC_CATALOG.forEach(t => map.set(String(t.id), { ...t }));
+  Object.entries(state.customTopics || {}).forEach(([k, ct]) => {
+    if (!ct || ct._deleted) return;
+    map.set(String(k), {
+      id: ct.id || k,
+      slug: ct.slug || String(k),
+      name: ct.name || k,
+      icon: ct.icon || '🧩',
+      cat: ct.cat || '현장 추가',
+      isCustom: true
+    });
+  });
   (state.topicQuestions || []).forEach(q => {
     const k = String(q.topicId);
     if (!map.has(k)) {
-      map.set(k, { id: q.topicId, slug: k, name: q.topic || k, icon: '🧩', cat: '현장 추가' });
+      map.set(k, { id: q.topicId, slug: k, name: q.topic || k, icon: '🧩', cat: '현장 추가', isCustom: true });
     }
   });
   return Array.from(map.values());
+}
+
+function makeCustomTopicId(name) {
+  const slug = String(name || '').trim().toLowerCase().replace(/[^a-z0-9가-힣]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 12) || 'topic';
+  return `custom_${slug}_${Date.now().toString(36).slice(-4)}`;
 }
 
 // =========================================================================
@@ -2526,6 +2596,10 @@ function applyTopicOverridesLocal(ov) {
       else state.topicQuestions.push(item);
     }
   });
+}
+
+function applyCustomTopicsLocal(ct) {
+  state.customTopics = ct || {};
 }
 
 function updateSyncPill(overrideStatus = null) {
@@ -4013,7 +4087,12 @@ function advanceTopicPickTurn() {
 
 function selectTopicToPlay(topicId) {
   const qs = getActiveQuestionsForTopic(topicId);
-  if (!qs.length) { showToast('해당 주제에 활성화된 문항이 없습니다.', 'error'); return; }
+  if (!qs.length) {
+    const info = getTopicInfo(topicId);
+    showToast(`"${info.name}" 주제에 활성화된 문항이 없습니다. 첫 문제를 추가해 주세요!`, 'info');
+    if (typeof openEditModal === 'function') openEditModal('topic', null, info.name);
+    return;
+  }
   const pool = qs.slice(0, 8).map(q => q.id);
   const maxRounds = Math.min(4, Math.max(1, Math.floor(pool.length / 2) || pool.length));
 
@@ -5249,7 +5328,7 @@ function renderHostTopicConsole() {
   else if (tp === 'question') primaryBtn = `<button id="btn-topic-reveal-sel" class="btn-accent px-5 py-3 rounded-xl text-sm font-black">👀 대표 선택 공개 ▶</button>`;
   else if (tp === 'selector_reveal') primaryBtn = `<button id="btn-topic-score" class="btn-correct px-5 py-3 rounded-xl text-sm font-black">✨ 정답·예측 일괄 채점 ▶</button>`;
   else if (tp === 'answer_reveal') primaryBtn = `<button id="btn-topic-next-q" class="btn-accent px-5 py-3 rounded-xl text-sm font-black">${(state.topicPlayedCount || 0) + 1 < maxRounds ? `다음 ${roundNum + 1}라운드 준비 ▶` : '🏆 4라운드 완료 · 다음 팀 턴 ▶'}</button>`;
-  else primaryBtn = `<button id="btn-topic-back-grid" class="btn-accent px-5 py-3 rounded-xl text-sm font-black">📋 ${TOPIC_CATALOG.length}개 주제 보드로 돌아가기</button>`;
+  else primaryBtn = `<button id="btn-topic-back-grid" class="btn-accent px-5 py-3 rounded-xl text-sm font-black">📋 ${getAllTopicsList().length}개 주제 보드로 돌아가기</button>`;
 
   return `
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] xl:grid-cols-[minmax(0,1fr)_415px] gap-4 animate-enter">
@@ -5441,7 +5520,7 @@ function renderHostTopicGrid() {
     <div class="space-y-4 animate-enter">
       <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="stamp-badge" style="color: var(--accent);">TOPIC ARENA · ${TOPIC_CATALOG.length} TOPICS · 8문항 중 4라운드 투표</span>
+          <span class="stamp-badge" style="color: var(--accent);">TOPIC ARENA · ${topics.length} TOPICS · 8문항 중 4라운드 투표</span>
           <h2 class="font-serif-kr font-bold text-xl mt-1">고인물 주제 퀴즈 보드 (완료 ${completed.size} / ${topics.length})</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -5454,7 +5533,8 @@ function renderHostTopicGrid() {
               </button>
             `).join('')}
           </div>
-          <button id="btn-add-topic-q" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold">+ 현장 주제·문항 추가</button>
+          <button id="btn-new-topic" class="btn-accent px-3 py-1.5 rounded-xl text-xs font-bold">+ 새 주제 만들기</button>
+          <button id="btn-add-topic-q" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold">+ 문항 추가</button>
           ${completed.size ? `<button id="btn-reset-topic-done" class="btn-ghost px-3 py-1.5 rounded-xl text-xs" style="color:var(--crimson);">완료 초기화</button>` : ''}
         </div>
       </div>
@@ -5464,16 +5544,22 @@ function renderHostTopicGrid() {
           const qs = getActiveQuestionsForTopic(t.id);
           const isDone = completed.has(String(t.id));
           return `
-            <button data-select-topic="${esc(t.id)}" class="surface-card rounded-2xl p-4 text-left space-y-2 hover:border-[var(--accent)] transition relative overflow-hidden ${isDone ? 'opacity-65' : ''}">
-              <div class="flex items-center justify-between">
-                <span class="text-2xl">${t.icon}</span>
-                <span class="font-mono-kr text-[10px] px-1.5 py-0.5 rounded-full" style="background:${isDone ? 'var(--correct-soft)' : 'var(--bg-surface-2)'}; color:${isDone ? 'var(--correct)' : 'var(--text-muted)'};">
-                  ${isDone ? '✓ 완료' : `${qs.length}문항`}
-                </span>
-              </div>
-              <div class="font-bold text-sm leading-tight">${esc(t.name)}</div>
-              <div class="text-[11px]" style="color:var(--text-muted);">${esc(t.cat)}</div>
-            </button>
+            <div class="surface-card rounded-2xl p-4 text-left space-y-2 hover:border-[var(--accent)] transition relative overflow-hidden ${isDone ? 'opacity-65' : ''}">
+              <button data-select-topic="${esc(t.id)}" class="w-full text-left space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-2xl">${t.icon}</span>
+                  <span class="font-mono-kr text-[10px] px-1.5 py-0.5 rounded-full" style="background:${isDone ? 'var(--correct-soft)' : (qs.length === 0 ? 'var(--crimson-soft)' : 'var(--bg-surface-2)')}; color:${isDone ? 'var(--correct)' : (qs.length === 0 ? 'var(--crimson)' : 'var(--text-muted)')};">
+                    ${isDone ? '✓ 완료' : `${qs.length}문항`}
+                  </span>
+                </div>
+                <div class="font-bold text-sm leading-tight">${esc(t.name)}</div>
+                <div class="text-[11px] flex items-center gap-1" style="color:var(--text-muted);">
+                  <span>${esc(t.cat)}</span>
+                  ${t.isCustom ? `<span class="px-1 py-0 rounded text-[9px] font-bold" style="background:var(--accent-soft); color:var(--accent);">커스텀</span>` : ''}
+                </div>
+              </button>
+              ${t.isCustom ? `<button type="button" data-edit-custom-topic="${esc(t.id)}" title="주제 편집/삭제" class="btn-ghost px-1.5 py-0.5 rounded-lg text-[10px] absolute bottom-2 right-2">✏️</button>` : ''}
+            </div>
           `;
         }).join('')}
       </div>
@@ -5625,9 +5711,11 @@ function renderHostBank() {
             </select>
           ` : `
             <select id="bank-topic-select" class="input-analog w-auto text-xs py-1.5">
-              <option value="all">전체 ${TOPIC_CATALOG.length}개 주제</option>
-              ${getAllTopicsList().map(t => `<option value="${esc(t.id)}" ${String(state.bankTopicFilter) === String(t.id) ? 'selected' : ''}>${t.icon} ${esc(t.name)}</option>`).join('')}
+              <option value="all">전체 ${getAllTopicsList().length}개 주제</option>
+              ${getAllTopicsList().map(t => `<option value="${esc(t.id)}" ${String(state.bankTopicFilter) === String(t.id) ? 'selected' : ''}>${t.icon} ${esc(t.name)}${t.isCustom ? ' [커스텀]' : ''}</option>`).join('')}
             </select>
+            <button id="btn-bank-new-topic" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold">+ 새 주제</button>
+            ${state.bankTopicFilter !== 'all' && getTopicInfo(state.bankTopicFilter).isCustom ? `<button id="btn-bank-edit-topic" data-edit-custom-topic="${esc(state.bankTopicFilter)}" class="btn-ghost px-2.5 py-1.5 rounded-xl text-xs">✏️ 주제 편집</button>` : ''}
           `}
           <button id="btn-bank-add-new" class="btn-accent px-3.5 py-1.5 rounded-xl text-xs font-bold">+ 새 문제 추가</button>
         </div>
@@ -6129,7 +6217,7 @@ function renderBoardTopicStage() {
       <div class="h-full flex flex-col gap-3 overflow-hidden">
         <div class="flex items-center justify-between gap-4 px-2">
           <div>
-            <span class="stamp-badge text-sm" style="color:var(--accent);">🔥 고인물 주제 퀴즈 · ${TOPIC_CATALOG.length}개 분야 · 8문항 중 4라운드</span>
+            <span class="stamp-badge text-sm" style="color:var(--accent);">🔥 고인물 주제 퀴즈 · ${topics.length}개 분야 · 8문항 중 4라운드</span>
             <h1 class="font-black text-3xl xl:text-4xl mt-0.5">도전할 주제를 선택하세요!</h1>
           </div>
           <div class="surface-card rounded-2xl px-5 py-2.5 text-center shrink-0" style="border: 2.5px solid ${TEAM_COLORS[pickTeam].hex};">
@@ -6137,8 +6225,8 @@ function renderBoardTopicStage() {
             <div class="font-black text-2xl xl:text-3xl" style="color:${TEAM_COLORS[pickTeam].hex};">${esc(state.teams[pickTeam].name)}</div>
           </div>
         </div>
-        <div class="grid grid-cols-5 grid-rows-4 gap-3 flex-1 min-h-0">
-          ${topics.slice(0, 20).map(t => {
+        <div class="grid grid-cols-5 ${topics.length > 20 ? 'grid-rows-5' : 'grid-rows-4'} gap-3 flex-1 min-h-0">
+          ${topics.slice(0, 25).map(t => {
             const isDone = done.has(String(t.id));
             return `
               <div class="surface-card rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1 ${isDone ? 'opacity-45' : ''}" style="border-color:${isDone ? 'var(--correct-border)' : 'var(--border-strong)'};">
@@ -6751,7 +6839,7 @@ function renderPlayerTopicView(me) {
         <div class="inline-block px-3.5 py-1.5 rounded-xl text-xs font-black" style="background:${TEAM_COLORS[pickTeam].badgeBg}; color:${TEAM_COLORS[pickTeam].hex}; border:1px solid ${TEAM_COLORS[pickTeam].border};">
           🎯 이번 주제 선택권: ${esc(state.teams[pickTeam].name)}
         </div>
-        <p class="text-xs" style="color:var(--text-secondary);">TV 화면의 ${TOPIC_CATALOG.length}개 주제 중 선택이 끝나면 자동으로 전환됩니다!</p>
+        <p class="text-xs" style="color:var(--text-secondary);">TV 화면의 ${(state._remoteTopicCatalog || getAllTopicsList()).length}개 주제 중 선택이 끝나면 자동으로 전환됩니다!</p>
       </div>
     `;
   }
@@ -7567,7 +7655,7 @@ function openTuningModal() {
   };
 }
 
-function openEditModal(kind = 'random', qId = null) {
+function openEditModal(kind = 'random', qId = null, presetTopicName = '') {
   const isTopic = kind === 'topic';
   document.getElementById('eq-kind').value = kind;
   document.getElementById('eq-random-meta').classList.toggle('hidden', isTopic);
@@ -7580,7 +7668,12 @@ function openEditModal(kind = 'random', qId = null) {
   document.getElementById('eq-id').value = q ? q.id : '';
 
   if (isTopic) {
-    document.getElementById('eq-topic-name').value = q ? q.topic : '';
+    const dl = document.getElementById('eq-topic-datalist');
+    if (dl) {
+      dl.innerHTML = getAllTopicsList().map(t => `<option value="${esc(t.name)}">${esc(t.icon)} ${esc(t.cat)}</option>`).join('');
+    }
+    const defaultName = presetTopicName || (state.bankTab === 'topic' && state.bankTopicFilter && state.bankTopicFilter !== 'all' ? getTopicInfo(state.bankTopicFilter).name : '');
+    document.getElementById('eq-topic-name').value = q ? q.topic : defaultName;
     document.getElementById('eq-topic-tier').value = q ? getTopicDiff(q) : '보통';
     document.getElementById('eq-topic-sub').value = q ? (q.sub || '') : '';
     document.getElementById('eq-topic-ans').value = q ? String(q.ansIdx) : '0';
@@ -7603,6 +7696,23 @@ function openEditModal(kind = 'random', qId = null) {
 
   const m = document.getElementById('edit-modal');
   m.classList.remove('hidden'); m.classList.add('flex');
+}
+
+function openNewTopicModal(topicId = null) {
+  const m = document.getElementById('new-topic-modal');
+  if (!m) return;
+  const ct = topicId ? getTopicInfo(topicId) : null;
+  const isEdit = !!(ct && ct.isCustom);
+  document.getElementById('new-topic-modal-title').textContent = isEdit ? `주제 편집 (${ct.name})` : '+ 새 주제 만들기';
+  document.getElementById('nt-id').value = isEdit ? String(ct.id) : '';
+  document.getElementById('nt-name').value = isEdit ? (ct.name || '') : '';
+  document.getElementById('nt-cat').value = isEdit ? (ct.cat || '현장 추가') : '현장 추가';
+  document.getElementById('nt-icon').value = isEdit ? (ct.icon || '🧩') : '🧩';
+  document.getElementById('nt-open-q-wrap').classList.toggle('hidden', isEdit);
+  document.getElementById('nt-open-q').checked = !isEdit;
+  document.getElementById('btn-delete-nt').classList.toggle('hidden', !isEdit);
+  m.classList.remove('hidden'); m.classList.add('flex');
+  setTimeout(() => { const el = document.getElementById('nt-name'); if (el) el.focus(); }, 30);
 }
 
 function updateEditImgPreview() {
@@ -7766,6 +7876,8 @@ function bindDynamicEvents() {
     // Topic Quiz Director Actions
     root.querySelectorAll('[data-topic-pick-turn]').forEach(b => b.onclick = () => setTopicPickTurn(b.dataset.topicPickTurn));
     root.querySelectorAll('[data-select-topic]').forEach(b => b.onclick = () => selectTopicToPlay(b.dataset.selectTopic));
+    root.querySelectorAll('[data-edit-custom-topic]').forEach(b => b.onclick = (e) => { e.stopPropagation(); openNewTopicModal(b.dataset.editCustomTopic); });
+    bindClick('btn-new-topic', () => openNewTopicModal(null));
     bindClick('btn-add-topic-q', () => openEditModal('topic', null));
     bindClick('btn-reset-topic-done', () => resetTopicCompleted(null));
     bindClick('btn-topic-back-grid', backToTopicGrid);
@@ -7803,6 +7915,7 @@ function bindDynamicEvents() {
     if (bDom) bDom.onchange = () => { state.bankDomain = bDom.value; renderAll(); };
     const bTop = document.getElementById('bank-topic-select');
     if (bTop) bTop.onchange = () => { state.bankTopicFilter = bTop.value; renderAll(); };
+    bindClick('btn-bank-new-topic', () => openNewTopicModal(null));
     bindClick('btn-bank-add-new', () => openEditModal(state.bankTab === 'topic' ? 'topic' : 'random', null));
     root.querySelectorAll('[data-bank-launch]').forEach(b => b.onclick = () => { state.activeTab = 'play'; enterAcePrepOrLaunch(b.dataset.bankLaunch); });
     root.querySelectorAll('[data-bank-edit]').forEach(b => b.onclick = () => { const [k, id] = b.dataset.bankEdit.split(':'); openEditModal(k, id); });
@@ -8028,12 +8141,20 @@ function bindStaticShellEvents() {
 
     if (kind === 'topic') {
       const topicName = document.getElementById('eq-topic-name').value.trim() || '현장 추가 주제';
-      const foundTopic = getAllTopicsList().find(t => t.name === topicName);
-      const topicId = foundTopic ? foundTopic.id : ('custom_' + topicName.slice(0, 10));
-      const id = existingId || ('TC-' + Date.now().toString().slice(-4));
+      let foundTopic = getAllTopicsList().find(t => t.name === topicName);
+      if (!foundTopic) {
+        const newTid = makeCustomTopicId(topicName);
+        const newTopic = { id: newTid, slug: newTid, name: topicName, icon: '🧩', cat: '현장 추가', isCustom: true, createdAt: Date.now() };
+        if (!state.customTopics) state.customTopics = {};
+        state.customTopics[newTid] = newTopic;
+        if (state.fbUrl && fbConnected) fbWriteGlobal(`customTopics/${newTid}`, newTopic);
+        foundTopic = newTopic;
+      }
+      const topicId = foundTopic.id;
+      const id = existingId || ('TC-' + Date.now().toString(36).slice(-5).toUpperCase());
       const pickedDiff = document.getElementById('eq-topic-tier').value || '보통';
       const obj = {
-        id, topicId, topic: topicName,
+        id, topicId, topic: foundTopic.name,
         diff: pickedDiff,
         tier: pickedDiff === '쉬움' ? 'warm' : 'main',
         sub: document.getElementById('eq-topic-sub').value.trim() || '현장 출제',
@@ -8069,6 +8190,84 @@ function bindStaticShellEvents() {
     renderAll();
     showToast('문제를 저장하고 전 기기에 동기화했습니다!', 'success');
   };
+
+  // New / Edit Custom Topic Modal bindings
+  const closeNT = () => closeModal('new-topic-modal')();
+  const btnCloseNT = document.getElementById('btn-close-new-topic');
+  if (btnCloseNT) btnCloseNT.onclick = closeNT;
+  const btnCancelNT = document.getElementById('btn-cancel-nt');
+  if (btnCancelNT) btnCancelNT.onclick = closeNT;
+  document.querySelectorAll('[data-nt-icon]').forEach(b => {
+    b.onclick = () => { const inp = document.getElementById('nt-icon'); if (inp) inp.value = b.dataset.ntIcon; };
+  });
+  const btnDelNT = document.getElementById('btn-delete-nt');
+  if (btnDelNT) {
+    btnDelNT.onclick = () => {
+      const id = document.getElementById('nt-id').value.trim();
+      if (!id) return;
+      const info = getTopicInfo(id);
+      const qCount = state.topicQuestions.filter(q => String(q.topicId) === String(id)).length;
+      if (!confirm(`"${info.name}" 주제를 삭제할까요?${qCount ? `\n(이 주제에 속한 ${qCount}개 문항도 함께 삭제됩니다.)` : ''}`)) return;
+      if (!state.customTopics) state.customTopics = {};
+      state.customTopics[id] = { _deleted: true };
+      if (state.fbUrl && fbConnected) fbWriteGlobal(`customTopics/${id}`, { _deleted: true });
+      state.topicQuestions.filter(q => String(q.topicId) === String(id)).forEach(q => {
+        state.topicOverrides[q.id] = { _deleted: true };
+        if (state.fbUrl && fbConnected) fbWriteGlobal(`topicOverrides/${q.id}`, { _deleted: true });
+      });
+      state.topicQuestions = state.topicQuestions.filter(q => String(q.topicId) !== String(id));
+      state.topicCompletedIds = (state.topicCompletedIds || []).filter(cid => String(cid) !== String(id));
+      if (String(state.bankTopicFilter) === String(id)) state.bankTopicFilter = 'all';
+      if (String(state.topicActiveId) === String(id)) state.topicPhase = 'grid';
+      saveState(true);
+      closeNT();
+      renderAll();
+      showToast(`"${info.name}" 주제를 삭제했습니다.`, 'info');
+    };
+  }
+  const ntForm = document.getElementById('new-topic-form');
+  if (ntForm) {
+    ntForm.onsubmit = (e) => {
+      e.preventDefault();
+      const existingId = document.getElementById('nt-id').value.trim();
+      const name = document.getElementById('nt-name').value.trim();
+      if (!name) { showToast('주제명을 입력해 주세요.', 'error'); return; }
+      const cat = document.getElementById('nt-cat').value.trim() || '현장 추가';
+      const icon = document.getElementById('nt-icon').value.trim() || '🧩';
+      const openQ = !existingId && document.getElementById('nt-open-q').checked;
+
+      // Prevent duplicate name collision against another topic
+      const dup = getAllTopicsList().find(t => t.name === name && String(t.id) !== String(existingId));
+      if (dup) { showToast(`이미 "${name}" 주제가 있습니다!`, 'error'); return; }
+
+      const id = existingId || makeCustomTopicId(name);
+      const topicObj = {
+        id, slug: id, name, icon, cat, isCustom: true,
+        createdAt: existingId && state.customTopics[id] ? (state.customTopics[id].createdAt || Date.now()) : Date.now()
+      };
+      if (!state.customTopics) state.customTopics = {};
+      state.customTopics[id] = topicObj;
+      if (state.fbUrl && fbConnected) fbWriteGlobal(`customTopics/${id}`, topicObj);
+
+      // Rename topic label on all existing questions inside this custom topic
+      if (existingId) {
+        state.topicQuestions.forEach(q => {
+          if (String(q.topicId) === String(id)) {
+            q.topic = name;
+            state.topicOverrides[q.id] = Object.assign({}, state.topicOverrides[q.id] || {}, q);
+            if (state.fbUrl && fbConnected) fbWriteGlobal(`topicOverrides/${q.id}`, state.topicOverrides[q.id]);
+          }
+        });
+      }
+
+      if (state.bankTab === 'topic') state.bankTopicFilter = id;
+      saveState(true);
+      closeNT();
+      renderAll();
+      showToast(existingId ? `"${name}" 주제를 수정했습니다.` : `"${icon} ${name}" 새 주제를 추가했습니다!`, 'success');
+      if (openQ) openEditModal('topic', null, name);
+    };
+  }
 
   // Host keyboard shortcuts
   window.addEventListener('keydown', (e) => {

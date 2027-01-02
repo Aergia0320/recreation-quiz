@@ -360,8 +360,9 @@
         <!-- Topic-specific metadata -->
         <div id="eq-topic-meta" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div>
-            <label class="block text-[11px] mb-0.5" style="color: var(--text-secondary);">주제명 (자유 입력 가능)</label>
-            <input id="eq-topic-name" type="text" class="input-analog text-xs sm:text-sm py-1.5" placeholder="예: 워프레임 / 현장 추가 주제" />
+            <label class="block text-[11px] mb-0.5" style="color: var(--text-secondary);">주제명 (선택 또는 새 이름 입력)</label>
+            <input id="eq-topic-name" type="text" list="eq-topic-datalist" class="input-analog text-xs sm:text-sm py-1.5" placeholder="예: 영화·드라마 / 현장 추가 주제" />
+            <datalist id="eq-topic-datalist"></datalist>
           </div>
           <div>
             <label class="block text-[11px] mb-0.5" style="color: var(--text-secondary);">난이도</label>
@@ -433,6 +434,56 @@
           <button type="button" id="btn-delete-eq" class="text-xs px-3 py-2 rounded-lg hidden" style="color: var(--crimson); background-color: var(--crimson-soft);">이 문제 삭제</button>
           <div class="flex items-center gap-2 ml-auto">
             <button type="button" id="btn-cancel-edit" class="btn-ghost px-4 py-2 rounded-xl text-sm">취소</button>
+            <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-sm font-semibold">저장하기</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- New / Edit Custom Topic Modal -->
+  <div id="new-topic-modal" class="fixed inset-0 z-[76] hidden items-center justify-center p-4" style="background: rgba(15, 13, 11, 0.72); backdrop-filter: blur(5px);">
+    <div class="surface-card rounded-2xl w-full max-w-md p-5 sm:p-6 animate-enter space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="new-topic-modal-title" class="font-serif-kr font-bold text-lg">+ 새 주제 만들기</h3>
+        <button type="button" id="btn-close-new-topic" class="btn-ghost p-1.5 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="new-topic-form" class="space-y-3">
+        <input type="hidden" id="nt-id" value="" />
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">주제명 <span style="color: var(--crimson);">*</span></label>
+          <input id="nt-name" type="text" class="input-analog text-sm py-2" placeholder="예: 영화·드라마, 프로야구, 아이돌, 보드게임" maxlength="24" required />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">분류 태그</label>
+          <input id="nt-cat" type="text" class="input-analog text-sm py-2" placeholder="예: 현장 추가, 게임, 예능·문화, 스포츠" maxlength="16" value="현장 추가" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">아이콘 (이모지)</label>
+          <div class="flex items-center gap-2">
+            <input id="nt-icon" type="text" class="input-analog w-16 text-center text-xl py-1.5" maxlength="4" value="🧩" />
+            <div id="nt-icon-picks" class="flex flex-wrap gap-1">
+              <button type="button" data-nt-icon="🧩" class="btn-ghost px-2 py-1 rounded-lg text-base">🧩</button>
+              <button type="button" data-nt-icon="🎮" class="btn-ghost px-2 py-1 rounded-lg text-base">🎮</button>
+              <button type="button" data-nt-icon="🎬" class="btn-ghost px-2 py-1 rounded-lg text-base">🎬</button>
+              <button type="button" data-nt-icon="🎵" class="btn-ghost px-2 py-1 rounded-lg text-base">🎵</button>
+              <button type="button" data-nt-icon="⚽" class="btn-ghost px-2 py-1 rounded-lg text-base">⚽</button>
+              <button type="button" data-nt-icon="🍜" class="btn-ghost px-2 py-1 rounded-lg text-base">🍜</button>
+              <button type="button" data-nt-icon="✈️" class="btn-ghost px-2 py-1 rounded-lg text-base">✈️</button>
+              <button type="button" data-nt-icon="📚" class="btn-ghost px-2 py-1 rounded-lg text-base">📚</button>
+              <button type="button" data-nt-icon="🔥" class="btn-ghost px-2 py-1 rounded-lg text-base">🔥</button>
+              <button type="button" data-nt-icon="🏆" class="btn-ghost px-2 py-1 rounded-lg text-base">🏆</button>
+            </div>
+          </div>
+        </div>
+        <label id="nt-open-q-wrap" class="flex items-center gap-2 text-xs cursor-pointer pt-1" style="color: var(--text-secondary);">
+          <input id="nt-open-q" type="checkbox" checked class="accent-[var(--accent)]" />
+          <span>주제 저장 후 바로 첫 문제 추가 창 열기</span>
+        </label>
+        <div class="flex items-center justify-between pt-3 border-t" style="border-color: var(--border);">
+          <button type="button" id="btn-delete-nt" class="text-xs px-3 py-2 rounded-lg hidden" style="color: var(--crimson); background-color: var(--crimson-soft);">이 주제 삭제</button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" id="btn-cancel-nt" class="btn-ghost px-4 py-2 rounded-xl text-sm">취소</button>
             <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-sm font-semibold">저장하기</button>
           </div>
         </div>

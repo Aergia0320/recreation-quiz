@@ -81,7 +81,12 @@ function advanceTopicPickTurn() {
 
 function selectTopicToPlay(topicId) {
   const qs = getActiveQuestionsForTopic(topicId);
-  if (!qs.length) { showToast('해당 주제에 활성화된 문항이 없습니다.', 'error'); return; }
+  if (!qs.length) {
+    const info = getTopicInfo(topicId);
+    showToast(`"${info.name}" 주제에 활성화된 문항이 없습니다. 첫 문제를 추가해 주세요!`, 'info');
+    if (typeof openEditModal === 'function') openEditModal('topic', null, info.name);
+    return;
+  }
   const pool = qs.slice(0, 8).map(q => q.id);
   const maxRounds = Math.min(4, Math.max(1, Math.floor(pool.length / 2) || pool.length));
 

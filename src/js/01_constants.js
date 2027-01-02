@@ -266,6 +266,7 @@ function createInitialState() {
     gameConfig: createDefaultGameConfig(),
     questionOverrides: {},
     topicOverrides: {},
+    customTopics: {},
 
     // Live dramatic overlays & events
     tieBreak: null,              // { active, leaders, winnerId, startedAt }

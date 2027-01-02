@@ -903,6 +903,10 @@ function applyTopicOverridesLocal(ov) {
   });
 }
 
+function applyCustomTopicsLocal(ct) {
+  state.customTopics = ct || {};
+}
+
 function updateSyncPill(overrideStatus = null) {
   const pill = document.getElementById('sync-status-pill');
   if (!pill) return;

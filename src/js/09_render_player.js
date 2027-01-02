@@ -367,7 +367,7 @@ function renderPlayerTopicView(me) {
         <div class="inline-block px-3.5 py-1.5 rounded-xl text-xs font-black" style="background:${TEAM_COLORS[pickTeam].badgeBg}; color:${TEAM_COLORS[pickTeam].hex}; border:1px solid ${TEAM_COLORS[pickTeam].border};">
           🎯 이번 주제 선택권: ${esc(state.teams[pickTeam].name)}
         </div>
-        <p class="text-xs" style="color:var(--text-secondary);">TV 화면의 ${TOPIC_CATALOG.length}개 주제 중 선택이 끝나면 자동으로 전환됩니다!</p>
+        <p class="text-xs" style="color:var(--text-secondary);">TV 화면의 ${(state._remoteTopicCatalog || getAllTopicsList()).length}개 주제 중 선택이 끝나면 자동으로 전환됩니다!</p>
       </div>
     `;
   }
