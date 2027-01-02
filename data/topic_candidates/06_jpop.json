@@ -1,0 +1,286 @@
+[
+ {
+  "id": "T06-W1",
+  "topicId": 6,
+  "topic": "J-POP",
+  "tier": "warm",
+  "sub": "빌보드 재팬 연간 Hot 100 2024~2026",
+  "q": "빌보드 재팬 연간 종합 싱글(Hot 100)에서 2024년·2025년·2026년 1위를 차지한 곡을 순서대로 바르게 나열한 것은?",
+  "opts": [
+   "Bling-Bang-Bang-Born → 오토노케 → IRIS OUT",
+   "Bling-Bang-Bang-Born → 라일락 → IRIS OUT",
+   "Bling-Bang-Bang-Born → 라일락 → Brand New",
+   "라일락 → Bling-Bang-Bang-Born → IRIS OUT"
+  ],
+  "ansIdx": 1,
+  "hint": "마슐 주제가가 2024년을 휩쓴 뒤, 이듬해에는 망각 배터리 오프닝으로 쓰인 밴드의 청춘곡이 정상을 밟았고 2026년은 극장판 체인소맨 주제가가 거머쥐었다.",
+  "exp": "빌보드 재팬 연간 Hot 100은 2024년 Creepy Nuts 〈Bling-Bang-Bang-Born〉, 2025년 Mrs. GREEN APPLE 〈라일락〉, 2026년 요네즈 켄시 〈IRIS OUT〉 순으로 1위를 기록했다. 〈오토노케〉는 2025년 해외 차트 1위였고, 〈Brand New〉는 2026년 레코드 대상 수상곡이다.",
+  "sources": [
+   "https://www.billboard-japan.com/special/detail/4654",
+   "https://www.billboard-japan.com/special/detail/5050",
+   "https://www.billboard-japan.com/d_news/detail/167908"
+  ],
+  "selected": true,
+  "note": "빌보드 재팬 공식 2024·2025·2026 연간 Hot 100 발표 기사로 3개년 1위 곡을 직접 교차 검증함."
+ },
+ {
+  "id": "T06-W2",
+  "topicId": 6,
+  "topic": "J-POP",
+  "tier": "warm",
+  "sub": "일본 레코드 대상 4연패 계보",
+  "q": "2026년 제68회 일본 레코드 대상에서 Mrs. GREEN APPLE은 사상 첫 4연패를 달성했다. 2023~2026년 대상 수상곡 순서로 옳은 것은?",
+  "opts": [
+   "케세라세라 → 달링 → 라일락 → Brand New",
+   "Soranji → 케세라세라 → 라일락 → 달링",
+   "케세라세라 → 라일락 → lulu. → Brand New",
+   "케세라세라 → 라일락 → 달링 → Brand New"
+  ],
+  "ansIdx": 3,
+  "hint": "첫해의 스페인어 관용구로 포문을 연 뒤, 이듬해 봄꽃 제목의 애니메이션 오프닝을 거쳐 2025년 친근한 애칭, 2026년 새 출발을 뜻하는 영어 제목으로 이어졌다.",
+  "exp": "Mrs. GREEN APPLE은 2023년 〈케세라세라〉, 2024년 〈라일락〉, 2025년 〈달링〉, 2026년 〈Brand New〉로 일본 레코드 대상 68년 역사상 최초의 4연패를 세웠다. 〈Soranji〉와 〈lulu.〉는 히트곡이지만 대상 수상곡은 아니다.",
+  "sources": [
+   "https://natalie.mu/music/news/705541",
+   "https://barks.jp/news/1113170/",
+   "https://www.oricon.co.jp/news/2503737/full/"
+  ],
+  "selected": true,
+  "note": "2026년 12월 30일 제68회 일본 레코드 대상 결과(Natalie·BARKS·Oricon)로 2023~2026 4연패 수상곡 순서를 검증함."
+ },
+ {
+  "id": "T06-W3",
+  "topicId": 6,
+  "topic": "J-POP",
+  "tier": "warm",
+  "sub": "극장판 체인소맨 레제 편 주제가",
+  "q": "2025년 개봉한 극장판 〈체인소맨: 레제 편〉의 오프닝 주제가와 엔딩 테마의 아티스트·곡명 조합으로 옳은 것은?",
+  "opts": [
+   "OP IRIS OUT · ED 요네즈·우타다 'JANE DOE'",
+   "OP KICK BACK · ED 요네즈·우타다 'JANE DOE'",
+   "OP JANE DOE · ED 요네즈·아이묭 'IRIS OUT'",
+   "OP IRIS OUT · ED 요네즈·Vaundy 'JANE DOE'"
+  ],
+  "ansIdx": 0,
+  "hint": "TV판 오프닝을 불렀던 싱어송라이터가 두 곡을 모두 프로듀싱했고, 엔딩에는 'First Love'로 유명한 디바가 보컬로 참여해 신원 미상 여성을 뜻하는 제목을 노래했다.",
+  "exp": "극장판 〈체인소맨: 레제 편〉은 요네즈 켄시 단독 곡 〈IRIS OUT〉이 주제가, 우타다 히카루와 합작한 〈JANE DOE〉가 엔딩 테마다. 〈KICK BACK〉은 TV 애니메이션 1기 오프닝이며, 아이묭·Vaundy는 본 극장판 합작 주자가 아니다.",
+  "sources": [
+   "https://reissuerecords.net/discography/janedoe_irisout/",
+   "https://chainsawman.dog/news/260109_01/"
+  ],
+  "selected": false,
+  "note": "요네즈 켄시 공식 REISSUE RECORDS와 체인소맨 공식 뉴스로 OP 〈IRIS OUT〉 및 우타다 히카루 합작 ED 〈JANE DOE〉를 검증함."
+ },
+ {
+  "id": "T06-W4",
+  "topicId": 6,
+  "topic": "J-POP",
+  "tier": "warm",
+  "sub": "제77회 NHK 홍백가합전(2026)",
+  "q": "2026년 12월 31일 방송된 제77회 NHK 홍백가합전의 승패 결과와 전체 대미(오오토리) 가수로 옳은 것은?",
+  "opts": [
+   "홍조가 3연승했고 미시아가 2년 연속 대미를 장식했다",
+   "백조가 3연승했고 요네즈 켄시가 처음 대미를 장식했다",
+   "백조가 3연승했고 미세스 그린 애플이 대미를 장식했다",
+   "홍조가 역전승했고 미세스 그린 애플이 대미를 장식했다"
+  ],
+  "ansIdx": 2,
+  "hint": "남성 팀이 심사위원·현장·시청자 투표에서 모두 앞서며 연승 행진을 이어 갔고, 전날 레코드 대상 4연패를 달성한 3인조 밴드가 2년 연속 마지막 무대에 올랐다.",
+  "exp": "제77회 NHK 홍백가합전에서는 백조가 모든 투표 부문에서 앞서며 3년 연속 우승(통산 백조 43승·홍조 34승)을 거뒀다. 홍조 피날레는 8년 연속 MISIA였고, 프로그램 전체 대미는 2년 연속 Mrs. GREEN APPLE이 맡았다.",
+  "sources": [
+   "https://www.oricon.co.jp/news/2503443/full/",
+   "https://www.thefirsttimes.jp/news/0000945640/",
+   "https://mainichi.jp/articles/20261231/k00/00m/200/165000c"
+  ],
+  "selected": false,
+  "note": "2026년 12월 31일 Oricon·마이니치신문·THE FIRST TIMES 보도로 백조 3연승 및 Mrs. GREEN APPLE 2년 연속 오오토리를 검증함."
+ },
+ {
+  "id": "T06-M1",
+  "topicId": 6,
+  "topic": "J-POP",
+  "tier": "main",
+  "sub": "Ado 대표곡 제공 프로듀서 교차",
+  "q": "가수 Ado의 대표곡 4곡과 작사·작곡에 참여한 프로듀서 연결이 올바르지 않은 것은?",
+  "opts": [
+   "〈唱(쇼)〉 — Ayase 작사·작곡",
+   "〈시끄러워〉 — syudou 작사·작곡",
+   "〈신시대〉 — 나카타 야스타카 작사·작곡",
+   "〈나는 최강〉 — 오모리 모토키 작사·작곡"
+  ],
+  "ansIdx": 0,
+  "hint": "유니버설 스튜디오 재팬의 할로윈 댄스 테마로 폭발적 인기를 끈 이 곡은, 〈오도(踊)〉를 함께 빚은 일렉트로닉 콤비와 FAKE TYPE. 보컬이 손을 맞잡은 결과물이다.",
+  "exp": "〈唱(쇼)〉는 Giga·TeddyLoid가 작곡·편곡하고 TOPHAMHAT-KYO가 작사한 곡이다. Ayase가 Ado에게 제공한 곡은 〈Episode X〉이며, syudou·나카타 야스타카·오모리 모토키 연결은 모두 맞다.",
+  "sources": [
+   "https://sp.universal-music.co.jp/ado/adonobestadobum/",
+   "https://www.billboard-japan.com/d_news/detail/128392/2"
+  ],
+  "selected": true,
+  "note": "유니버설 뮤직 공식 베스트앨범 트랙 크레딧과 빌보드 재팬 기사로 Ado 4곡 제공진 및 〈唱〉 Giga·TeddyLoid·TOPHAMHAT-KYO를 검증함."
+ },
+ {
+  "id": "T06-M2",
+  "topicId": 6,
+  "topic": "J-POP",
+  "tier": "main",
+  "sub": "2024~2026 애니 타이업 교차",
+  "q": "2024~2026년 화제작 애니메이션과 오프닝·엔딩 주제곡의 아티스트 연결이 틀린 것은?",
+  "opts": [
+   "〈주술회전〉 3기 사멸회유 OP — King Gnu 〈AIZO〉",
+   "〈스파이 패밀리〉 3기 OP — 스피츠 〈등불을 지키다〉",
+   "〈지. -지구의 운동에 대하여-〉 OP — 요루시카 〈괴수〉",
+   "〈극장판 하이큐!! 쓰레기장의 결전〉 — SPYAIR 〈오렌지〉"
+  ],
+  "ansIdx": 2,
+  "hint": "지동설을 좇는 중세 애니메이션의 엔딩은 해당 2인조 밴드가 맡았지만, 약 3년 만의 신곡으로 돌아와 오프닝을 연 주인공은 삿포로 출신 5인조 밴드다.",
+  "exp": "〈지. -지구의 운동에 대하여-〉의 오프닝 〈괴수〉는 사카낙션이 약 3년 만에 발표한 신곡이며, 요루시카는 엔딩곡 〈아포리아〉와 〈뱀〉을 담당했다. King Gnu 〈AIZO〉(2026), 스피츠 〈등불을 지키다〉(2025), SPYAIR 〈오렌지〉(2024)는 모두 옳은 연결이다.",
+  "sources": [
+   "https://www.lisani.jp/0000278514/",
+   "https://jujutsukaisen.jp/music/",
+   "https://spice.eplus.jp/articles/341401"
+  ],
+  "selected": true,
+  "note": "리스아니·주술회전 공식·SPICE 기사로 사카낙션 〈괴수〉(OP)·요루시카(ED), King Gnu 〈AIZO〉(2026), 스피츠(2025), SPYAIR(2024)을 검증함."
+ },
+ {
+  "id": "T06-M3",
+  "topicId": 6,
+  "topic": "J-POP",
+  "tier": "main",
+  "sub": "보컬로이드P 출신 J-POP 아티스트 계보",
+  "q": "보컬로이드 프로듀서(보카로P)로 활동하다 J-POP 주류로 도약한 아티스트와 과거 명의·대표곡 연결이 틀린 것은?",
+  "opts": [
+   "요네즈 켄시 — 하치 · 〈모래의 행성〉",
+   "스다 케이나 — n-buna · 〈투명 엘레지〉",
+   "사사노마리이 — 네코보로 · 〈자상무색〉",
+   "호리에 쇼타 — kemu · 〈육조년과 하룻밤 이야기〉"
+  ],
+  "ansIdx": 1,
+  "hint": "〈샤를〉로 보컬로이드 전설을 쓰고 셀프 커버로 사랑받은 싱어송라이터의 옛 활동명은 풍선을 뜻하는 영어 단어다. 해당 짝의 곡은 요루시카를 이끄는 작곡가의 작품이다.",
+  "exp": "스다 케이나의 보카로P 명의는 '벌룬(バルーン)'이며 대표곡은 〈샤를〉이다. 〈투명 엘레지〉를 만든 n-buna는 밴드 요루시카의 작곡가이고, 나머지 세 연결은 모두 실제 보카로P 출신 계보와 일치한다.",
+  "sources": [
+   "https://natalie.mu/music/pp/sudakeina05",
+   "https://en.wikipedia.org/wiki/N-buna",
+   "https://ja.wikipedia.org/wiki/%E3%83%9C%E3%82%AB%E3%83%ADP%E3%81%AE%E4%B8%80%E8%A6%A7"
+  ],
+  "selected": true,
+  "note": "Natalie 특집과 Wikipedia로 스다 케이나=벌룬(샤를), n-buna=요루시카(투명 엘레지), 요네즈=하치, 사사노마리이=네코보로, 호리에 쇼타=kemu를 검증함."
+ },
+ {
+  "id": "T06-M4",
+  "topicId": 6,
+  "topic": "J-POP",
+  "tier": "main",
+  "sub": "슈퍼밴드 Aooo 결성과 이름 유래",
+  "q": "전 아카이코엔 보컬 이시노 리코와 보카로P 출신 스리·츠미키, 베이시스트 야마모토 히카루가 뭉친 밴드 'Aooo'에 대한 설명으로 옳은 것은?",
+  "opts": [
+   "네 멤버 이름의 영문 첫 글자를 조합한 팀명이다",
+   "늑대의 울음소리를 딴 의성어에서 유래한 팀명이다",
+   "보컬 이시노 리코만 단독으로 전곡 작사를 맡는다",
+   "멤버 네 명의 혈액형(A형 1명·O형 3명)이 유래다"
+  ],
+  "ansIdx": 3,
+  "hint": "발음은 야생 동물의 울음소리처럼 들리지만, 사실 병원에서 검사하면 나오는 생물학적 분류 기호 네 개를 대소문자로 늘어놓은 것이다.",
+  "exp": "밴드명 Aooo(아우)는 이시노 리코가 A형이고 스리·야마모토 히카루·츠미키 세 명이 모두 O형이라는 점에 착안해 네 사람의 혈액형을 나열한 것이다. 또한 네 멤버 전원이 작사·작곡에 참여한다.",
+  "sources": [
+   "https://natalie.mu/music/news/541653",
+   "https://natalie.mu/music/pp/aooo/page/2",
+   "https://skream.jp/news/2024/05/aooo_spotlight_cam.php"
+  ],
+  "selected": true,
+  "note": "Natalie 첫 라이브 리포트·인터뷰 및 Skream 기사로 Aooo 팀명의 혈액형 유래(A+O+O+O)와 4인 전원 작사·작곡 체제를 검증함."
+ },
+ {
+  "id": "T06-M5",
+  "topicId": 6,
+  "topic": "J-POP",
+  "tier": "main",
+  "sub": "빌보드 재팬 해외 차트 2024~2026",
+  "q": "일본 외 해외 스트리밍을 집계하는 빌보드 재팬 'Global Japan Songs Excl. Japan'의 2024~2026년 연간 1위 곡 순서로 옳은 것은?",
+  "opts": [
+   "Bling-Bang-Bang-Born → 오토노케 → IRIS OUT",
+   "Bling-Bang-Bang-Born → 라일락 → IRIS OUT",
+   "아이돌 → Bling-Bang-Bang-Born → 오토노케",
+   "오토노케 → Bling-Bang-Bang-Born → IRIS OUT"
+  ],
+  "ansIdx": 0,
+  "hint": "국내 차트와 달리 2025년 해외 정상을 지킨 쪽도 힙합 듀오의 애니메이션 오프닝이었다. 마슐에서 단다단을 거쳐 2026년 체인소맨 극장판으로 바통이 넘어갔다.",
+  "exp": "해외 일본곡 연간 차트는 2024년 Creepy Nuts 〈Bling-Bang-Bang-Born〉, 2025년 Creepy Nuts 〈오토노케〉(2위 〈Bling-Bang-Bang-Born〉), 2026년 요네즈 켄시 〈IRIS OUT〉 순이다. 〈라일락〉은 2025년 일본 내 Hot 100 1위였다.",
+  "sources": [
+   "https://www.billboard-japan.com/d_news/detail/144123",
+   "https://www.billboard-japan.com/d_news/detail/156149/2",
+   "https://www.billboard-japan.com/d_news/detail/167929"
+  ],
+  "selected": false,
+  "note": "빌보드 재팬 공식 2024·2025·2026 Global Japan Songs Excl. Japan 연간 결산 기사로 3개년 1위 곡을 검증함."
+ },
+ {
+  "id": "T06-M6",
+  "topicId": 6,
+  "topic": "J-POP",
+  "tier": "main",
+  "sub": "빌보드 재팬 작사가·아티스트 연속 1위",
+  "q": "2026년 빌보드 재팬 연간 차트에서 Mrs. GREEN APPLE과 보컬 오모리 모토키가 세운 연속 1위 기록으로 옳은 것은?",
+  "opts": [
+   "종합 싱글 Hot 100 3연패와 작사가 3연패를 달성했다",
+   "아티스트 100 3연패와 작사·작곡가 4연패를 달성했다",
+   "아티스트 100 4연패와 작사·작곡가 2연패를 달성했다",
+   "해외 재팬 송스 3연패와 아티스트 100 2연패를 달성했다"
+  ],
+  "ansIdx": 1,
+  "hint": "밴드 종합 순위는 2024년부터 세 해째 정상에 올랐고, 프런트맨 개인의 창작 부문은 그보다 한 해 빠른 2023년부터 1위 자리를 내주지 않았다.",
+  "exp": "Mrs. GREEN APPLE은 2024~2026년 빌보드 재팬 Artist 100 사상 최초 3연패를 기록했고, 오모리 모토키는 2023~2026년 작사가·작곡가 차트 4년 연속 1위에 올랐다. 2026년 Hot 100과 해외 차트 1위는 요네즈 켄시의 〈IRIS OUT〉이다.",
+  "sources": [
+   "https://www.billboard-japan.com/special/detail/5541",
+   "https://www.billboard-japan.com/d_news/detail/167905"
+  ],
+  "selected": false,
+  "note": "빌보드 재팬 2026 연간 특집(5541)과 Top Lyricists 기사(167905)로 Artist 100 3연패 및 오모리 모토키 작사·작곡 4연패를 검증함."
+ },
+ {
+  "id": "T06-M7",
+  "topicId": 6,
+  "topic": "J-POP",
+  "tier": "main",
+  "sub": "SPYAIR 대표 애니메이션 타이업 계보",
+  "q": "일본 록밴드 SPYAIR가 보컬 교체 전후에 걸쳐 맡은 대표 애니메이션 주제가 계보로 옳지 않은 것은?",
+  "opts": [
+   "〈은혼〉 2기 엔딩으로 〈사무라이 하트〉를 발표했다",
+   "〈하이큐!!〉 극장판 주제가 〈오렌지〉로 2억 재생을 넘겼다",
+   "〈귀멸의 칼날〉 극장판 주제가로 〈이매지네이션〉을 냈다",
+   "〈건담 철혈의 오펀스〉 오프닝 〈RAGE OF DUST〉를 불렀다"
+  ],
+  "ansIdx": 2,
+  "hint": "네트 너머로 공을 넘기는 청춘 스포츠물 첫 시즌을 열었던 곡이 전혀 다른 시대극 액션의 대표 테마처럼 둔갑해 있다.",
+  "exp": "〈이매지네이션〉은 〈귀멸의 칼날〉이 아니라 TV 애니메이션 〈하이큐!!〉 1기 오프닝 주제곡이다. SPYAIR는 〈은혼〉 〈사무라이 하트〉, 〈건담 철혈의 오펀스〉 〈RAGE OF DUST〉에 이어 2024년 〈극장판 하이큐!!〉 주제가 〈오렌지〉로 누적 2억 스트리밍을 돌파했다.",
+  "sources": [
+   "https://www.spyair.net/info/archive/?586611",
+   "https://natalie.mu/music/news/704512"
+  ],
+  "selected": false,
+  "note": "SPYAIR 공식 2026년 BEST OF ANIME 트랙 리스트와 Natalie 라이브 리포트로 전 타이업 목록과 〈오렌지〉 2억 재생 기록을 검증함."
+ },
+ {
+  "id": "T06-M8",
+  "topicId": 6,
+  "topic": "J-POP",
+  "tier": "main",
+  "sub": "SPY×FAMILY 시즌 1~3 주제가 변천",
+  "q": "TV 애니메이션 〈스파이 패밀리〉 시즌 1부터 2025년 시즌 3까지 오프닝·엔딩을 맡은 아티스트 조합으로 틀린 것은?",
+  "opts": [
+   "시즌 1 1쿨 — 히게단(OP)과 호시노 겐(ED)",
+   "시즌 1 2쿨 — 범프 오브 치킨(OP)과 yama(ED)",
+   "시즌 2 — Ado(OP)와 Vaundy(ED)",
+   "시즌 3 — 요네즈 켄시(OP)와 이쿠타 리라(ED)"
+  ],
+  "ansIdx": 3,
+  "hint": "2025년 가을 방영된 시즌의 엔딩은 YOASOBI 보컬의 솔로곡이 맞지만, 오프닝은 〈로빈슨〉과 〈체리〉로 유명한 일본 국민 록밴드가 맡았다.",
+  "exp": "2025년 10월 방영된 〈스파이 패밀리〉 시즌 3의 오프닝은 요네즈 켄시가 아니라 스피츠의 〈등불을 지키다〉이며, 엔딩은 이쿠타 리라의 〈Actor〉다. 시즌 1의 히게단·호시노 겐·범프 오브 치킨·yama와 시즌 2의 Ado·Vaundy 조합은 모두 정확하다.",
+  "sources": [
+   "https://spice.eplus.jp/articles/341401",
+   "https://anime-song-info.com/spy-family-op-ed-22sp/",
+   "https://skream.jp/news/2023/12/vaundy_doraemon_timeparadox.php"
+  ],
+  "selected": false,
+  "note": "SPICE·Skream·애니송 정리 자료로 스파이 패밀리 시즌 1~3 전 OP/ED 담당 아티스트(시즌 3 OP 스피츠, ED 이쿠타 리라)를 검증함."
+ }
+]

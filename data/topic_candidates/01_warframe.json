@@ -1,0 +1,281 @@
+[
+ {
+  "id": "T01-W1",
+  "topicId": 1,
+  "topic": "워프레임",
+  "tier": "warm",
+  "sub": "다중 무기군 획득",
+  "q": "쿠바 리치·파보스의 자매들·테크노사이트 코다 세 적대자 무기군의 획득 규칙을 비교할 때 옳은 것은?",
+  "opts": [
+   "코다는 토큰을 모아 상점에서 로테이션 무기를 고른다",
+   "자매들은 모든 테넷 무기를 레일잭 상점에서 교환한다",
+   "쿠바 리치는 백신 모드를 꽂아 1회 판정으로 추적한다",
+   "세 적대자 모두 동시에 활성화해 병행 토벌이 가능하다"
+  ],
+  "ansIdx": 0,
+  "hint": "1999년 보이밴드 변종은 사냥 직후 총을 떨어뜨리지 않는다. 대신 4일마다 진열장이 바뀌는 홀바니아의 진열대를 찾아가야 한다.",
+  "exp": "테크노사이트 코다는 격파 시 라이브 하트셀을 지급해 엘레노어가 4일 주기로 판매하는 무기를 골라 사는 구조다. 파보스의 자매들은 근접 등 일부만 에르고 글래스트 상점 교환이며, 백신 모드는 코다 전용이고 적대자는 세 진영 통틀어 1체만 활성화된다.",
+  "sources": [
+   "https://www.warframe.com/en/news/technocyte-coda-deep-dive",
+   "https://warframe.fandom.com/wiki/Sisters_of_Parvos"
+  ],
+  "selected": true,
+  "note": "2025년 3월 Techrot Encore 공식 딥다이브 기준, 코다는 라이브 하트셀 교환 방식이며 적대자 동시 활성화 불가."
+ },
+ {
+  "id": "T01-W2",
+  "topicId": 1,
+  "topic": "워프레임",
+  "tier": "warm",
+  "sub": "포르마·극성 체계",
+  "q": "2025년 오라 포르마가 '옴니 포르마'로 개편된 뒤, 범용 극성과 움브라·일반 극성의 작동 규칙으로 옳은 것은?",
+  "opts": [
+   "범용 극성 슬롯은 움브라 모드 수용량까지 절반으로 줄인다",
+   "오라 슬롯에 부여한 범용 극성은 일반 슬롯과 교환할 수 없다",
+   "범용 극성은 움브라를 제외한 모든 극성의 수용량을 반감한다",
+   "기존 오라 포르마 설계도는 개편 시 일반 포르마로 일괄 환급됐다"
+  ],
+  "ansIdx": 2,
+  "hint": "만능 열쇠라 불려도 고대 그림자 문양 앞에서는 고개를 숙인다. 다만 페널티도 주지 않고 정가 그대로 받아들인다.",
+  "exp": "옴니 포르마가 부여하는 범용 극성은 움브라 극성만 제외하고 모든 일반 극성 모드의 수용량을 반감하며, 움브라 모드는 원가 그대로 장착된다. 개편 당시 기존 오라 포르마는 옴니 포르마로 명칭 전환되었고, 오라 슬롯 극성도 일반 슬롯과 위치 교환이 열렸다.",
+  "sources": [
+   "https://www.warframe.com/ko/patch-notes/psn/38-5-0",
+   "https://www.warframe.com/en/techrot-encore"
+  ],
+  "selected": true,
+  "note": "Update 38.5 Techrot Encore 패치노트 공식 명시: 범용 극성은 Umbra Polarities 제외 전 극성 반감, 오라 슬롯 극성 스왑 허용."
+ },
+ {
+  "id": "T01-W3",
+  "topicId": 1,
+  "topic": "워프레임",
+  "tier": "warm",
+  "sub": "아르콘 샤드 융합",
+  "q": "헬민스 합체 융합으로 만드는 토파즈·에메랄드·바이올렛 아르콘 샤드의 조합과 효과로 옳은 것은?",
+  "opts": [
+   "토파즈는 주홍과 하늘의 조합이며 부식 최대 중첩을 늘린다",
+   "에메랄드는 호박과 하늘의 조합이며 부식 최대 중첩을 늘린다",
+   "바이올렛은 주홍과 호박의 조합이며 최대 에너지 비례 치피를 준다",
+   "타우포지드 에메랄드 1개만으로 부식 14중첩 완전 방깎이 된다"
+  ],
+  "ansIdx": 1,
+  "hint": "미술 시간 삼원색 혼색만 떠올려도 색 배합이 곧장 잡힌다. 노랑과 파랑이 섞여야 갑옷을 끝까지 녹이는 초록빛 결정이 나온다.",
+  "exp": "호박(노랑)과 하늘(파랑)을 합체한 에메랄드 샤드가 부식 최대 중첩을 일반 +2, 타우포지드 +3 늘려 준다. 토파즈는 주홍+호박, 바이올렛은 주홍+하늘 조합이며, 기본 10중첩에서 완전 방깎(14중첩)에 닿으려면 타우포지드라도 에메랄드 2개가 필요하다.",
+  "sources": [
+   "https://www.reddit.com/r/Warframe/comments/18hlv3b/new_archon_shards_with_coalescent_fusionviolet/",
+   "https://www.reddit.com/r/Warframe/comments/191pzwb/14_stacks_of_corrosion_is_all_you_need_to_100/"
+  ],
+  "selected": false,
+  "note": "합체 융합 색 조합(Amber+Azure=Emerald, Crimson+Amber=Topaz, Crimson+Azure=Violet) 및 부식 14중첩 방깎 공식 검증."
+ },
+ {
+  "id": "T01-W4",
+  "topicId": 1,
+  "topic": "워프레임",
+  "tier": "warm",
+  "sub": "프라임·움브라 계보",
+  "q": "파운더스 한정 프라임 장비와 엑스칼리버 움브라의 계보를 비교할 때, 사실과 일치하는 것은?",
+  "opts": [
+   "글로벌 파운더스 한정 무기는 니카나 프라임과 스카나 프라임이다",
+   "엑스칼리버 프라임은 희생 퀘스트를 완료하면 설계도를 얻는다",
+   "엑스칼리버 움브라는 오퍼레이터 전이 시 제자리에 멈춰 선다",
+   "라토 프라임과 스카나 프라임은 글로벌 파운더스 영구 한정이다"
+  ],
+  "ansIdx": 3,
+  "hint": "2013년 초기 후원자 팩을 장식한 세 황금 장비는 모두 튜토리얼 기본 무장 계보에서 나왔다. 일본도와 투척 단검은 중국 서버 쪽 이야기다.",
+  "exp": "글로벌 파운더스 영구 한정은 엑스칼리버 프라임·라토 프라임·스카나 프라임 3종이다. 니카나·스피라 프라임은 중국 서버 움브라 프라임 팩 구성이었다가 글로벌에 일반 파밍으로 풀렸고, 희생 퀘스트 보상이자 전이 시 자율 전투를 펼치는 쪽은 움브라다.",
+  "sources": [
+   "https://warframe.fandom.com/wiki/Conclave:Excalibur/Prime",
+   "https://warframe.fandom.com/wiki/Conclave:Excalibur/Umbra_Prime"
+  ],
+  "selected": false,
+  "note": "글로벌 파운더스 3종(Excalibur/Skana/Lato Prime)과 중국 서버 Excalibur Umbra Prime 계보 공식 위키 교차 확인."
+ },
+ {
+  "id": "T01-M1",
+  "topicId": 1,
+  "topic": "워프레임",
+  "tier": "main",
+  "sub": "모딩 수식·더블딥",
+  "q": "상태이상 DoT 피해의 '더블딥'과 팩션·기본 피해 모드의 곱연산 구조를 비교할 때 옳은 것은?",
+  "opts": [
+   "서레이션과 리벤의 기본 피해는 베기 DoT에 두 번 곱해진다",
+   "베인 모드와 로어는 합연산이며 DoT 피해에 제곱으로 적용된다",
+   "이클립스 주입 버프도 팩션 배수 판정이라 DoT에 더블딥된다",
+   "팩션 피해 배수는 부식·바이러스처럼 직격 피해만 증폭한다"
+  ],
+  "ansIdx": 1,
+  "hint": "최초 타격의 배수가 지속 피해 틱 계산에서 한 번 더 개입하는 특권은 특정 세력 추뎀 계열에만 허락된다. 코뿔소의 포효도 내부 코드는 같은 족보다.",
+  "exp": "프라임드 베인 같은 팩션 모드와 라이노의 로어는 같은 팩션 피해 합연산군으로 묶이며, 최초 직격과 DoT 틱 계산에 두 번 곱해져 제곱(예: 1.55²) 배율을 낸다. 기본 피해 모드는 1회만 반영되고, 이클립스는 별도 무기 최종 배수라 DoT에 더블딥되지 않는다.",
+  "sources": [
+   "https://warframe.fandom.com/wiki/Category:Faction_Damage_Mods",
+   "https://www.reddit.com/r/Warframe/comments/1w4rmnl/what_counts_as_a_faction_damage_bonus_exactly_in/"
+  ],
+  "selected": true,
+  "note": "Faction Damage Mods(Bane)와 Roar의 동일 합연산군 및 DoT 2중 적용(double dipping) 공식 위키 확인."
+ },
+ {
+  "id": "T01-M2",
+  "topicId": 1,
+  "topic": "워프레임",
+  "tier": "main",
+  "sub": "GunCO·방사피해 판정",
+  "q": "갈바나이즈드 앱티튜드·샷(GunCO)과 기본 피해 모드·폭발 공격의 상호작용으로 옳은 것은?",
+  "opts": [
+   "모든 주무기에서 기본 피해 모드와 항상 곱연산으로 중첩된다",
+   "무기 자체 폭발의 방사 피해에도 상태이상당 보너스가 그대로 붙는다",
+   "직격탄에만 적용돼 방사 피해 비중이 큰 무기일수록 효율이 급감한다",
+   "상태이상 종류 수와 무관하게 최대 2종류까지만 피해가 증가한다"
+  ],
+  "ansIdx": 2,
+  "hint": "표적에 직접 꽂힌 탄두와 주변을 휩쓰는 후폭풍은 엔진 안에서 별개 타격으로 나뉜다. 폭탄을 주력으로 삼는 런처가 서레이션을 못 버리는 이유다.",
+  "exp": "GunCO 모드는 탄체 직격 피해에만 적용되고 폭발의 방사 피해에는 전혀 작동하지 않아 광역 런처류에서 효율이 크게 떨어진다. 기본 피해와 곱연산이 되는 건 일부 투사체 무기 예외일 뿐 히트스캔은 합연산이며, '최대 2중첩'은 처치 버프 스택이지 상태이상 종류 상한이 아니다.",
+  "sources": [
+   "https://www.reddit.com/r/Warframe/comments/1u6hqcn/is_the_wiki_misleading_for_multiplicative_gun_co/",
+   "https://www.reddit.com/r/Warframe/comments/1sdhtkz/how_does_galvanized_aptitude_work/"
+  ],
+  "selected": false,
+  "note": "Galvanized Aptitude/Shot의 Radial Attack 미적용 및 일부 투사체 무기만 곱연산인 구조 2026년 커뮤니티/위키 재확인."
+ },
+ {
+  "id": "T01-M3",
+  "topicId": 1,
+  "topic": "워프레임",
+  "tier": "main",
+  "sub": "동반자·본드 시너지",
+  "q": "2024년 동반자 개편 이후 리트리버·본드·아르콘 모드의 동반자 시너지 설명으로 옳은 것은?",
+  "opts": [
+   "로열 리트리버는 센티넬에도 장착해 자원 획득을 늘린다",
+   "듀플렉스 본드로 생긴 분신은 본체의 프리셉트 어빌리티도 쓴다",
+   "아르콘 스트레치는 워프레임 자체 전기 스킬로만 재생이 켜진다",
+   "동반자 어빌리티의 전기 피해로도 아르콘 스트레치가 발동한다"
+  ],
+  "ansIdx": 3,
+  "hint": "번개를 다루지 않는 워프레임도 둥둥 떠다니는 기계 짝꿍이 지져 주면 에너지가 차오른다. 반대로 자원 복제 모드는 털 달린 짐승들의 전유물이다.",
+  "exp": "디리가의 아크 코일이나 매니폴드 본드처럼 동반자 어빌리티가 입히는 전기 피해도 워프레임의 아르콘 스트레치 에너지 재생을 발동시킨다. 리트리버 3종은 야수 동반자 전용이며, 듀플렉스 본드 분신은 일반 무기 공격만 하고 프리셉트 어빌리티는 시전하지 못한다.",
+  "sources": [
+   "https://warframe.fandom.com/wiki/Companion",
+   "https://www.reddit.com/r/Warframe/comments/1pxmha2/reminder_archon_stretch_can_be_triggered_by/",
+   "https://warframe.fandom.com/wiki/Duplex_Bond"
+  ],
+  "selected": true,
+  "note": "Retriever 모드는 야수 전용, Duplex Bond 분신은 어빌리티 불가, 동반자 어빌리티 전기 피해의 Archon Stretch 발동 2025년 재확인."
+ },
+ {
+  "id": "T01-M4",
+  "topicId": 1,
+  "topic": "워프레임",
+  "tier": "main",
+  "sub": "헬민스 딜버프 비교",
+  "q": "헬민스 4대 딜버프(로어·이클립스·자타의 속삭임·너리쉬)의 주입 규칙과 구조로 옳은 것은?",
+  "opts": [
+   "로어는 어빌리티 피해도 올리지만 이클립스·자타는 무기만 강화한다",
+   "너리쉬 역시 딜버프 제한에 걸려 라이노·미라지에는 중복 주입이 불가하다",
+   "자타의 속삭임은 기존 타격 수치만 곱연산해 별도 피해 인스턴스를 못 낸다",
+   "이클립스는 지금도 맵 광량에 따라 배율이 실시간 변동한다"
+  ],
+  "ansIdx": 0,
+  "hint": "총칼에만 힘을 싣는 버프와 스킬 화력까지 통째로 밀어 올리는 버프는 쓰임새가 갈린다. 또한 뚱뚱한 대식가의 축복은 상호 배타 제한 목록에 들지 않는다.",
+  "exp": "로어는 무기뿐 아니라 워프레임 어빌리티와 소환수 피해까지 올리지만, 이클립스와 자타의 속삭임은 무기 피해에만 관여한다. 너리쉬는 로어·이클립스·자타 등의 중복 주입 제한에서 예외이며, 자타는 별도 보이드 피해 인스턴스를 생성하고 이클립스는 2024년 탭/홀드 수동 전환으로 개편됐다.",
+  "sources": [
+   "https://www.reddit.com/r/Warframe/comments/1ogahco/is_xatas_whisper_the_kind_of_subsume_you_can_use/",
+   "https://www.reddit.com/r/Warframe/comments/1hhpcbd/roar_or_xatas_on_cyte/"
+  ],
+  "selected": false,
+  "note": "Roar의 어빌리티 피해 적용, Nourish의 딜버프 상호 배타 예외, Eclipse 탭/홀드 개편 모두 2024~2026 기준 검증 완료."
+ },
+ {
+  "id": "T01-M5",
+  "topicId": 1,
+  "topic": "워프레임",
+  "tier": "main",
+  "sub": "아케인 메커니즘 교차",
+  "q": "세컨더리 인컴버·카스카디아 플레어·밀리 인플루언스 세 주력 아케인의 작동 규칙으로 옳은 것은?",
+  "opts": [
+   "밀리 인플루언스는 베기·충격·관통 물리 상태이상은 전파하지 못한다",
+   "카스카디아 플레어는 해당 보조무기가 직접 건 화염 상태이상만 스택된다",
+   "세컨더리 인컴버는 연쇄 빔으로 다수 동시 타격 시 전원에게 즉시 터진다",
+   "밀리 인플루언스는 전기 없이 출혈 상태이상만으로도 발동한다"
+  ],
+  "ansIdx": 0,
+  "hint": "전기가 틔운 방전 파동은 원소 속성만 실어 나르며 칼날이 찢은 상처는 옮기지 않는다. 반대로 불꽃 스택 아케인은 누가 불을 붙였는지 출처를 따지지 않는다.",
+  "exp": "밀리 인플루언스는 근접 전기 상태이상으로 발동해 원소 상태이상만 주변 20m로 전파하며, 베기·충격·관통 물리 상태이상은 전파 대상에서 제외된다. 카스카디아 플레어는 워프레임 스킬·동반자의 화염으로도 스택이 쌓이고, 세컨더리 인컴버는 동시 다수 타격 시 찰나당 1체·1회 제한이 걸린다.",
+  "sources": [
+   "https://warframe.fandom.com/wiki/Secondary_Encumber",
+   "https://www.reddit.com/r/Warframe/comments/1ue4vh2/am_i_missing_something_with_melee_influence/",
+   "https://www.reddit.com/r/Warframe/comments/1ufaqwh/good_heat_focused_secondary_recommendations/"
+  ],
+  "selected": true,
+  "note": "Melee Influence의 물리 상태이상(IPS) 비전파, Cascadia Flare의 모든 화염 출처 허용, Secondary Encumber 찰나당 1체 제한 교차 검증."
+ },
+ {
+  "id": "T01-M6",
+  "topicId": 1,
+  "topic": "워프레임",
+  "tier": "main",
+  "sub": "아르콘 모드 조건 비교",
+  "q": "칼 주둔지 상점에서 얻는 아르콘 모드 5종의 추가 효과 발동 조건을 비교할 때 옳은 것은?",
+  "opts": [
+   "아르콘 인텐시파이는 어빌리티로 뽑은 체력 오브를 먹어도 켜진다",
+   "아르콘 플로우는 냉기 어빌리티로 피해만 입혀도 에너지 오브가 뜬다",
+   "아르콘 바이탈리티는 무기 모딩으로 건 화염 상태이상까지 늘려 준다",
+   "아르콘 컨티뉴이티는 어빌리티 독성 상태이상에 부식을 추가한다"
+  ],
+  "ansIdx": 3,
+  "hint": "지속 시간을 담당하는 모드는 맹독 스킬이 적을 침식시킬 때 갑옷을 깎는 원소를 덤으로 얹어 준다. 반면 파란 구슬을 뽑는 냉기 모드는 반드시 막타까지 쳐야 한다.",
+  "exp": "아르콘 컨티뉴이티는 어빌리티가 독성 상태이상을 부여할 때 부식 상태이상을 함께 적용한다. 인텐시파이는 오브 회복이 아닌 직접 치유 어빌리티만 인정되고, 플로우는 냉기 어빌리티 처치 시에만 발동하며, 바이탈리티 역시 일반 무기 화염에는 반응하지 않는다.",
+  "sources": [
+   "https://www.reddit.com/r/Warframe/comments/1voxtml/i_thought_im_cooking_with_this_and_archon/",
+   "https://www.reddit.com/r/Warframe/comments/zb68oo/do_archon_versions_intensify_continuity_and/"
+  ],
+  "selected": false,
+  "note": "아르콘 모드 5종(Continuity/Intensify/Flow/Vitality/Stretch) 발동 조건 예외 검증."
+ },
+ {
+  "id": "T01-M7",
+  "topicId": 1,
+  "topic": "워프레임",
+  "tier": "main",
+  "sub": "다중 퀘스트 서사 교차",
+  "q": "벽 속의 속삭임·더 헥스(1999)·옛 평화(2025)로 이어지는 알브레히트 엔트라티 서사로 옳은 것은?",
+  "opts": [
+   "1999년 홀바니아로 넘어가 헥스와 공투하는 주체는 오퍼레이터다",
+   "옛 평화는 다크 리프랙토리로 타우 성계의 옛 기억을 되짚는다",
+   "벽 속의 속삭임은 로이드가 두비리 왕국을 침공하며 이야기가 열린다",
+   "알브레히트 엔트라티는 1999년 인기 보이밴드 온-라인의 창시자다"
+  ],
+  "ansIdx": 1,
+  "hint": "2025년 말 열린 시네마틱 장은 1999년의 시간 루프에서 한 걸음 더 나아가, 오로킨과 센티언트가 잠시 총을 내려놓았던 머나먼 외계 항성의 과거를 파헤친다.",
+  "exp": "2025년 12월 업데이트 '옛 평화'는 알브레히트의 다크 리프랙토리를 통해 오로킨과 센티언트의 휴전 시절 타우 성계 기억을 되짚는다. 1999년 홀바니아에 투입되는 주체는 드리프터이며, 벽 속의 속삭임은 데이모스 해부의 성역에서 칼리모스 시퀀스가 깨어나며 시작되고 온-라인은 코다 변종의 모태인 현지 밴드다.",
+  "sources": [
+   "https://www.warframe.com/ko/the-old-peace",
+   "https://www.warframe.com/ko/guides/quest-guide/the-hex",
+   "https://warframe.fandom.com/wiki/Whispers_in_the_Walls"
+  ],
+  "selected": true,
+  "note": "Update 41 The Old Peace(2025.12) 공식 페이지 및 The Hex/Whispers in the Walls 공식 퀘스트 가이드 교차 검증."
+ },
+ {
+  "id": "T01-M8",
+  "topicId": 1,
+  "topic": "워프레임",
+  "tier": "main",
+  "sub": "엔드게임 아르키메디아",
+  "q": "네트라셀·심층 아르키메디아·시간 아르키메디아(2025) 세 주간 엔드게임의 규칙 비교로 옳은 것은?",
+  "opts": [
+   "시간 아르키메디아는 탐색 펄스를 쓰지 않고 매주 무제한으로 보상을 받는다",
+   "두 아르키메디아는 미션마다 오비터에서 장비를 교체한다",
+   "두 아르키메디아 모두 펄스 2개를 내고 3연속 미션을 완주한다",
+   "필리 픽스 스티커 버프는 심층 아르키메디아에서만 네크랄로이드가 판매한다"
+  ],
+  "ansIdx": 2,
+  "hint": "데이모스 성역과 홀바니아 쇼핑몰은 입장권 통장을 공유한다. 한 번 문을 닫고 들어가면 세 판이 끝날 때까지 무기고에 들를 틈을 주지 않는다.",
+  "exp": "심층·시간 아르키메디아 모두 네트라셀과 공유하는 주간 탐색 펄스 2개를 소모해 입장하며, 정해진 3개 미션을 중간 장비 교체 없이 연속 수행한다. 필리 픽스 스티커는 홀바니아의 카야 벨라스코가 맡는 시간 아르키메디아 전용 요소다.",
+  "sources": [
+   "https://en.namu.wiki/w/Warframe/%EB%AF%B8%EC%85%98/%EC%95%84%EB%A5%B4%ED%82%A4%EB%A9%94%EB%94%94%EC%95%84",
+   "https://www.reddit.com/r/Warframe/comments/1jamoi4/temporal_archimedea_will_provide_an_additional/"
+  ],
+  "selected": false,
+  "note": "Deep/Temporal Archimedea 공통 탐색 펄스 2개 소모, 3연속 무중단 진행, Peely Pix는 시간 아르키메디아(Kaya) 전용 검증."
+ }
+]
