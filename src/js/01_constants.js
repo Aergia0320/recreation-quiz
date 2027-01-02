@@ -112,7 +112,7 @@ const SKILL_META = {
 };
 const ALL_SKILL_KEYS = Object.keys(SKILL_META);
 
-// 20-Topic Official Catalog (v27)
+// 19-Topic Official Catalog (v27)
 const TOPIC_CATALOG = [
   { id: 1,  slug: 'warframe',        name: '워프레임',         icon: '⚔️',  cat: '게임' },
   { id: 2,  slug: 'lol',             name: '리그 오브 레전드', icon: '🏆',  cat: '게임' },
@@ -124,7 +124,6 @@ const TOPIC_CATALOG = [
   { id: 8,  slug: 'dinosaur',        name: '공룡',             icon: '🦖',  cat: '지식·교양' },
   { id: 9,  slug: 'korean_military', name: '한국 군대',        icon: '🎖️',  cat: '지식·교양' },
   { id: 10, slug: 'pubg',            name: '배틀그라운드',     icon: '🪂',  cat: '게임' },
-  { id: 11, slug: 'meme',            name: '인터넷 밈',        icon: '🤣',  cat: '음악·문화' },
   { id: 12, slug: 'anime',           name: '종합 애니메이션',  icon: '📺',  cat: '음악·문화' },
   { id: 13, slug: 'subculture_games',name: '서브컬처 게임',    icon: '✨',  cat: '게임' },
   { id: 14, slug: 'minecraft',       name: '마인크래프트',     icon: '⛏️',  cat: '게임' },
@@ -379,7 +378,7 @@ function loadState() {
       if (!merged.questions || merged.questions.length < (typeof DEFAULT_QUESTIONS !== 'undefined' ? DEFAULT_QUESTIONS.length : 0)) {
         merged.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
       }
-      if (!merged.topicQuestions || merged.topicQuestions.length < (typeof DEFAULT_TOPIC_QUESTIONS !== 'undefined' ? DEFAULT_TOPIC_QUESTIONS.length : 0)) {
+      if (!merged.topicQuestions || merged.topicQuestions.length !== (typeof DEFAULT_TOPIC_QUESTIONS !== 'undefined' ? DEFAULT_TOPIC_QUESTIONS.length : 0) || merged.topicQuestions.some(q => q.topicId === 11)) {
         merged.topicQuestions = JSON.parse(JSON.stringify(DEFAULT_TOPIC_QUESTIONS));
       }
       if (!merged.acePicks) merged.acePicks = { A: null, B: null, C: null };
@@ -390,6 +389,7 @@ function loadState() {
       if (!merged.stopwatch) merged.stopwatch = { running: false, startedAt: 0, elapsedMs: 0, laps: [] };
       if (!merged.topicEntries) merged.topicEntries = base.topicEntries;
       if (!merged.topicCompletedIds) merged.topicCompletedIds = [];
+      merged.topicCompletedIds = merged.topicCompletedIds.filter(id => String(id) !== '11');
       return merged;
     }
   } catch (e) {}

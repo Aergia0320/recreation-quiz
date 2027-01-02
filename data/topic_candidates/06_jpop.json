@@ -14,7 +14,7 @@
       "〈만찬가〉 → 〈라일락〉 → 〈JANE DOE〉"
     ],
     "ansIdx": 2,
-    "hint": "힙합 듀오의 주문에서 청춘 밴드의 보랏빛 꽃을 거쳐, 다시 극장판 주제가로 정상이 바통 터치되었다.",
+    "hint": "",
     "exp": "빌보드 재팬 연간 Hot 100 1위는 2024년 Creepy Nuts 〈Bling-Bang-Bang-Born〉, 2025년 Mrs. GREEN APPLE 〈라일락〉, 2026년 요네즈 켄시 〈IRIS OUT〉이다.",
     "sources": [
       "https://www.billboard-japan.com/",
@@ -27,23 +27,22 @@
     "topicId": 6,
     "topic": "J-POP",
     "tier": "warm",
+    "selected": false,
     "sub": "King Gnu 타이업 교차",
-    "selected": true,
-    "q": "인기 록 밴드 King Gnu의 대표곡과 타이업 작품·제목 의미 연결 중 올바르지 않은 것은?",
+    "q": "록 밴드 King Gnu의 대표곡과 애니메이션·드라마 타이업 연결 중 올바르지 않은 것은?",
     "opts": [
       "〈一途(이치즈)〉·〈逆夢(사카유메)〉 — 극장판 주술회전 0 주제가",
-      "〈SPECIALZ〉 — 주술회전 2기 2쿨 오프닝",
-      "〈白日(백일)〉 — TV 드라마 '이노센스 원죄변호사' 주제가",
-      "〈AIZO〉 — 귀멸의 칼날 무한성 편 엔딩 주제가"
+      "〈SPECIALZ〉 — 주술회전 2기 시부야 사변 오프닝",
+      "〈白日(백일)〉 — 드라마 이노센스 원죄변호사 주제가",
+      "〈BOY〉 — 체인소 맨 TV 애니메이션 엔딩 주제가"
     ],
     "ansIdx": 3,
-    "hint": "일본어로 '애증'을 영어로 옮겨 쓴 2026년 신곡도 결국 같은 저주 액션 작품과 세 번째 인연을 맺었다.",
-    "exp": "King Gnu의 〈AIZO〉(2026.01)는 귀멸의 칼날이 아니라 주술회전 애니메이션 3기(사멸회유 전편) 오프닝이다. 〈一途〉·〈逆夢〉·〈SPECIALZ〉·〈白日〉은 정확한 연결이다.",
+    "hint": "",
+    "exp": "King Gnu의 〈BOY〉는 체인소 맨이 아니라 애니메이션 〈임금님 랭킹(왕님 랭킹)〉 1쿨 오프닝 주제가다. 〈一途〉·〈逆夢〉·〈SPECIALZ〉·〈白日〉의 타이업은 모두 정확하다.",
     "sources": [
-      "https://namu.wiki/w/AIZO",
-      "https://namu.wiki/w/King%20Gnu"
-    ],
-    "note": "피드백 반영: King Gnu 대표곡·타이업 문항 추가!"
+      "https://namu.wiki/w/King%20Gnu",
+      "https://en.wikipedia.org/wiki/King_Gnu"
+    ]
   },
   {
     "id": "T06-W3",
@@ -60,7 +59,7 @@
       "2024년: 〈라일락〉"
     ],
     "ansIdx": 1,
-    "hint": "네 번째 왕관을 씌워 준 곡은 신비로운 한자 느낌이 아니라 새로운 시작을 뜻하는 영어 제목이다.",
+    "hint": "",
     "exp": "2026년 제68회 일본 레코드 대상 수상곡은 〈Brand New〉다(〈쿠스시키〉는 2025년 연간 차트 상위권 곡).",
     "sources": [
       "https://www.tbs.co.jp/recordaward/",
@@ -73,92 +72,88 @@
     "topicId": 6,
     "topic": "J-POP",
     "tier": "warm",
-    "sub": "애니 타이업·즛토마요",
-    "selected": false,
-    "q": "『SPY×FAMILY』와 『체인소 맨』 TV 애니메이션 주제가(OP/ED)와 아티스트 연결 중 잘못된 것은?",
+    "selected": true,
+    "sub": "유명 밴드 메인보컬 매칭",
+    "q": "일본을 대표하는 인기 밴드들과 해당 팀의 메인 보컬 이름 연결이 올바르지 않은 것은?",
     "opts": [
-      "〈잔기〉 — 요루시카 (체인소 맨 ED)",
-      "〈희극〉 — 호시노 겐 (SPY×FAMILY ED)",
-      "〈CHAINSAW BLOOD〉 — Vaundy (체인소 맨 ED)",
-      "〈믹스 너츠〉 — Official髭男dism (SPY×FAMILY OP)"
+      "Official髭男dism — 후지하라 사토시",
+      "RADWIMPS — 이구치 사토루",
+      "Mrs. GREEN APPLE — 오오모리 모토키",
+      "back number — 시미즈 이요리"
     ],
-    "ansIdx": 0,
-    "hint": "목숨의 남은 수를 뜻하는 엔딩 곡은 '계속 한밤중이면 좋을 텐데'의 몫이다.",
-    "exp": "〈잔기〉는 요루시카가 아니라 즛토마요(ずっと真夜中でいいのに。)의 곡이다.",
+    "ansIdx": 1,
+    "hint": "",
+    "exp": "이구치 사토루는 RADWIMPS가 아니라 King Gnu의 보컬이다. RADWIMPS의 보컬 겸 프런트맨은 노다 요지로이며, 후지하라 사토시·오오모리 모토키·시미즈 이요리는 모두 정확한 연결이다.",
     "sources": [
-      "https://namu.wiki/w/%EC%B2%B4%EC%9D%B8%EC%86%8C%20%EB%A7%A8",
-      "https://namu.wiki/w/SPY%C3%97FAMILY"
-    ],
-    "note": "검수 통과 J1 계승."
+      "https://namu.wiki/w/RADWIMPS",
+      "https://namu.wiki/w/King%20Gnu"
+    ]
   },
   {
     "id": "T06-M1",
     "topicId": 6,
     "topic": "J-POP",
     "tier": "main",
-    "sub": "요루시카 콘셉트 앨범",
     "selected": true,
-    "q": "작사·작곡가 n-buna와 보컬 suis로 구성된 2인조 밴드 요루시카의 서사형 콘셉트 정규 앨범·인물 연결 중 옳은 것은?",
+    "sub": "요루시카 콘셉트 앨범",
+    "q": "작사·작곡가 n-buna와 보컬 suis로 구성된 밴드 요루시카의 서사형 앨범·체제 설명 중 옳은 것은?",
     "opts": [
-      "데뷔 미니는 〈도작〉이고 보컬은 Ado 객원이다",
-      "1집 에이미의 편지에 2집 〈엘마〉가 화답한다",
-      "〈엘마〉는 n-buna가 혼자 부른 보카로 앨범이다",
-      "멤버 4인이 데뷔부터 얼굴을 공개한 풀밴드다"
+      "데뷔 미니는 〈도작〉이며 보컬은 이쿠타 리라(ikura) 객원이다",
+      "1집 에이미의 편지에 2집 〈엘마〉의 시점으로 화답하는 서사다",
+      "〈엘마〉는 n-buna가 혼자 보컬을 맡아 부른 솔로 미니 앨범이다",
+      "보컬·작사작곡·기타의 3인조 체제로 데뷔부터 얼굴을 공개한다"
     ],
     "ansIdx": 1,
-    "hint": "청년의 이별 편지를 쥔 소녀의 일기장이 다음 장의 이름으로 그대로 이어진다.",
-    "exp": "요루시카는 1집 〈그래서 나는 음악을 그만두었다〉(에이미의 편지)와 대응되는 2집 〈엘마〉(엘마의 일기장)로 연결된 서사 구조로 유명하다. 데뷔 미니 앨범은 〈여름풀이 방해를 해〉다.",
+    "hint": "",
+    "exp": "요루시카는 정규 1집 〈그렇기에 나는 음악을 그만두었다〉(에이미 시점)와 정규 2집 〈엘마〉(엘마 시점)가 이어지는 콘셉트 서사가 핵심이다. 데뷔 미니는 〈여름풀이 방해를 해〉이고, n-buna·suis 2인조 얼굴 비공개 체제다.",
     "sources": [
       "https://namu.wiki/w/%EC%9A%94%EB%A3%A8%EC%8B%9C%EC%B9%B4",
-      "https://namu.wiki/w/%EC%97%98%EB%A7%88(%EC%95%A8%EB%B2%94)"
-    ],
-    "note": "피드백 반영: 요루시카 핵심 콘셉트 문항 추가!"
+      "https://en.wikipedia.org/wiki/Yorushika"
+    ]
   },
   {
     "id": "T06-M2",
     "topicId": 6,
     "topic": "J-POP",
     "tier": "main",
-    "sub": "요네즈 켄시 멀티·타이업",
     "selected": true,
-    "q": "싱어송라이터 요네즈 켄시의 음악·타이업 및 멀티 아티스트 이력에 대한 설명 중 틀린 것은?",
+    "sub": "요네즈 켄시 타이업 교차",
+    "q": "싱어송라이터 요네즈 켄시의 대표 히트곡과 애니메이션·영화·드라마 타이업 연결 중 틀린 것은?",
     "opts": [
-      "〈KICK BACK〉은 주술회전 1기 1쿨 오프닝",
-      "정규 1집 〈diorama〉 데뷔, 〈감전〉은 MIU404 곡",
-      "〈Lemon〉 78일 만의 역대 최속 100만 다운로드",
-      "모든 음반 재킷 그림을 직접 그리는 일러스트레이터"
+      "〈orion〉 — 영화 〈신 울트라맨〉 주제가",
+      "〈피스 사인〉 — 〈나의 히어로 아카데미아〉 2기 1쿨 오프닝",
+      "〈감전〉 — TV 드라마 〈MIU404〉 주제가",
+      "〈지구본〉 — 지브리 영화 〈그대들은 어떻게 살 것인가〉 주제가"
     ],
     "ansIdx": 0,
-    "hint": "전기톱과 악마가 날뛰는 작품의 주제가를 엉뚱한 저주 액션 작품으로 바꿔 적었다.",
-    "exp": "〈KICK BACK〉은 TV 애니 〈체인소 맨〉의 오프닝이다. 직접 재킷 제작·MIU404 〈감전〉·〈Lemon〉 최속 밀리언 다운로드는 모두 사실이다.",
+    "hint": "",
+    "exp": "〈orion〉은 애니메이션 〈3월의 라이온〉 1기 2쿨 엔딩곡이며, 영화 〈신 울트라맨〉의 주제가로 요네즈 켄시가 부른 곡은 〈M八七(M87)〉이다.",
     "sources": [
       "https://namu.wiki/w/%EC%9A%94%EB%84%A4%EC%A6%88%20%EC%BC%84%EC%8B%9C",
       "https://en.wikipedia.org/wiki/Kenshi_Yonezu"
-    ],
-    "note": "피드백 반영: 요네즈 켄시 심화 문항 추가!"
+    ]
   },
   {
     "id": "T06-M3",
     "topicId": 6,
     "topic": "J-POP",
     "tier": "main",
-    "sub": "YOASOBI 원작 소설 매칭",
     "selected": true,
-    "q": "'소설을 음악으로'를 표방하는 유닛 YOASOBI의 대표곡과 원작 소설 연결 중 옳지 않은 것은?",
+    "sub": "YOASOBI 애니 타이업",
+    "q": "유닛 YOASOBI가 담당한 애니메이션 주제가와 작품 연결 중 올바르지 않은 것은?",
     "opts": [
-      "〈밤을 달리다〉 — 〈타나토스의 유혹〉",
-      "〈UNDEAD〉 — 니시오 이신 〈나데코 패스트〉·〈시노부 퓨처〉",
-      "〈밤을 달리다〉 — 밝고 경쾌한 여름 축제 성장기를 다룬 원작",
-      "〈상냥한 혜성〉 — 루이와 이부키의 이야기를 담은 소설"
+      "〈축복〉 — 기동전사 건담 수성의 마녀",
+      "〈괴물〉 — 비스타즈(BEASTARS) 2기",
+      "〈용사〉 — 던전밥 1기",
+      "〈UNDEAD〉 — 모노가타리 시리즈 오프&몬스터 시즌"
     ],
     "ansIdx": 2,
-    "hint": "표면의 발랄한 피아노 리듬과 달리 데뷔곡 원작 제목부터가 죽음의 충동을 가리킨다.",
-    "exp": "〈밤을 달리다〉는 〈타나토스의 유혹〉 원작으로 경쾌한 사운드와 달리 매우 어두운 서사를 담고 있다. 〈UNDEAD〉와 〈상냥한 혜성〉 연결은 사실이다.",
+    "hint": "",
+    "exp": "YOASOBI의 〈용사〉는 던전밥이 아니라 〈장송의 프리렌〉 1기 1쿨 오프닝 주제가다. 〈축복〉·〈괴물〉·〈UNDEAD〉의 타이업 연결은 모두 정확하다.",
     "sources": [
       "https://namu.wiki/w/YOASOBI",
-      "https://namu.wiki/w/%E5%A4%9C%E3%81%AB%E9%A7%86%E3%81%91%E3%82%8B"
-    ],
-    "note": "피드백 반영: YOASOBI 원작 소설 콘셉트 문항 추가!"
+      "https://en.wikipedia.org/wiki/Yoasobi"
+    ]
   },
   {
     "id": "T06-M4",
@@ -175,7 +170,7 @@
       "〈쇼(唱)〉 — 작사 DECO*27 / 작곡 Giga·TeddyLoid"
     ],
     "ansIdx": 3,
-    "hint": "할로윈 댄스 트랙의 작곡 콤비는 같지만 속사포 래핑 가사를 쓴 인물은 다른 유닛 출신이다.",
+    "hint": "",
     "exp": "〈쇼(唱)〉의 작사는 DECO*27이 아니라 TOPHAMHAT-KYO(FAKE TYPE.)가 맡았다.",
     "sources": [
       "https://namu.wiki/w/Ado",
@@ -192,13 +187,13 @@
     "selected": false,
     "q": "빌보드 재팬 해외 차트(Japan Songs)와 글로벌 스트리밍 기록 설명 중 옳은 것은?",
     "opts": [
-      "〈Bling-Bang-Bang-Born〉이 2025년 연간 해외 랭킹에서 〈오토노케〉를 제쳤다",
+      "2025년 연간 해외 랭킹에서 〈Bling-Bang〉이 〈오토노케〉를 제쳤다",
       "imase 〈NIGHT DANCER〉는 해외 일본곡 차트 1위 기록이 없다",
       "tuki. 〈만찬가〉는 2024년 빌보드 재팬 연간 Hot 100 1위였다",
-      "Creepy Nuts 〈오토노케〉는 2025년 연간 글로벌 차트 5개국 1위를 차지했다"
+      "Creepy Nuts 〈오토노케〉가 2025년 글로벌 차트 5개국 1위를 했다"
     ],
     "ansIdx": 3,
-    "hint": "두 번째로 터진 기괴한 오프닝 곡이 앞선 마법 주문 곡을 바로 아래로 밀어내고 다섯 나라 정상을 휩쓸었다.",
+    "hint": "",
     "exp": "2025년 연간 해외 Japan Songs에서 〈오토노케〉(단다단 OP)가 5개국 1위, 〈Bling-Bang-Bang-Born〉이 2위였다. 〈만찬가〉는 2024년 Hot 100 2위다.",
     "sources": [
       "https://www.billboard-japan.com/",
@@ -211,46 +206,44 @@
     "topicId": 6,
     "topic": "J-POP",
     "tier": "main",
-    "sub": "연간 작사가 랭킹",
     "selected": false,
-    "q": "2024년 Billboard JAPAN 연간 작사가 랭킹(Top Lyricists)에서 2년 연속 1위와 2위를 차지한 인물 조합은?",
+    "sub": "애니 주제가 아티스트 교차",
+    "q": "〈SPY×FAMILY〉와 〈체인소 맨〉 TV 애니메이션 주제가(OP·ED)와 담당 아티스트 연결 중 틀린 것은?",
     "opts": [
-      "1위: Ayase(YOASOBI) / 2위: 후지이 카제",
-      "1위: 요네즈 켄시 / 2위: 오오모리 모토키",
-      "1위: 오오모리 모토키(Mrs. GREEN APPLE) / 2위: 시미즈 이요리(back number)",
-      "1위: 후지이 카제 / 2위: tuki."
+      "〈잔기〉 — 요루시카 (체인소 맨 ED)",
+      "〈희극〉 — 호시노 겐 (SPY×FAMILY ED)",
+      "〈CHAINSAW BLOOD〉 — Vaundy (체인소 맨 ED)",
+      "〈믹스 너츠〉 — Official髭男dism (SPY×FAMILY OP)"
     ],
-    "ansIdx": 2,
-    "hint": "레코드 대상 연패 밴드의 프런트맨 바로 뒤에 〈수평선〉을 쓴 밴드 보컬이 자리했다.",
-    "exp": "2024년 빌보드 재팬 연간 Top Lyricists 1위는 오오모리 모토키(2년 연속), 2위는 back number의 시미즈 이요리다.",
+    "ansIdx": 0,
+    "hint": "",
+    "exp": "〈체인소 맨〉 2화 엔딩곡 〈잔기〉는 요루시카가 아니라 '계속 한밤중이면 좋을 텐데.(즛토마요)'가 부른 곡이다. 호시노 겐·Vaundy·Official髭男dism 연결은 모두 옳다.",
     "sources": [
-      "https://www.billboard-japan.com/",
-      "https://namu.wiki/w/back%20number"
-    ],
-    "note": "검수 통과 J11 계승."
+      "https://namu.wiki/w/%EC%9E%94%EA%B8%B0(%EB%85%B8%EB%9E%98)",
+      "https://namu.wiki/w/SPY%C3%97FAMILY/%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98"
+    ]
   },
   {
     "id": "T06-M7",
     "topicId": 6,
     "topic": "J-POP",
     "tier": "main",
-    "sub": "요네즈 켄시 보컬·활동",
     "selected": false,
-    "q": "요네즈 켄시(하치 시절 포함)의 창작·보컬 이력 설명으로 틀린 것은?",
+    "sub": "요네즈 켄시 멀티 창작사",
+    "q": "보카로P '하치' 시절을 포함한 요네즈 켄시의 음악·창작 이력 설명 중 틀린 것은?",
     "opts": [
-      "보컬로이드 시절부터 단 한 번도 본인 명의로 앨범을 낸 적이 없다",
-      "〈STRAY SHEEP〉 이후 보컬 스타일과 화음 패닝 운용이 한층 묵직해졌다",
-      "〈orion〉·〈피스 사인〉 등 정규 4집 〈BOOTLEG〉 이전 싱글로도 대중성을 키웠다",
-      "니코니코 초기에는 마우스로 그림을 그려 '마우스 전사' 별명을 얻었다"
+      "보카로P '하치' 명의로 〈마트료시카〉·〈모래의 행성〉을 남겼다",
+      "〈Lemon〉은 〈언내추럴〉 주제가로 빌보드 재팬 2년 연속 1위다",
+      "정규 음반 재킷 일러스트는 데뷔부터 모두 전문 외주 화가에게 맡겼다",
+      "정규 5집 〈STRAY SHEEP〉으로 오리콘·빌보드 밀리언셀러를 달성했다"
     ],
-    "ansIdx": 0,
-    "hint": "2012년 첫 정규를 기점으로 예명 뒤에서 걸어 나와 직접 마이크를 잡기 시작했다.",
-    "exp": "요네즈 켄시는 2012년 정규 1집 〈diorama〉부터 본명 명의로 꾸준히 앨범을 발표해 왔다. 마우스 전사 별명·보컬 변화·〈BOOTLEG〉 전 싱글은 모두 사실이다.",
+    "ansIdx": 2,
+    "hint": "",
+    "exp": "요네즈 켄시는 작사·작곡·보컬뿐 아니라 앨범 재킷 일러스트까지 직접 그리는 멀티 아티스트다. 하치 시절 대표곡, 〈Lemon〉의 2018·2019년 연속 연간 1위, 〈STRAY SHEEP〉 밀리언셀러 기록은 모두 사실이다.",
     "sources": [
       "https://namu.wiki/w/%EC%9A%94%EB%84%A4%EC%A6%88%20%EC%BC%84%EC%8B%9C",
-      "https://ko.wikipedia.org/wiki/%EC%9A%94%EB%84%A4%EC%A6%88_%EC%BC%84%EC%8B%9C"
-    ],
-    "note": "피드백 반영: 요네즈 켄시 추가 비화!"
+      "https://en.wikipedia.org/wiki/Stray_Sheep"
+    ]
   },
   {
     "id": "T06-M8",
@@ -267,7 +260,7 @@
       "〈SPECIALZ〉"
     ],
     "ansIdx": 1,
-    "hint": "하늘을 나는 탈것을 제목에 올린 2019년 싱글은 주술의 세계와는 무관한 독립 트랙이다.",
+    "hint": "",
     "exp": "〈飛行艇(비행정)〉(2019)은 애니메이션 타이업이 아닌 King Gnu의 대표 싱글이다. 〈一途〉·〈逆夢〉는 극장판 주술회전 0, 〈SPECIALZ〉는 주술회전 2기 오프닝이다.",
     "sources": [
       "https://namu.wiki/w/%E9%A3%9B%E8%A1%8C%E8%89%87",

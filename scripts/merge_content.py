@@ -52,11 +52,14 @@ def merge_random():
 def merge_topics():
     files = sorted(glob.glob(os.path.join(DATA, 'topic_candidates', '*.json')))
     selected_all = []
+    n_topics = len(files)
+    n_cands_total = sum(len(json.load(open(f, encoding='utf-8'))) for f in files)
+    n_active_total = n_topics * 6
     report_lines = [
-        '# QUIZ ATELIER v27 — 20개 주제 퀴즈 전체 후보 리포트 (240문항 → 임시 탑재 120문항)',
+        f'# QUIZ ATELIER v27 — {n_topics}개 주제 퀴즈 전체 후보 리포트 ({n_cands_total}문항 → 임시 탑재 {n_active_total}문항)',
         '',
         '> 아침에 각 주제별 **12개 후보(몸풀이 4 + 메인 8)**를 보시고, 현재 앱에 임시 탑재된 `⭐ 추천(6문항)`을 그대로 쓰거나 후보 번호를 바꿔 채택할 수 있습니다.',
-        '> 모든 문항은 순수 4지선다(ㄱ·ㄴ·ㄷ·표 금지), 다중 지식 교차, 고인물 난이도, 웹 2출처 이상 교차 검증을 거쳤습니다.',
+        '> 모든 문항은 순수 4지선다(ㄱ·ㄴ·ㄷ·표 금지), 다중 지식 교차, 고인물 난이도, 웹 2출처 이상 교차 검증을 거쳤습니다. (주제 퀴즈 전 문항 힌트 없음)',
         '',
         '## 요약 목차',
         '',
@@ -87,7 +90,8 @@ def merge_topics():
             sec.append(f"### `{q['id']}` {mark} · `{tier_kr}` · `{q.get('sub', '')}`")
             sec.append(f"- **문제**: {q['q']}")
             sec.append(f"- **선지**: {opts_str}")
-            sec.append(f"- **힌트**: {q['hint']}")
+            if str(q.get('hint', '')).strip():
+                sec.append(f"- **힌트**: {q['hint']}")
             sec.append(f"- **해설**: {q['exp']}")
             if q.get('note'):
                 sec.append(f"- **검증 메모**: {q['note']}")

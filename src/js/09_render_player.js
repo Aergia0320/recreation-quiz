@@ -363,7 +363,7 @@ function renderPlayerTopicView(me) {
       <div class="surface-card rounded-3xl p-6 text-center space-y-2">
         <div class="text-4xl">🔥</div>
         <h2 class="font-serif-kr font-bold text-xl">주제 퀴즈 선택 대기 중</h2>
-        <p class="text-xs" style="color:var(--text-secondary);">TV 화면의 20개 주제 중 진행자가 주제를 고르면 자동으로 화면이 전환됩니다!</p>
+        <p class="text-xs" style="color:var(--text-secondary);">TV 화면의 ${TOPIC_CATALOG.length}개 주제 중 진행자가 주제를 고르면 자동으로 화면이 전환됩니다!</p>
       </div>
     `;
   }

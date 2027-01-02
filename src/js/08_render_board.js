@@ -428,7 +428,7 @@ function renderBoardTopicStage() {
     return `
       <div class="h-full flex flex-col gap-3 overflow-hidden">
         <div class="text-center">
-          <span class="stamp-badge text-sm" style="color:var(--accent);">🔥 고인물 주제 퀴즈 · 20개 분야</span>
+          <span class="stamp-badge text-sm" style="color:var(--accent);">🔥 고인물 주제 퀴즈 · ${TOPIC_CATALOG.length}개 분야</span>
           <h1 class="font-black text-3xl xl:text-4xl mt-0.5">도전할 주제를 선택하세요!</h1>
         </div>
         <div class="grid grid-cols-5 grid-rows-4 gap-3 flex-1 min-h-0">

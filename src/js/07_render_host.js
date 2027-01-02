@@ -423,7 +423,7 @@ function renderHostRandomConsole() {
               <span class="font-mono-kr text-[11px] ml-1" style="color:var(--text-muted);">R#${state.roundSeq} · 소진 ${state.usedIds.length}/${state.questions.length}</span>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              ${phase === 'question' && state.optionsOpened && !state.hintOpened ? `<button id="btn-open-hint" class="btn-ghost px-3 py-2.5 rounded-xl text-xs font-bold" style="color:var(--amber); border-color:var(--amber-border);">💡 힌트 오픈</button>` : ''}
+              ${phase === 'question' && state.optionsOpened && !state.hintOpened && q && q.hint ? `<button id="btn-open-hint" class="btn-ghost px-3 py-2.5 rounded-xl text-xs font-bold" style="color:var(--amber); border-color:var(--amber-border);">💡 힌트 오픈</button>` : ''}
               ${phase === 'question' && state.optionsOpened ? `<button id="btn-extend-timer" class="btn-ghost px-3 py-2.5 rounded-xl text-xs font-semibold">⏱ +15초</button>` : ''}
               ${primaryBtnHtml}
             </div>
@@ -628,11 +628,13 @@ function renderHostQuestionStage(q) {
       <!-- Question Passage -->
       <div class="text-lg sm:text-xl font-bold leading-relaxed break-keep">${esc(q.q)}</div>
 
-      <!-- Hint Box (Always visible dimmed to Host, highlighted when opened) -->
+      <!-- Hint Box (Always visible dimmed to Host, highlighted when opened; hidden if no hint) -->
+      ${q.hint ? `
       <div class="surface-inset rounded-xl p-3 flex items-start gap-2 text-xs sm:text-sm" style="border-left: 3px solid ${state.hintOpened ? 'var(--amber)' : 'var(--border)'}; opacity: ${state.hintOpened ? '1' : '0.68'};">
         <span class="font-bold shrink-0" style="color:var(--amber);">💡 ${state.hintOpened ? '힌트 공개됨' : '힌트 (미공개)'}</span>
         <span style="color:var(--text-secondary);">${esc(q.hint)}</span>
       </div>
+      ` : ''}
 
       <!-- 4 Options Grid with Live Selector Badges -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -734,7 +736,7 @@ function renderHostTopicConsole() {
   else if (tp === 'question') primaryBtn = `<button id="btn-topic-reveal-sel" class="btn-accent px-5 py-3 rounded-xl text-sm font-black">👀 대표 선택 공개 ▶</button>`;
   else if (tp === 'selector_reveal') primaryBtn = `<button id="btn-topic-score" class="btn-correct px-5 py-3 rounded-xl text-sm font-black">✨ 정답·토토 일괄 채점 ▶</button>`;
   else if (tp === 'answer_reveal') primaryBtn = `<button id="btn-topic-next-q" class="btn-accent px-5 py-3 rounded-xl text-sm font-black">${state.topicCursor + 1 < state.topicQueue.length ? '다음 문항으로 ▶' : '🏆 주제 완료 결산 ▶'}</button>`;
-  else primaryBtn = `<button id="btn-topic-back-grid" class="btn-accent px-5 py-3 rounded-xl text-sm font-black">📋 20개 주제 보드로 돌아가기</button>`;
+  else primaryBtn = `<button id="btn-topic-back-grid" class="btn-accent px-5 py-3 rounded-xl text-sm font-black">📋 ${TOPIC_CATALOG.length}개 주제 보드로 돌아가기</button>`;
 
   return `
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] xl:grid-cols-[minmax(0,1fr)_415px] gap-4 animate-enter">
@@ -753,7 +755,7 @@ function renderHostTopicConsole() {
             </div>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
-            ${tp === 'question' && state.topicOptionsOpened && !state.topicHintOpened ? `<button id="btn-topic-hint" class="btn-ghost px-3 py-2.5 rounded-xl text-xs font-bold" style="color:var(--amber); border-color:var(--amber-border);">💡 힌트</button>` : ''}
+            ${tp === 'question' && state.topicOptionsOpened && !state.topicHintOpened && curQ && curQ.hint ? `<button id="btn-topic-hint" class="btn-ghost px-3 py-2.5 rounded-xl text-xs font-bold" style="color:var(--amber); border-color:var(--amber-border);">💡 힌트</button>` : ''}
             ${tp === 'question' && state.topicOptionsOpened ? `<button id="btn-extend-timer" class="btn-ghost px-3 py-2.5 rounded-xl text-xs">⏱ +15초</button>` : ''}
             ${primaryBtn}
           </div>
@@ -842,7 +844,7 @@ function renderHostTopicGrid() {
     <div class="space-y-4 animate-enter">
       <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="stamp-badge" style="color: var(--accent);">TOPIC ARENA · 20 TOPICS</span>
+          <span class="stamp-badge" style="color: var(--accent);">TOPIC ARENA · ${TOPIC_CATALOG.length} TOPICS</span>
           <h2 class="font-serif-kr font-bold text-xl mt-1">고인물 주제 퀴즈 보드 (완료 ${completed.size} / ${topics.length})</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -905,10 +907,12 @@ function renderHostTopicQuestionStage(q) {
 
       <div class="text-lg sm:text-xl font-bold leading-relaxed break-keep">${esc(q.q)}</div>
 
+      ${q.hint ? `
       <div class="surface-inset rounded-xl p-3 text-xs sm:text-sm" style="border-left:3px solid ${state.topicHintOpened ? 'var(--amber)' : 'var(--border)'}; opacity:${state.topicHintOpened ? '1' : '0.7'};">
         <strong style="color:var(--amber);">💡 ${state.topicHintOpened ? '힌트 공개됨' : '힌트(미공개)'}:</strong>
         <span style="color:var(--text-secondary);">${esc(q.hint)}</span>
       </div>
+      ` : ''}
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         ${q.opts.map((opt, idx) => {
@@ -1016,7 +1020,7 @@ function renderHostBank() {
             </select>
           ` : `
             <select id="bank-topic-select" class="input-analog w-auto text-xs py-1.5">
-              <option value="all">전체 20개 주제</option>
+              <option value="all">전체 ${TOPIC_CATALOG.length}개 주제</option>
               ${getAllTopicsList().map(t => `<option value="${esc(t.id)}" ${String(state.bankTopicFilter) === String(t.id) ? 'selected' : ''}>${t.icon} ${esc(t.name)}</option>`).join('')}
             </select>
           `}

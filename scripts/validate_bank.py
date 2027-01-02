@@ -183,15 +183,18 @@ def check_topic(questions, label='topic', expect_per_topic=6):
     by_topic = {}
     for q in questions:
         qid = q.get('id', '?')
-        for k in ('id', 'topicId', 'topic', 'tier', 'sub', 'q', 'opts', 'ansIdx', 'hint', 'exp'):
+        for k in ('id', 'topicId', 'topic', 'tier', 'sub', 'q', 'opts', 'ansIdx', 'exp'):
             if k not in q or q[k] in ('', None):
                 err(qid, '필수 필드 누락: %s' % k)
+        if 'hint' not in q or q['hint'] is None:
+            err(qid, '필수 필드 누락: hint')
         if q.get('tier') not in ('warm', 'main'):
             err(qid, "tier는 'warm' 또는 'main'")
         if not check_text_common(q, True):
             continue
         check_leaks(q)
-        check_hint_style(q)
+        if str(q.get('hint', '')).strip():
+            check_hint_style(q)
         if len(str(q.get('q', ''))) > 150:
             warn(qid, '발문이 너무 김(%d자) — 1~2줄 규칙' % len(q['q']))
         for o in q['opts']:
@@ -239,12 +242,15 @@ def check_candidates(files):
         # 후보 전체 기본 검사 (선택분만 엄격한 구조 검사)
         for q in data:
             qid = q.get('id', '?')
-            for k in ('id', 'topicId', 'topic', 'tier', 'sub', 'q', 'opts', 'ansIdx', 'hint', 'exp'):
+            for k in ('id', 'topicId', 'topic', 'tier', 'sub', 'q', 'opts', 'ansIdx', 'exp'):
                 if k not in q or q[k] in ('', None):
                     err(qid, '필수 필드 누락: %s' % k)
+            if 'hint' not in q or q['hint'] is None:
+                err(qid, '필수 필드 누락: hint')
             if check_text_common(q, True):
                 check_leaks(q)
-                check_hint_style(q)
+                if str(q.get('hint', '')).strip():
+                    check_hint_style(q)
                 if not q.get('sources') or len(q.get('sources')) < 2:
                     warn(qid, 'sources(출처 URL) 2개 미만')
         allsel.extend(sel)
