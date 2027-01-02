@@ -15,8 +15,8 @@
       <!-- Remaining water > 2km -->
       <line x1="485" y1="112" x2="485" y2="158" stroke="#FBBF24" stroke-width="5"/>
       <text x="502" y="142" fill="#FBBF24" font-size="22" font-weight="900">+2km 이상 남음!</text>
-      <text x="580" y="328" fill="#34D399" font-size="21" font-weight="900" text-anchor="middle">챌린저 해연</text>
-      <text x="580" y="352" fill="#34D399" font-size="19" font-weight="700" text-anchor="middle">약 10,900m</text>
+      <text x="580" y="302" fill="#34D399" font-size="21" font-weight="900" text-anchor="middle">챌린저 해연</text>
+      <text x="580" y="328" fill="#34D399" font-size="19" font-weight="700" text-anchor="middle">약 10,900m</text>
   <line x1="40" y1="388" x2="760" y2="388" stroke="#463F37" stroke-width="1"/>
   <text x="400" y="416" fill="#C4BCB0" font-size="18" font-weight="600" text-anchor="middle">최고봉을 통째로 넣어도 위로 2km 넘게 물이 남음</text>
 </svg>

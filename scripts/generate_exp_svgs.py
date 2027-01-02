@@ -407,8 +407,8 @@ def make_all():
       <!-- Remaining water > 2km -->
       <line x1="485" y1="112" x2="485" y2="158" stroke="{AMB}" stroke-width="5"/>
       <text x="502" y="142" fill="{AMB}" font-size="22" font-weight="900">+2km 이상 남음!</text>
-      <text x="580" y="328" fill="{EM}" font-size="21" font-weight="900" text-anchor="middle">챌린저 해연</text>
-      <text x="580" y="352" fill="{EM}" font-size="19" font-weight="700" text-anchor="middle">약 10,900m</text>''')
+      <text x="580" y="302" fill="{EM}" font-size="21" font-weight="900" text-anchor="middle">챌린저 해연</text>
+      <text x="580" y="328" fill="{EM}" font-size="19" font-weight="700" text-anchor="middle">약 10,900m</text>''')
 
     # 26. Q129: Speed of sound in media
     add('Q129', '매질별 음파(소리) 전달 속도 비교', '입자가 촘촘히 붙은 고체(강철)일수록 가장 빠름', '음파 속도 막대 비교', f'''
