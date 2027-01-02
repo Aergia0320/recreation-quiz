@@ -22,9 +22,10 @@ def merge_random():
         p = os.path.join(DATA, 'remaster', f'out_{i}.json')
         if os.path.exists(p):
             parts.extend(json.load(open(p, encoding='utf-8')))
-    sk = os.path.join(DATA, 'remaster', 'short_killers.json')
-    if os.path.exists(sk):
-        parts.extend(json.load(open(sk, encoding='utf-8')))
+    for extra_fn in ('short_killers.json', 'extra_expansion.json'):
+        ep = os.path.join(DATA, 'remaster', extra_fn)
+        if os.path.exists(ep):
+            parts.extend(json.load(open(ep, encoding='utf-8')))
     exp_meta_path = os.path.join(DATA, 'exp_images.json')
     exp_meta = json.load(open(exp_meta_path, encoding='utf-8')) if os.path.exists(exp_meta_path) else {}
 

@@ -159,7 +159,7 @@ def dedupe_add(target, tag, ans_text, other_opts, max_n=5):
 
 
 def enrich_random():
-    files = ['out_1.json', 'out_2.json', 'out_3.json', 'short_killers.json']
+    files = ['out_1.json', 'out_2.json', 'out_3.json', 'short_killers.json', 'extra_expansion.json']
     total = 0
     leaks_after = 0
     # Remove noisy auto-added tags before re-enriching idempotently
