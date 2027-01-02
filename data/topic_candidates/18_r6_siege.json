@@ -1,0 +1,278 @@
+[
+  {
+    "id": "T18-W1",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "warm",
+    "sub": "시즈 X 환경 파괴",
+    "selected": true,
+    "q": "2025년 6월 무료 액세스와 함께 출범한 〈레인보우 식스 시즈 X〉의 현대화 맵에 추가된 파괴 가능 환경 요소 3가지가 아닌 것은?",
+    "opts": [
+      "소화기",
+      "가스관",
+      "금속 탐지기",
+      "자동 방어 포탑"
+    ],
+    "ansIdx": 3,
+    "hint": "실제 건물 복도와 벽면에서 흔히 마주칠 수 있는 안전·설비 기구들이다.",
+    "exp": "시즈 X에 추가된 파괴 가능 환경 요소(Destructible Ingredients)는 소화기(연막·뇌진탕), 가스관(화염 분출 후 폭발), 금속 탐지기(경고음·EMP 무력화) 3종이다. 자동 방어 포탑은 없다.",
+    "sources": [
+      "https://siege.gg/news/destructible-ingredients-to-change-the-game-in-siege-x",
+      "https://esportsinsider.com/destructible-ingredients-transform-esports-siege-x"
+    ],
+    "note": "SiegeGG 및 Esports Insider의 Siege X Destructible Ingredients 보도 확인."
+  },
+  {
+    "id": "T18-W2",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "warm",
+    "sub": "기본 전투·헤드샷",
+    "selected": true,
+    "q": "레인보우 식스 시즈의 상징적인 총격 규칙으로, 관통 저항 등 극소수 예외를 제외하면 거리와 무기 구경에 관계없이 머리를 맞혔을 때 발생하는 결과는?",
+    "opts": [
+      "방어구 100% 차감 후 생존",
+      "즉시 처치(1샷 헤드샷)",
+      "체력 1 남기고 기절",
+      "무기 반동 50% 증가"
+    ],
+    "ansIdx": 1,
+    "hint": "권총 한 발이라도 정확한 조준선 하나면 가장 단단한 중장갑 대원도 바로 쓰러진다.",
+    "exp": "시즈의 핵심 정체성은 사실상 1샷 헤드샷 즉사(One-Shot Headshot) 판정이다. 권총과 기관단총 모두 유효 거리 내에서 머리에 닿으면 즉시 제압한다.",
+    "sources": [
+      "https://namu.wiki/w/R6%20e%EC%8A%A4%ED%8F%AC%EC%B8%A0",
+      "https://namu.wiki/w/%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%20%EC%8B%9D%EC%8A%A4%20%EC%8B%9C%EC%A6%88/%EC%8B%9C%EC%8A%A4%ED%85%9C"
+    ],
+    "note": "나무위키 R6 e스포츠 및 시스템 문서 교차 확인."
+  },
+  {
+    "id": "T18-W3",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "warm",
+    "sub": "초기 오퍼레이터",
+    "selected": false,
+    "q": "강화된 벽에 원격으로 열핵 폭약을 붙여 거대한 진입구를 뚫는 가장 클래식한 공격팀 하드 브리처는?",
+    "opts": [
+      "써마이트",
+      "슬레지",
+      "애쉬",
+      "퓨즈"
+    ],
+    "ansIdx": 0,
+    "hint": "\"거대한 구멍 하나 뚫어 볼까\"라는 대사로 유명한 미국 FBI SWAT 출신이다.",
+    "exp": "써마이트의 발열 폭약은 강화된 벽을 통째로 날린다. 슬레지는 부드러운 벽, 애쉬는 원거리 파괴탄(연약한 벽), 퓨즈는 클러스터 차지다.",
+    "sources": [
+      "https://namu.wiki/w/%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%20%EC%8B%9D%EC%8A%A4%20%EC%8B%9C%EC%A6%88/%EC%98%A4%ED%8D%BC%EB%A0%88%EC%9D%B4%ED%84%B0",
+      "https://www.ubisoft.com/en-gb/game/rainbow-six/siege/game-info/operators/thermite"
+    ],
+    "note": "유비소프트 공식 오퍼레이터 문서 및 나무위키 확인."
+  },
+  {
+    "id": "T18-W4",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "warm",
+    "sub": "폭탄전 목표 규칙",
+    "selected": false,
+    "q": "5대5 폭탄전(Bomb) 모드에서 공격팀이 승리하기 위해 반드시 설치·방어해야 하는 장치는?",
+    "opts": [
+      "강화 해치",
+      "신호 재머",
+      "해체기(디퓨저)",
+      "EMP 지뢰"
+    ],
+    "ansIdx": 2,
+    "hint": "한 개만 골라 가동하면 되며, 설치 뒤 방어팀이 제한 시간 안에 정지시키지 못하면 공격팀이 이긴다.",
+    "exp": "공격팀은 A 또는 B 폭탄 사이트 중 한 곳에 해체기(디퓨저)를 설치하고 정해진 시간 동안 지키면 승리한다. 재머는 뮤트의 방어 장비다.",
+    "sources": [
+      "https://namu.wiki/w/%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%20%EC%8B%9D%EC%8A%A4%20%EC%8B%9C%EC%A6%88/%EC%8B%9C%EC%8A%A4%ED%85%9C",
+      "https://www.ubisoft.com/en-us/game/rainbow-six/siege"
+    ],
+    "note": "유비소프트 공식 게임 규칙 확인."
+  },
+  {
+    "id": "T18-M1",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "sub": "가스관·소화기 상세",
+    "selected": true,
+    "q": "시즈 X의 신규 파괴 요소인 '소화기'와 '가스관'의 사격 후 효과 연결로 옳은 것은?",
+    "opts": [
+      "소화기: 강화 벽 파괴 / 가스관: 수직 연막 생성",
+      "소화기: 아군 체력 회복 / 가스관: EMP 전자기기 마비",
+      "소화기: 연막 + 근접 시 뇌진탕 / 가스관: 수평 화염 분출 후 폭발",
+      "두 요소 모두 장식물이라 사격해도 아무 효과가 없다"
+    ],
+    "ansIdx": 2,
+    "hint": "하나는 시야를 가리면서 근처 적의 정신을 어지럽히고, 다른 하나는 고요(Goyo) 통처럼 접근을 차단한다.",
+    "exp": "소화기는 터질 때 연막을 5초간 펼치며 근접한 대원에게 뇌진탕 효과를 준다. 가스관은 약 15초간 수평 화염을 내뿜은 뒤 폭발하며 바닥을 잠시 불태운다.",
+    "sources": [
+      "https://siege.gg/news/destructible-ingredients-to-change-the-game-in-siege-x",
+      "https://siege.gg/news/rainbow-six-siege-x-allow-players-to-use-fire-extinguishers-gas-pipes-and-more"
+    ],
+    "note": "SiegeGG 가스관/소화기 지속시간 및 효과 문서 확인."
+  },
+  {
+    "id": "T18-M2",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "sub": "듀얼 프론트·업데이트",
+    "selected": true,
+    "q": "시즈 X(2025년 6월)에서 시리즈 사상 첫 6대6 모드로 도입됐다가, 이후 5대5 본연의 재미에 집중하기 위해 종료가 예고된 모드는?",
+    "opts": [
+      "듀얼 프론트",
+      "아웃브레이크",
+      "테러리스트 헌트",
+      "아케이드 데스매치"
+    ],
+    "ansIdx": 0,
+    "hint": "자기 구역을 지키면서 상대 거점을 동시에 밀어야 하는 양면 전선 콘셉트였다.",
+    "exp": "시즈 X 출범과 함께 6대6 상시 모드로 등장한 '듀얼 프론트'는 2026년 발표된 계획에 따라 Y11S1을 끝으로 Y11S2에서 제거되고 다시 5대5에 집중하게 됐다.",
+    "sources": [
+      "https://store.epicgames.com/news/rainbow-six-siege-x-is-a-new-direction-for-the-decade-old-shooter?lang=ko",
+      "https://namu.wiki/w/%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%20%EC%8B%9D%EC%8A%A4%20%EC%8B%9C%EC%A6%88"
+    ],
+    "note": "에픽게임즈 Siege X 기사(2025) 및 나무위키 Y11S2 제거 예정 공지(2026-12) 교차 확인."
+  },
+  {
+    "id": "T18-M3",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "sub": "오퍼레이터 상성 조합",
+    "selected": true,
+    "q": "방어팀 카이드·밴딧이 강화 벽에 전류를 흘릴 때, 이를 무력화하는 공격팀 수단으로 가장 거리가 먼 것은?",
+    "opts": [
+      "대처의 EMP 수류탄",
+      "칼리의 LV 폭발 창",
+      "트위치의 쇼크 드론",
+      "모지의 페스트 드론 포획"
+    ],
+    "ansIdx": 3,
+    "hint": "남의 정찰 장비를 뺏어 오는 오스트레일리아 출신 대원은 방어 측 요원이다.",
+    "exp": "모지는 방어팀 대원으로 공격팀 드론을 해킹하는 역할이라 벽 전류 제거와 정반대다. 대처·칼리·트위치는 모두 대표적 안티 가젯 공격팀이다.",
+    "sources": [
+      "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/operators",
+      "https://namu.wiki/w/%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%20%EC%8B%9D%EC%8A%A4%20%EC%8B%9C%EC%A6%88/%EC%98%A4%ED%8D%BC%EB%A0%88%EC%9D%B4%ED%84%B0"
+    ],
+    "note": "유비소프트 공식 오퍼레이터 진영/장비 상성 확인."
+  },
+  {
+    "id": "T18-M4",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "sub": "히트박스·모델링 고증",
+    "selected": true,
+    "q": "시즈에서 원작 설정상 키가 제각각인 오퍼레이터들을 멀티플레이 밸런스 때문에 게임 내에 구현한 방식은?",
+    "opts": [
+      "실제 신장에 비례해 히트박스가 30%까지 차이 난다",
+      "멀티플레이 공정성을 위해 인게임 신장을 동일하게 통일했다",
+      "공격팀은 모두 방어팀보다 15cm 크게 설정했다",
+      "속도 3 대원은 자동으로 10cm 더 작게 렌더링한다"
+    ],
+    "ansIdx": 1,
+    "hint": "시야 높이와 엄폐물 뒤 머리 노출 각도가 캐릭터마다 달라지면 공정성이 무너진다.",
+    "exp": "시즈는 프로필상 키가 달라도 밸런스와 시선 높이 통일을 위해 게임 내 모든 대원의 신장을 동일하게 맞췄다.",
+    "sources": [
+      "https://namu.wiki/w/%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%20%EC%8B%9D%EC%8A%A4%20%EC%8B%9C%EB%A6%AC%EC%A6%88",
+      "https://www.ubisoft.com/en-us/game/rainbow-six/siege"
+    ],
+    "note": "나무위키 레인보우 식스 시리즈 문서 신장 통일 설명 확인."
+  },
+  {
+    "id": "T18-M5",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "sub": "현대화 맵·금속 탐지기",
+    "selected": false,
+    "q": "시즈 X의 금속 탐지기를 공격팀이 일시적으로 조용하게 통과하려 할 때 가장 적절한 상호작용은?",
+    "opts": [
+      "달려가며 근접 타격",
+      "EMP 수류탄으로 일시 비활성화",
+      "수류탄 없이 연막만 뿌리기",
+      "그냥 엎드려서 지나가기"
+    ],
+    "ansIdx": 1,
+    "hint": "스파크가 튀며 잠시 꺼진 동안에는 발소리 외의 경보음이 울리지 않는다.",
+    "exp": "금속 탐지기는 폭발물로 완전 파괴하거나 대처·임팩트 EMP로 일시 정지시킬 수 있다. 엎드리거나 연막을 쳐도 통과하면 경보가 울린다.",
+    "sources": [
+      "https://siege.gg/news/destructible-ingredients-to-change-the-game-in-siege-x",
+      "https://esportsinsider.com/destructible-ingredients-transform-esports-siege-x"
+    ],
+    "note": "SiegeGG 금속 탐지기 EMP 상호작용 확인."
+  },
+  {
+    "id": "T18-M6",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "sub": "시즈 X 런치 사양·특징",
+    "selected": false,
+    "q": "시즈 X 출시(2025년 6월) 당시 기존 레거시 맵 대비 핵심 개선 항목으로 발표된 묶음은?",
+    "opts": [
+      "한국어 음성 전면 삭제",
+      "모든 벽을 파괴 불가능하게 고정",
+      "3인칭 카메라 전용 모드 전환",
+      "조명·텍스처 현대화, 레펠 개선, 사운드 개편"
+    ],
+    "ansIdx": 3,
+    "hint": "수직 침투 움직임이 매끄러워졌고 발소리·반향음이 어디서 오는지 판별하기 좋아졌다.",
+    "exp": "시즈 X는 맵 그래픽 현대화, 레펠링 조작·애니메이션 업그레이드, 오디오 개편, 파괴 가능 환경 요소 등을 핵심 변화로 내세웠다.",
+    "sources": [
+      "https://www.ubisoft.com/ko-kr/game/rainbow-six/siege/news-updates/4phLHZp5jpjxrTmuniLXm/r6-siege-x-launch-all-you-need-to-know",
+      "https://store.epicgames.com/news/rainbow-six-siege-x-is-a-new-direction-for-the-decade-old-shooter?lang=ko"
+    ],
+    "note": "유비소프트 코리아 시즈 X 출시 공지 확인."
+  },
+  {
+    "id": "T18-M7",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "sub": "소음·연기 상호작용",
+    "selected": false,
+    "q": "시즈 X에서 터진 소화기 연막 너머로 적을 투시하며 이득을 볼 수 있는 대표 오퍼레이터 조합은?",
+    "opts": [
+      "글라즈·워든",
+      "블릿츠·몽타뉴",
+      "캐슬·루크",
+      "타찬카·카프칸"
+    ],
+    "ansIdx": 0,
+    "hint": "하나는 공격팀 열화상 저격수, 다른 하나는 스마트 안경을 낀 방어팀 요원이다.",
+    "exp": "글라즈의 열화상 조준경과 워든의 스마트 안경은 소화기가 만든 연막 속에서도 시야를 확보할 수 있다.",
+    "sources": [
+      "https://siege.gg/news/destructible-ingredients-to-change-the-game-in-siege-x",
+      "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/operators"
+    ],
+    "note": "SiegeGG 소화기 시너지 오퍼레이터(Glaz, Warden) 확인."
+  },
+  {
+    "id": "T18-M8",
+    "topicId": 18,
+    "topic": "레인보우 식스 시즈",
+    "tier": "main",
+    "sub": "전술 용어·런아웃",
+    "selected": false,
+    "q": "공격팀이 외벽에서 레펠을 타고 오래 매달려 있을 때 방어팀이 건물 밖으로 뛰쳐나가 기습하는 플레이와 대표 방어 도구는?",
+    "opts": [
+      "오버워치 / 바리케이드 봉쇄로 즉사",
+      "스폰 피킹 / 연막탄만으로 자동 처치",
+      "런아웃 / 노매드의 공압 지뢰·클레이모어로 견제",
+      "플랭크 킬 / 강화 벽 3장 중첩 설치"
+    ],
+    "ansIdx": 2,
+    "hint": "문 밖으로 나오면 잠시 뒤 위치가 발각되지만 그 짧은 틈을 노리는 대담한 역공이다.",
+    "exp": "런아웃은 방어팀이 야외로 나가 레펠 중인 공격팀 등을 기습하는 전술이며, 공격팀은 클레이모어(대인 지뢰)나 노매드의 기압탄으로 카운터한다.",
+    "sources": [
+      "https://namu.wiki/w/%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%20%EC%8B%9D%EC%8A%A4%20%EC%8B%9C%EC%A6%88/%EC%9E%A5%EB%B9%84",
+      "https://namu.wiki/w/%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%20%EC%8B%9D%EC%8A%A4%20%EC%8B%9C%EC%A6%88/%EC%8B%9C%EC%8A%A4%ED%85%9C"
+    ],
+    "note": "나무위키 장비 문서의 런아웃 견제 수단 확인."
+  }
+]
